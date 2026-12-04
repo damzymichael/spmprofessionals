@@ -1,963 +1,970 @@
-<!DOCTYPE html>
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPM Professionals — Research. Intelligence. Policy. Impact.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF5500',
+        'on-primary': '#0B1524',
+        'spm-tangerine': '#FF5500',
+        'tangerine-ember': '#FF6F26',
+        'tangerine-glow': '#FFF1EB',
+        'secondary': '#0F2036',
+        'on-secondary': '#FFFFFF',
+        'deep-navy': '#0F2036',
+        'mid-navy': '#132742',
+        'midnight-navy': '#0B1524',
+        'on-midnight-navy': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#111317',
+        'porcelain-slate': '#F0F4F9',
+        'soft-tint': '#F8FAFC',
+        'text-primary': '#111317',
+        'text-secondary': '#5A6578',
+        'border-subtle': '#E2E8F0',
+        'placeholder-bg': '#E6ECF5',
+        'placeholder-border': '#CBD5E1',
+        'data-navy': '#0F2036',
+        'data-tangerine': '#FF5500',
+        'data-teal': '#0F766E',
+        'data-steel': '#3B6E9C',
+        'data-amber': '#B45309',
+        'data-slate': '#64748B',
+        'status-success': '#166534',
+        'status-success-bg': '#ECFDF5',
+        'status-warning': '#9A3412',
+        'status-warning-bg': '#FFF7ED',
+        'status-error': '#BA1A1A',
+        'status-error-bg': '#FEF2F2',
+        'status-info': '#1E40AF',
+        'status-info-bg': '#EFF6FF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '88px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'standfirst': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'caption': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'standfirst': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'caption': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes partner-marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-partner-marquee {
+      display: flex;
+      width: max-content;
+      animation: partner-marquee 32s linear infinite;
+    }
+    .animate-partner-marquee:hover {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      .animate-partner-marquee { animation: none !important; }
+    }
+  </style>
+</head><body class="bg-surface text-text-primary font-body antialiased">
+  <!-- <div id="uuidMachine">4e63a05c-077c-47a8-b1fa-d2b863263f73</div> -->
 
-<html lang="en"><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-fixed": "#1a1c20", "text-inverse": "#FFFFFF", "surface-container-highest": "#dee2ee", "text-muted": "#6B7280", "surface-dim": "#d6dae5", "tertiary-container": "#1a1c20", "surface-container-low": "#eff3ff", "on-primary-fixed-variant": "#45474b", "data-series-4": "#059669", "surface-container-high": "#e4e8f4", "border-subtle": "#E5E7EB", "data-series-1": "#111317", "surface-variant": "#dee2ee", "secondary-container": "#d04400", "surface-ink": "#111317", "text-primary": "#111317", "accent-tangerine": "#FF5500", "inverse-surface": "#2b3139", "on-error-container": "#93000a", "surface-bright": "#f8f9ff", "inverse-on-surface": "#ecf1fc", "on-secondary-container": "#fffbff", "outline-variant": "#c6c6cb", "primary": "#000000", "outline": "#76777b", "on-tertiary": "#ffffff", "on-surface-variant": "#45474b", "on-primary-container": "#828489", "tertiary-fixed": "#e2e2e8", "primary-fixed": "#e2e2e8", "tertiary-fixed-dim": "#c6c6cb", "on-tertiary-fixed": "#1a1c20", "background": "#f8f9ff", "primary-fixed-dim": "#c6c6cc", "tertiary": "#000000", "surface-base": "#FFFFFF", "on-tertiary-container": "#828489", "on-surface": "#171c24", "on-primary": "#ffffff", "surface-container-lowest": "#ffffff", "primary-container": "#1a1c20", "data-series-5": "#D97706", "on-error": "#ffffff", "surface": "#f8f9ff", "text-secondary": "#4B5563", "accent-tangerine-hover": "#E04B00", "on-secondary-fixed": "#390c00", "secondary-fixed": "#ffdbcf", "surface-tint": "#5d5e63", "on-tertiary-fixed-variant": "#45474b", "secondary-fixed-dim": "#ffb59c", "data-series-3": "#2563EB", "data-series-2": "#FF5500", "on-secondary-fixed-variant": "#822700", "error-container": "#ffdad6", "surface-graphite": "#181A1E", "surface-container": "#e9eef9", "inverse-primary": "#c6c6cc", "error": "#ba1a1a", "on-secondary": "#ffffff", "secondary": "#a63500", "on-background": "#171c24", "border-strong": "#D1D5DB", "surface-porcelain": "#F8F9FA" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin-tablet": "2rem", "space-2xl": "4rem", "space-xl": "2.5rem", "space-lg": "1.5rem", "space-md": "1rem", "gutter-desktop": "2rem", "space-sm": "0.5rem", "margin": "1rem", "margin-desktop": "4rem", "space-3xl": "6rem", "space-xs": "0.25rem", "gutter": "1.5rem" }, "fontFamily": { "headline-lg-mobile": ["Newsreader"], "headline-lg": ["Newsreader"], "table-data": ["Inter"], "body-sm": ["Inter"], "label-caps": ["Inter"], "body-lg": ["Inter"], "display-hero-mobile": ["Newsreader"], "body-md": ["Inter"], "caption": ["Inter"], "headline-md": ["Newsreader"], "display-hero": ["Newsreader"], "standfirst": ["Inter"], "headline-sm": ["Newsreader"] }, "fontSize": { "headline-lg-mobile": ["1.875rem", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-lg": ["2.5rem", { "lineHeight": "1.2", "letterSpacing": "-0.015em", "fontWeight": "600" }], "table-data": ["0.875rem", { "lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500" }], "body-sm": ["0.875rem", { "lineHeight": "1.5", "fontWeight": "400" }], "label-caps": ["0.75rem", { "lineHeight": "1.4", "letterSpacing": "0.08em", "fontWeight": "600" }], "body-lg": ["1.125rem", { "lineHeight": "1.65", "fontWeight": "400" }], "display-hero-mobile": ["2.25rem", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-md": ["1rem", { "lineHeight": "1.6", "fontWeight": "400" }], "caption": ["0.75rem", { "lineHeight": "1.4", "fontWeight": "400" }], "headline-md": ["1.75rem", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "500" }], "display-hero": ["3.75rem", { "lineHeight": "1.15", "letterSpacing": "-0.02em", "fontWeight": "600" }], "standfirst": ["1.25rem", { "lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400" }], "headline-sm": ["1.25rem", { "lineHeight": "1.4", "fontWeight": "600" }] } } } }</script><style>.spm-navy-deep { background-color: #0d1b2e; } .spm-navy-dark { background-color: #132742; } .spm-navy-surface { background-color: #172f4e; } .spm-navy-soft { background-color: #eaf1f8; } .spm-navy-border { border-color: #223e63; } .spm-navy-text { color: #132742; } .spm-navy-light { color: #8fa7c7; } .spm-navy-accent { color: #2d5a8e; }</style></head><body class="bg-surface-base font-body-md text-text-primary antialiased"><header class="sticky top-0 z-50 w-full bg-surface-base border-b border-border-subtle border-t-2" style="border-top-color: #132742;"><div class="h-20 max-w-[1280px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md shrink-0"><img alt="spm_logo.png" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCDYHzkusEkGvUWF333I6ch8ib1RoxeabkUNqjg4gVJsLaMBsfL8ims46IfhR80Pl2a8rgtMliyGEPliaBEBB3kZhKoSByOlkyF4LeoVpjv_5j9MehfuPCAZ68D-Wbj1bVoi3ZIOe5NvdPDyZpOYs-_OLPISpMz-k103pqpbWYtogCFqpqXZlW4NoX08wD90w-9E4FfJh4SIPDdGc3_IRgwgyeXH5jwdIli4_dY2qWV7K0BFOXrcD6S6g"/><div class="flex flex-col justify-center pl-space-sm border-l border-border-subtle hidden sm:flex"></div></div><nav class="hidden xl:flex items-center gap-space-lg h-full" data-active-classes="text-accent-tangerine border-b-2 border-accent-tangerine font-semibold"><a aria-current="page" class="h-full inline-flex items-center uppercase tracking-widest transition-colors text-accent-tangerine border-b-2 border-accent-tangerine font-semibold" data-path="home" href="#">HOME</a><a class="h-full inline-flex items-center font-label-caps text-label-caps uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors" data-path="about" href="#">ABOUT</a><a class="h-full inline-flex items-center font-label-caps text-label-caps uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors" data-path="services" href="#">SERVICES</a><a class="h-full inline-flex items-center font-label-caps text-label-caps uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors" data-path="research" href="#">RESEARCH</a><a class="h-full inline-flex items-center font-label-caps text-label-caps uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors" data-path="journal" href="#">JOURNAL</a><a class="h-full inline-flex items-center font-label-caps text-label-caps uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors" data-path="insight" href="#">INSIGHT</a><a class="h-full inline-flex items-center font-label-caps text-label-caps uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors" data-path="track-record" href="#">TRACK RECORD</a></nav><div class="flex items-center gap-space-sm shrink-0"><button class="hidden lg:flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg border border-border-subtle bg-surface-porcelain text-text-muted hover:text-text-primary hover:border-border-strong transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">search</span><span class="font-body-sm text-body-sm pr-space-xs">Search research, reports, insights...</span></button><a class="inline-flex items-center justify-center px-space-md py-space-xs rounded-lg bg-accent-tangerine hover:bg-accent-tangerine-hover text-text-inverse font-label-caps text-label-caps uppercase tracking-wider transition-colors min-h-[40px]" data-path="contact" href="#">Contact Us</a></div></div></header><main class="w-full bg-surface-base min-h-screen"><div class="flex flex-col w-full">
-<!-- =========================================================================
-       MODULE 1: HERO SECTION
-       ========================================================================= -->
-<section class="relative w-full overflow-hidden bg-surface-graphite text-text-inverse" style="background-color: #0b1726;">
-<!-- Atmospheric Visual Layer with Contextual Media and Technical Overlay -->
-<div class="absolute inset-0 z-0">
-<div class="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity scale-105 transition-transform duration-1000 ease-out" data-alt="Monochrome cinematic aerial view of contemporary African financial capital district meeting coastal infrastructure, soft morning atmospheric mist, high intellectual gravity, subtle amber warm light tones, professional documentary photography style" id="hero-bg-layer" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuApwWAPbtpFVZk1aBvBScawFt37kmNyvyukofDqIK0L4Xm5bZD7pZG5wuo91YaBTNSBjI-hFNLsdimSHq4y4SmRMZSi5NCIHLeu6wsipw7THNqHR8BRUFcOUVviB1ShQsRl4sWqRdxqldM8ryKzgohyGtD4uAnMZxwg8C20WKnMsiwFN8oegFRUtndsmGp45vlyaKH_BH74r-qCg_WLsIqvykZsO0NNBCl4TO_sfWc')"></div>
-<!-- Asymmetric Editorial Gradient Scrim -->
-<div class="absolute inset-0 bg-gradient-to-r from-surface-graphite via-surface-graphite/90 to-surface-graphite/40" style="background: linear-gradient(90deg, #0b1726 0%, rgba(13, 27, 46, 0.94) 55%, rgba(19, 39, 66, 0.55) 100%);"></div>
-<!-- Architectural Coordinate Grid / Analytical Overlay -->
-<svg class="absolute inset-0 w-full h-full opacity-10 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<pattern height="80" id="hero-grid" patternunits="userSpaceOnUse" width="80">
-<path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FFFFFF" stroke-width="0.5"></path>
-<circle cx="80" cy="0" fill="#FF5500" r="1.5"></circle>
-</pattern>
-</defs>
-<rect fill="url(#hero-grid)" height="100%" width="100%"></rect>
-</svg>
-</div>
-<!-- Content Scaffolding -->
-<div class="relative z-10 max-w-[1280px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop pt-space-3xl pb-space-3xl lg:pb-space-3xl flex flex-col justify-between min-h-[620px]">
-<!-- Institutional Provenance Badge -->
-<div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-xl">
-<div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded bg-surface-graphite/80 backdrop-blur-sm text-text-inverse border-l-2 border-accent-tangerine" style="background-color: rgba(19, 39, 66, 0.85); border-left: 3px solid #FF5500;">
-<span class="w-1.5 h-1.5 rounded-full bg-accent-tangerine animate-pulse"></span>
-<span class="font-label-caps text-label-caps tracking-widest uppercase">Verified Institutional Research &amp; Advisory Node</span>
-</div>
-<!-- Ambient Video/Stream Controller Mockup -->
-<button aria-label="Pause ambient background visual motion" class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded bg-surface-graphite/60 backdrop-blur-sm text-outline-variant hover:text-text-inverse transition-colors" id="hero-motion-toggle" type="button">
-<span class="material-symbols-outlined text-[16px]" id="toggle-icon">pause_circle</span>
-<span class="font-caption text-caption tracking-wider uppercase" id="toggle-label">Motion Active</span>
-</button>
-</div>
-<!-- Main Anchor Title & Narrative -->
-<div class="max-w-4xl space-y-space-lg">
-<div class="space-y-space-xs">
-<span class="font-label-caps text-label-caps tracking-widest text-accent-tangerine uppercase block">Economic Intelligence • Policy Formulation • Development Impact</span>
-<h1 class="font-display-hero text-display-hero text-text-inverse tracking-tight">
-            Research. Intelligence.<br class="hidden sm:inline"/>Policy. Impact.
-          </h1>
-</div>
-<p class="font-standfirst text-standfirst text-surface-container-high leading-relaxed max-w-3xl">
-          SPM Professionals delivers evidence-based economic research, policy advisory and development solutions to support better decisions, stronger institutions and sustainable outcomes. We combine analytical expertise, practical experience and multidisciplinary perspectives to help organisations respond to complex economic, social and institutional challenges.
-        </p>
-<!-- CTA Action Cluster -->
-<div class="pt-space-md flex flex-wrap items-center gap-space-md">
-<a class="inline-flex items-center justify-center px-space-lg py-space-sm rounded-lg bg-accent-tangerine hover:bg-accent-tangerine-hover text-text-inverse font-label-caps text-label-caps uppercase tracking-wider transition-all shadow-md group" href="#">
-<span>Explore Our Services</span>
-<span class="material-symbols-outlined text-[18px] ml-space-xs transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-<a class="inline-flex items-center justify-center px-space-lg py-space-sm rounded-lg bg-surface-graphite/40 hover:bg-surface-graphite/80 text-text-inverse font-label-caps text-label-caps uppercase tracking-wider transition-all backdrop-blur-sm shadow-sm group" href="#" style="background-color: rgba(19, 39, 66, 0.7); border: 1px solid rgba(143, 167, 199, 0.35);">
-<span class="material-symbols-outlined text-[18px] mr-space-xs text-accent-tangerine">bar_chart</span>
-<span>Discover Our Research</span>
-</a>
-</div>
-</div>
-<!-- Secondary Meta Indicators -->
-<div class="pt-space-2xl grid grid-cols-2 md:grid-cols-4 gap-space-md text-surface-container-high" style="border-top: 1px solid rgba(45, 90, 142, 0.35); padding-top: 2rem;">
-<div class="space-y-space-xs">
-<span class="font-label-caps text-label-caps uppercase text-outline-variant block">Analytical Grounding</span>
-<p class="font-body-sm text-body-sm text-surface-bright font-medium">Econometric &amp; Field Evidence</p>
-</div>
-<div class="space-y-space-xs">
-<span class="font-label-caps text-label-caps uppercase text-outline-variant block">Institutional Reach</span>
-<p class="font-body-sm text-body-sm text-surface-bright font-medium">Sovereign &amp; Multilateral Partners</p>
-</div>
-<div class="space-y-space-xs">
-<span class="font-label-caps text-label-caps uppercase text-outline-variant block">Publishing Domain</span>
-<p class="font-body-sm text-body-sm text-surface-bright font-medium">Double-Anonymous Peer Review</p>
-</div>
-<div class="space-y-space-xs">
-<span class="font-label-caps text-label-caps uppercase text-outline-variant block">Operational Footprint</span>
-<p class="font-body-sm text-body-sm text-surface-bright font-medium">Sub-Saharan Africa &amp; Beyond</p>
-</div>
-</div>
-</div>
-</section>
-<!-- =========================================================================
-       MODULE 2: WHO WE ARE (Institutional Profile)
-       ========================================================================= -->
-<section class="w-full bg-surface-base py-space-3xl">
-<div class="max-w-[1280px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
-<!-- Section Header -->
-<div class="space-y-space-xs mb-space-2xl max-w-3xl">
-<div class="inline-flex items-center gap-space-xs">
-<span class="w-2 h-2 rounded-full bg-accent-tangerine"></span>
-<span class="font-label-caps text-label-caps uppercase tracking-widest text-text-muted">Institutional Profile</span>
-</div>
-<h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">
-          A Multidisciplinary Research, Advisory &amp; Development Organisation
-        </h2>
-</div>
-<!-- Editorial Narrative Grid -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start mb-space-2xl">
-<div class="lg:col-span-7 space-y-space-md font-body-lg text-body-lg text-text-secondary leading-relaxed">
-<p class="text-text-primary font-medium">
-            We are a multidisciplinary professional organisation working at the intersection of research, economic intelligence, policy and development. SPM Professionals supports governments, institutions, businesses and development organisations with analytical insight, strategic advice and practical solutions. Our work is grounded in understanding the context of each assignment, applying appropriate methods and translating evidence into recommendations that can inform action.
-          </p>
-<p>
-            Our approach brings together research, data, professional expertise and capacity development. From economic analysis and policy advisory to programme design, monitoring and evaluation, we aim to help our partners make informed decisions and build systems that deliver lasting value.
-          </p>
-<div class="pt-space-sm">
-<a class="inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-primary hover:text-accent-tangerine transition-colors group" href="#">
-<span class="underline decoration-accent-tangerine underline-offset-4 font-semibold">Learn More About SPM</span>
-<span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-</div>
-</div>
-<div class="lg:col-span-5 bg-surface-porcelain p-space-lg rounded-xl shadow-sm space-y-space-md" style="background-color: #132742; color: #FFFFFF;">
-<div class="flex items-center gap-space-xs text-text-muted"><span class="material-symbols-outlined text-[20px] text-accent-tangerine">verified_user</span><span class="font-label-caps text-label-caps uppercase tracking-wider font-semibold text-text-inverse">Institutional Core</span></div>
-<p class="font-body-sm text-body-sm text-text-secondary" style="color: #d1dff0;">
-            Operating as an independent knowledge generator, SPM balances technical rigour with policy viability. We ensure sovereign governments and international organisations possess grounded contextual intelligence rather than abstract theoretical blueprints.
-          </p>
-<div class="p-space-md bg-surface-base rounded-lg shadow-sm space-y-space-xs" style="background-color: #0b1726; border-left: 3px solid #FF5500; border-radius: 0.5rem;">
-<span class="font-caption text-caption text-text-muted uppercase tracking-widest block font-medium">Methodological Benchmark</span>
-<p class="font-body-sm text-body-sm text-text-primary font-semibold" style="color: #FFFFFF;">Empirical Transparency, Replicable Datasets &amp; Actionable Policy Directives</p>
-</div>
-</div>
-</div>
-<!-- 4 Pillars of Excellence Bento Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
-<div class="bg-surface-porcelain p-space-lg rounded-xl shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between">
-<div class="space-y-space-sm">
-<div class="w-10 h-10 rounded-lg bg-surface-base flex items-center justify-center text-accent-tangerine shadow-sm group-hover:bg-accent-tangerine group-hover:text-text-inverse transition-colors" style="background-color: #eaf1f8; color: #132742; border: 1px solid #c8d9eb;">
-<span class="material-symbols-outlined text-[22px]">analytics</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary">Rigorous Applied Research</h3>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Applying frontier econometric techniques, primary surveys, and socioeconomic modeling that endure exacting analytical scrutiny.
-            </p>
-</div>
-<div class="mt-space-md pt-space-xs flex items-center text-accent-tangerine font-label-caps text-label-caps uppercase tracking-wider"><span class="px-2 py-0.5 rounded text-[11px] font-semibold tracking-wider" style="background-color:#eaf1f8; color:#132742;">PILLAR 01</span><span class="ml-auto text-accent-tangerine text-xs">●</span></div>
-</div>
-<div class="bg-surface-porcelain p-space-lg rounded-xl shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between">
-<div class="space-y-space-sm">
-<div class="w-10 h-10 rounded-lg bg-surface-base flex items-center justify-center text-accent-tangerine shadow-sm group-hover:bg-accent-tangerine group-hover:text-text-inverse transition-colors" style="background-color: #eaf1f8; color: #132742; border: 1px solid #c8d9eb;">
-<span class="material-symbols-outlined text-[22px]">account_balance</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary">Evidence-Informed Policy</h3>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Formulating practical policy diagnostics, regulatory architectures, and fiscal reforms structured for operational political feasibility.
-            </p>
-</div>
-<div class="mt-space-md pt-space-xs flex items-center text-accent-tangerine font-label-caps text-label-caps uppercase tracking-wider"><span class="px-2 py-0.5 rounded text-[11px] font-semibold tracking-wider" style="background-color:#eaf1f8; color:#132742;">PILLAR 02</span><span class="ml-auto text-accent-tangerine text-xs">●</span></div>
-</div>
-<div class="bg-surface-porcelain p-space-lg rounded-xl shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between">
-<div class="space-y-space-sm">
-<div class="w-10 h-10 rounded-lg bg-surface-base flex items-center justify-center text-accent-tangerine shadow-sm group-hover:bg-accent-tangerine group-hover:text-text-inverse transition-colors" style="background-color: #eaf1f8; color: #132742; border: 1px solid #c8d9eb;">
-<span class="material-symbols-outlined text-[22px]">hub</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary">Context-Sensitive Design</h3>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Tailoring intervention frameworks and program architectures to the unique sociopolitical realities of host environments.
-            </p>
-</div>
-<div class="mt-space-md pt-space-xs flex items-center text-accent-tangerine font-label-caps text-label-caps uppercase tracking-wider"><span class="px-2 py-0.5 rounded text-[11px] font-semibold tracking-wider" style="background-color:#eaf1f8; color:#132742;">PILLAR 03</span><span class="ml-auto text-accent-tangerine text-xs">●</span></div>
-</div>
-<div class="bg-surface-porcelain p-space-lg rounded-xl shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between">
-<div class="space-y-space-sm">
-<div class="w-10 h-10 rounded-lg bg-surface-base flex items-center justify-center text-accent-tangerine shadow-sm group-hover:bg-accent-tangerine group-hover:text-text-inverse transition-colors" style="background-color: #eaf1f8; color: #132742; border: 1px solid #c8d9eb;">
-<span class="material-symbols-outlined text-[22px]">school</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary">Institutional Capacity Building</h3>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Embedding long-term human capital assets through targeted training in policy analysis, data management, and governance.
-            </p>
-</div>
-<div class="mt-space-md pt-space-xs flex items-center text-accent-tangerine font-label-caps text-label-caps uppercase tracking-wider"><span class="px-2 py-0.5 rounded text-[11px] font-semibold tracking-wider" style="background-color:#eaf1f8; color:#132742;">PILLAR 04</span><span class="ml-auto text-accent-tangerine text-xs">●</span></div>
-</div>
-</div>
-</div>
-</section>
-<!-- =========================================================================
-       MODULE 3: CORE SERVICES (4x2 Grid)
-       ========================================================================= -->
-<section class="w-full bg-surface-porcelain py-space-3xl">
-<div class="max-w-[1280px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
-<!-- Section Header -->
-<div class="space-y-space-xs mb-space-2xl max-w-3xl">
-<div class="inline-flex items-center gap-space-xs">
-<span class="w-2 h-2 rounded-full bg-accent-tangerine"></span>
-<span class="font-label-caps text-label-caps uppercase tracking-widest text-text-muted">Our Practices</span>
-</div>
-<h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">
-          Core Services Across Sectors
-        </h2>
-<p class="font-body-lg text-body-lg text-text-secondary leading-relaxed pt-space-xs">
-          Our services respond to the connected challenges facing economies, institutions and communities. We provide specialist support in economic research and analysis, policy advisory, development consulting, public health, environment and climate, data and statistics, capacity building, and monitoring and evaluation.
-        </p>
-</div>
-<!-- 8 Practice Cards (4x2 Responsive Grid) -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
-<!-- Service 1 -->
-<div class="bg-surface-base p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
-<div class="space-y-space-sm">
-<div class="flex items-center justify-between"><span class="px-2.5 py-1 rounded text-[11px] font-semibold tracking-wider" style="background-color: #eaf1f8; color: #132742;">PRACTICE 01</span><span class="w-1.5 h-1.5 rounded-full bg-accent-tangerine"></span></div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-tangerine transition-colors">
-              Economic Research &amp; Analysis
-            </h3>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Macroeconomic &amp; microeconomic modeling, fiscal analysis, forecasting, and socioeconomic feasibility studies designed for decision precision.
-            </p>
-</div>
-<div class="pt-space-md mt-space-md">
-<a class="inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-primary group-hover:text-accent-tangerine transition-colors" href="#">
-<span>View Practice</span>
-<span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-</div>
-</div>
-<!-- Service 2 -->
-<div class="bg-surface-base p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
-<div class="space-y-space-sm">
-<div class="flex items-center justify-between"><span class="px-2.5 py-1 rounded text-[11px] font-semibold tracking-wider" style="background-color: #eaf1f8; color: #132742;">PRACTICE 02</span><span class="w-1.5 h-1.5 rounded-full bg-accent-tangerine"></span></div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-tangerine transition-colors">
-              Policy Advisory
-            </h3>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Policy diagnosis, regulatory review, options appraisal, public finance reform, and institutional strategy structured for tangible implementation.
-            </p>
-</div>
-<div class="pt-space-md mt-space-md">
-<a class="inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-primary group-hover:text-accent-tangerine transition-colors" href="#">
-<span>View Practice</span>
-<span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-</div>
-</div>
-<!-- Service 3 -->
-<div class="bg-surface-base p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
-<div class="space-y-space-sm">
-<div class="flex items-center justify-between"><span class="px-2.5 py-1 rounded text-[11px] font-semibold tracking-wider" style="background-color: #eaf1f8; color: #132742;">PRACTICE 03</span><span class="w-1.5 h-1.5 rounded-full bg-accent-tangerine"></span></div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-tangerine transition-colors">
-              Development Consulting
-            </h3>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Programme design, project preparation, institutional strengthening, and development-partner technical assistance aligned with global standards.
-            </p>
-</div>
-<div class="pt-space-md mt-space-md">
-<a class="inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-primary group-hover:text-accent-tangerine transition-colors" href="#">
-<span>View Practice</span>
-<span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-</div>
-</div>
-<!-- Service 4 -->
-<div class="bg-surface-base p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
-<div class="space-y-space-sm">
-<div class="flex items-center justify-between"><span class="px-2.5 py-1 rounded text-[11px] font-semibold tracking-wider" style="background-color: #eaf1f8; color: #132742;">PRACTICE 04</span><span class="w-1.5 h-1.5 rounded-full bg-accent-tangerine"></span></div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-tangerine transition-colors">
-              Public Health
-            </h3>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Health systems research, epidemiological data analysis, health policy analysis, and service-delivery frameworks (non-clinical institutional models).
-            </p>
-</div>
-<div class="pt-space-md mt-space-md">
-<a class="inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-primary group-hover:text-accent-tangerine transition-colors" href="#">
-<span>View Practice</span>
-<span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-</div>
-</div>
-<!-- Service 5 -->
-<div class="bg-surface-base p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
-<div class="space-y-space-sm">
-<div class="flex items-center justify-between"><span class="px-2.5 py-1 rounded text-[11px] font-semibold tracking-wider" style="background-color: #eaf1f8; color: #132742;">PRACTICE 05</span><span class="w-1.5 h-1.5 rounded-full bg-accent-tangerine"></span></div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-tangerine transition-colors">
-              Environment &amp; Climate
-            </h3>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Climate-risk and vulnerability analysis, sustainability strategy, resilience planning, and environmental data frameworks for systemic adaptation.
-            </p>
-</div>
-<div class="pt-space-md mt-space-md">
-<a class="inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-primary group-hover:text-accent-tangerine transition-colors" href="#">
-<span>View Practice</span>
-<span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-</div>
-</div>
-<!-- Service 6 -->
-<div class="bg-surface-base p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
-<div class="space-y-space-sm">
-<div class="flex items-center justify-between"><span class="px-2.5 py-1 rounded text-[11px] font-semibold tracking-wider" style="background-color: #eaf1f8; color: #132742;">PRACTICE 06</span><span class="w-1.5 h-1.5 rounded-full bg-accent-tangerine"></span></div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-tangerine transition-colors">
-              Data &amp; Statistics
-            </h3>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Survey sampling, econometric modeling, data collection systems, dashboards, validation, and reproducible analytics for verified governance.
-            </p>
-</div>
-<div class="pt-space-md mt-space-md">
-<a class="inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-primary group-hover:text-accent-tangerine transition-colors" href="#">
-<span>View Practice</span>
-<span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-</div>
-</div>
-<!-- Service 7 -->
-<div class="bg-surface-base p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
-<div class="space-y-space-sm">
-<div class="flex items-center justify-between"><span class="px-2.5 py-1 rounded text-[11px] font-semibold tracking-wider" style="background-color: #eaf1f8; color: #132742;">PRACTICE 07</span><span class="w-1.5 h-1.5 rounded-full bg-accent-tangerine"></span></div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-tangerine transition-colors">
-              Capacity Building
-            </h3>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Professional training, executive learning workshops, research methods, data literacy, and tailored institutional curricula for public officials.
-            </p>
-</div>
-<div class="pt-space-md mt-space-md">
-<a class="inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-primary group-hover:text-accent-tangerine transition-colors" href="#">
-<span>View Practice</span>
-<span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-</div>
-</div>
-<!-- Service 8 -->
-<div class="bg-surface-base p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
-<div class="space-y-space-sm">
-<div class="flex items-center justify-between"><span class="px-2.5 py-1 rounded text-[11px] font-semibold tracking-wider" style="background-color: #eaf1f8; color: #132742;">PRACTICE 08</span><span class="w-1.5 h-1.5 rounded-full bg-accent-tangerine"></span></div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-tangerine transition-colors">
-              Monitoring &amp; Evaluation (M&amp;E)
-            </h3>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Theories of change, logical frameworks, baseline/endline assessments, impact evaluations, and learning briefs for sovereign interventions.
-            </p>
-</div>
-<div class="pt-space-md mt-space-md">
-<a class="inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-primary group-hover:text-accent-tangerine transition-colors" href="#">
-<span>View Practice</span>
-<span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- =========================================================================
-       MODULE 4: FEATURED RESEARCH & INDICES (SPM Economic Intelligence)
-       ========================================================================= -->
-<section class="w-full bg-surface-base py-space-3xl">
-<div class="max-w-[1280px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
-<!-- Section Header -->
-<div class="space-y-space-xs mb-space-2xl max-w-3xl">
-<div class="inline-flex items-center gap-space-xs">
-<span class="w-2 h-2 rounded-full bg-accent-tangerine"></span>
-<span class="font-label-caps text-label-caps uppercase tracking-widest text-text-muted">Flagship Knowledge</span>
-</div>
-<h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">
-          Featured Research &amp; Indices
-        </h2>
-<p class="font-body-lg text-body-lg text-text-secondary leading-relaxed pt-space-xs">
-          Explore research and analytical products developed to deepen understanding of economic and development issues. Through SPM Economic Intelligence, we are developing structured indices, reports and data-led publications designed to make complex evidence more accessible to decision-makers and the wider public.
-        </p>
-</div>
-<!-- Flagship Index Showcase Box -->
-<div class="bg-surface-porcelain p-space-xl rounded-xl shadow-sm mb-space-xl" style="background: linear-gradient(180deg, #132742 0%, #0d1b2e 160px, #F8F9FA 160px, #F8F9FA 100%); border: 1px solid #d5e0ee;">
-<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pb-space-lg mb-space-lg"><div><div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-white/10 text-white font-label-caps text-label-caps tracking-widest uppercase mb-1.5"><span class="w-1.5 h-1.5 rounded-full bg-accent-tangerine"></span><span>SPM Economic Intelligence Index Family</span></div><h3 class="font-headline-md text-headline-md text-text-inverse mt-space-xs font-semibold">Economic Momentum Index (EMI) – Release 2026/Q1</h3></div><div class="inline-flex items-center gap-space-xs px-space-md py-space-xs bg-white text-accent-tangerine rounded-lg shadow-sm font-label-caps text-label-caps uppercase tracking-wider font-semibold"><span class="w-2 h-2 rounded-full bg-accent-tangerine animate-ping"></span><span>Methodology Approved • Release Candidate</span></div></div>
-<!-- Analytical Mockup: Four Diagnostic Pillars -->
-<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md mb-space-xl">
-<div class="bg-surface-base p-space-md rounded-lg shadow-sm space-y-space-xs">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted block">Dimension 01</span>
-<h4 class="font-headline-sm text-headline-sm text-text-primary">Macro Stability</h4>
-<p class="font-body-sm text-body-sm text-text-secondary">Inflation persistence, FX reserves volatility &amp; sovereign spread stability.</p>
-<div class="pt-space-xs flex items-center justify-between font-caption text-caption text-text-muted">
-<span>Weight: 30%</span>
-<span class="text-data-series-4 font-medium">Validated</span>
-</div>
-<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
-<div class="bg-data-series-4 h-full rounded-full w-[85%]"></div>
-</div>
-</div>
-<div class="bg-surface-base p-space-md rounded-lg shadow-sm space-y-space-xs">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted block">Dimension 02</span>
-<h4 class="font-headline-sm text-headline-sm text-text-primary">Fiscal Health</h4>
-<p class="font-body-sm text-body-sm text-text-secondary">Debt service-to-revenue ratio, primary deficit trajectories &amp; tax elasticity.</p>
-<div class="pt-space-xs flex items-center justify-between font-caption text-caption text-text-muted">
-<span>Weight: 25%</span>
-<span class="text-data-series-4 font-medium">Validated</span>
-</div>
-<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
-<div class="bg-data-series-4 h-full rounded-full w-[70%]"></div>
-</div>
-</div>
-<div class="bg-surface-base p-space-md rounded-lg shadow-sm space-y-space-xs">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted block">Dimension 03</span>
-<h4 class="font-headline-sm text-headline-sm text-text-primary">Market Dynamism</h4>
-<p class="font-body-sm text-body-sm text-text-secondary">Private sector credit expansion, trade openness &amp; formal employment ratios.</p>
-<div class="pt-space-xs flex items-center justify-between font-caption text-caption text-text-muted">
-<span>Weight: 25%</span>
-<span class="text-data-series-4 font-medium">Validated</span>
-</div>
-<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
-<div class="bg-data-series-4 h-full rounded-full w-[90%]"></div>
-</div>
-</div>
-<div class="bg-surface-base p-space-md rounded-lg shadow-sm space-y-space-xs">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted block">Dimension 04</span>
-<h4 class="font-headline-sm text-headline-sm text-text-primary">Human Capital</h4>
-<p class="font-body-sm text-body-sm text-text-secondary">Public health investment efficacy, vocational skill alignment &amp; labor productivity.</p>
-<div class="pt-space-xs flex items-center justify-between font-caption text-caption text-text-muted">
-<span>Weight: 20%</span>
-<span class="text-data-series-4 font-medium">Validated</span>
-</div>
-<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
-<div class="bg-data-series-4 h-full rounded-full w-[65%]"></div>
-</div>
-</div>
-</div>
-<!-- Strict Methodological Attribution Callout -->
-<div class="p-space-md bg-surface-base rounded-lg border-l-4 border-accent-tangerine shadow-sm space-y-space-xs">
-<div class="flex items-center gap-space-xs text-text-primary">
-<span class="material-symbols-outlined text-[18px] text-accent-tangerine">info</span>
-<span class="font-label-caps text-label-caps uppercase tracking-wider font-semibold">Institutional Provenance &amp; Verification Protocol</span>
-</div>
-<p class="font-caption text-caption text-text-muted leading-relaxed">
-            Methodology Reference: SPM-EMI-V2.1 • Sample Period: Q1 2018 – Q4 2025 • Note: In compliance with SPM research governance, composite numerical benchmark scores remain restricted until the formal institutional publication date. Only underlying verified structural dimension models and weightings are presented.
-          </p>
-</div>
-</div>
-<!-- Companion Index Family Preview Cards (ESI, IAI, FSI) -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mb-space-xl">
-<div class="bg-surface-porcelain p-space-lg rounded-xl shadow-sm hover:shadow-md transition-shadow">
-<div class="flex items-center justify-between text-text-muted mb-space-sm">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-accent-tangerine">Index Portfolio</span>
-<span class="font-caption text-caption">Quarterly Tracking</span>
-</div>
-<h4 class="font-headline-sm text-headline-sm text-text-primary mb-space-xs">
-            ESI – Economic Sentiment Index
-          </h4>
-<p class="font-body-sm text-body-sm text-text-secondary">
-            High-frequency enterprise confidence, executive forward capital commitments, and procurement sentiment across regional economies.
-          </p>
-</div>
-<div class="bg-surface-porcelain p-space-lg rounded-xl shadow-sm hover:shadow-md transition-shadow">
-<div class="flex items-center justify-between text-text-muted mb-space-sm">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-accent-tangerine">Index Portfolio</span>
-<span class="font-caption text-caption">Annual Benchmark</span>
-</div>
-<h4 class="font-headline-sm text-headline-sm text-text-primary mb-space-xs">
-            IAI – Institutional Assessment Index
-          </h4>
-<p class="font-body-sm text-body-sm text-text-secondary">
-            Evaluating regulatory consistency, public procurement effectiveness, and bureaucratic friction within public sector departments.
-          </p>
-</div>
-<div class="bg-surface-porcelain p-space-lg rounded-xl shadow-sm hover:shadow-md transition-shadow">
-<div class="flex items-center justify-between text-text-muted mb-space-sm">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-accent-tangerine">Index Portfolio</span>
-<span class="font-caption text-caption">Bi-Annual Analysis</span>
-</div>
-<h4 class="font-headline-sm text-headline-sm text-text-primary mb-space-xs">
-            FSI – Fiscal Sustainability Index
-          </h4>
-<p class="font-body-sm text-body-sm text-text-secondary">
-            Stress-testing debt trajectories, sovereign refinancing risk profiles, and sub-national revenue autonomy across sovereign states.
-          </p>
-</div>
-</div>
-<!-- Action Cluster -->
-<div class="flex flex-wrap items-center gap-space-md">
-<a class="inline-flex items-center justify-center px-space-lg py-space-sm rounded-lg bg-surface-graphite hover:bg-surface-ink text-text-inverse font-label-caps text-label-caps uppercase tracking-wider transition-colors shadow-sm group" href="#" style="background-color: #132742; border: 1px solid #223e63;">
-<span>Explore SPM Economic Intelligence</span>
-<span class="material-symbols-outlined text-[18px] ml-space-xs transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-<a class="inline-flex items-center justify-center px-space-lg py-space-sm rounded-lg bg-surface-porcelain hover:bg-surface-container text-text-primary font-label-caps text-label-caps uppercase tracking-wider transition-colors shadow-sm group" href="#">
-<span class="material-symbols-outlined text-[18px] mr-space-xs text-accent-tangerine">description</span>
-<span>Methodology &amp; Framework Docs</span>
-</a>
-</div>
-</div>
-</section>
-<!-- =========================================================================
-       MODULE 5: JOURNAL HIGHLIGHTS (SPM-JARD)
-       ========================================================================= -->
-<section class="w-full bg-surface-porcelain py-space-3xl">
-<div class="max-w-[1280px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
-<!-- Left Editorial & Scope Narrative -->
-<div class="lg:col-span-7 space-y-space-md">
-<div class="space-y-space-xs">
-<div class="inline-flex items-center gap-space-xs">
-<span class="w-2 h-2 rounded-full bg-accent-tangerine"></span>
-<span class="font-label-caps text-label-caps uppercase tracking-widest text-text-muted">Scholarly Publishing</span>
-</div>
-<h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">
-              SPM Journal of Applied Research and Development
-            </h2>
-</div>
-<p class="font-body-lg text-body-lg text-text-secondary leading-relaxed">
-            SPM Journal of Applied Research and Development (SPM-JARD) provides a platform for scholarly and applied research addressing contemporary economic, social, institutional, scientific and development challenges. Explore the journal's aims and scope, read published articles and access information for authors and reviewers.
-          </p>
-<!-- Standard Badges -->
-<div class="pt-space-xs grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
-<div class="bg-surface-base p-space-sm rounded-lg shadow-sm">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted block">Review Standards</span>
-<span class="font-body-sm text-body-sm font-semibold text-text-primary">Double-Anonymous</span>
-</div>
-<div class="bg-surface-base p-space-sm rounded-lg shadow-sm">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted block">Accessibility</span>
-<span class="font-body-sm text-body-sm font-semibold text-text-primary">Open Access Node</span>
-</div>
-<div class="bg-surface-base p-space-sm rounded-lg shadow-sm">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted block">Discipline Focus</span>
-<span class="font-body-sm text-body-sm font-semibold text-text-primary">Applied &amp; Empirical</span>
-</div>
-</div>
-<div class="pt-space-md flex flex-wrap items-center gap-space-sm">
-<a class="inline-flex items-center justify-center px-space-md py-space-xs rounded-lg bg-surface-graphite text-text-inverse font-label-caps text-label-caps uppercase tracking-wider hover:bg-surface-ink transition-colors shadow-sm" href="#">
-              Author Guidelines &amp; Submission Checklist
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- GLOBAL HEADER (Transparent over Hero, Solid White on Scroll, Responsive Mobile Drawer) -->
+    <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-colors duration-surface-enter bg-midnight-navy/85 text-on-midnight-navy border-b border-on-midnight-navy/10">
+      <div class="w-full px-gutter-md lg:px-gutter-xl h-16 lg:h-20 flex items-center justify-between gap-gutter-md lg:gap-gutter-lg">
+        <a href="index.html" class="flex items-center gap-gutter-sm shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine" aria-label="SPM Professionals Home">
+          <span class="bg-midnight-navy px-gutter-sm py-gutter-xs rounded-sm inline-flex items-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA-eKNLJI-eEZUuRHBhX5COwivDiJpEnv3bm9swxQjnAxQFa_HK89JOkUrOhJlz__eJuBfGWqARRXnu74-MyrS0_o0XR3dG1O9Sg6jQeUlZmwwX269LdRGHn6KIl1zfAj0kJpaC8B6eVoEYOg4-4IUJGpX4QQVB2gUQB9m8WI4d2fIKDgZnQ2laHXDfVHrQP6BaoKE0hGuq__ery8cHmgJs27pVEYsmZTp2Wnkqi_I_oslgktihbLD3ZrY" alt="SPM Professionals" class="h-8 lg:h-9 w-auto object-contain">
+          </span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="index.html" class="font-label text-label-sm uppercase tracking-wider border-b-2 border-spm-tangerine py-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine">HOME</a>
+
+          <div class="relative group">
+            <a href="about.html" class="inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-wider py-gutter-xs hover:text-tangerine-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine">
+              <span>ABOUT</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
             </a>
-<a class="inline-flex items-center justify-center px-space-md py-space-xs rounded-lg bg-surface-base text-text-primary font-label-caps text-label-caps uppercase tracking-wider hover:bg-surface-porcelain transition-colors shadow-sm" href="#">
-              Aims &amp; Scope
+            <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 w-64">
+              <ul class="bg-surface text-text-primary border border-border-subtle rounded-md shadow-lg py-2 px-1.5 flex flex-col gap-1">
+                <li><a href="about.html#who-we-are" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate hover:text-deep-navy transition-colors">Who we are</a></li>
+                <li><a href="about.html#vision-mission" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate hover:text-deep-navy transition-colors">Vision, Mission &amp; Values</a></li>
+                <li><a href="about.html#leadership-team" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate hover:text-deep-navy transition-colors">Leadership Team</a></li>
+                <li><a href="about.html#institutional-partnerships" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate hover:text-deep-navy transition-colors">Institutional Partnerships</a></li>
+                <li><a href="contact.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate hover:text-deep-navy transition-colors">Contact</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="relative group">
+            <a href="service/index.html" class="inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-wider py-gutter-xs hover:text-tangerine-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine">
+              <span>SERVICES</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
             </a>
-<a class="inline-flex items-center justify-center px-space-md py-space-xs rounded-lg bg-surface-base text-text-primary font-label-caps text-label-caps uppercase tracking-wider hover:bg-surface-porcelain transition-colors shadow-sm" href="#">
-              Register as Reviewer
+            <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 w-72">
+              <ul class="bg-surface text-text-primary border border-border-subtle rounded-md shadow-lg py-2 px-1.5 flex flex-col gap-1">
+                <li><a href="service/single-service-template.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Economic Research &amp; Analysis</a></li>
+                <li><a href="service/single-service-template.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Policy Advisory</a></li>
+                <li><a href="service/single-service-template.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Development Consulting</a></li>
+                <li><a href="service/single-service-template.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Public Health</a></li>
+                <li><a href="service/single-service-template.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Environment &amp; Climate</a></li>
+                <li><a href="service/single-service-template.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Data &amp; Statistics</a></li>
+                <li><a href="service/single-service-template.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Capacity Building</a></li>
+                <li><a href="service/single-service-template.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Monitoring &amp; Evaluation</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="relative group">
+            <a href="research/index.html" class="inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-wider py-gutter-xs hover:text-tangerine-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine">
+              <span>RESEARCH</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
             </a>
-</div>
-</div>
-<!-- Right Call for Papers Focal Box -->
-<div class="lg:col-span-5">
-<div class="bg-surface-graphite text-text-inverse p-space-xl rounded-xl shadow-lg relative overflow-hidden space-y-space-md" style="background-color: #0f2036; border: 1px solid #1f3b60; box-shadow: 0 10px 25px -5px rgba(15, 32, 54, 0.4);">
-<div class="space-y-space-xs">
-<div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs bg-accent-tangerine text-text-inverse rounded font-label-caps text-label-caps uppercase tracking-widest font-semibold">
-                Active Call For Papers
+            <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 w-72">
+              <ul class="bg-surface text-text-primary border border-border-subtle rounded-md shadow-lg py-2 px-1.5 flex flex-col gap-1">
+                <li><a href="research/spm-economic.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">SPM Economic Intelligence (EMI, ESI, IAI, FSI)</a></li>
+                <li><a href="research/research-library.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Reports</a></li>
+                <li><a href="research/research-library.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Working Papers &amp; Policy Briefs</a></li>
+                <li><a href="track-record/project-listing.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Funded Projects</a></li>
+                <li><a href="research/research-library.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Research Library</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="relative group">
+            <a href="spm-jard_journal/index.html" class="inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-wider py-gutter-xs hover:text-tangerine-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine">
+              <span>JOURNAL</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+            </a>
+            <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 w-64">
+              <ul class="bg-surface text-text-primary border border-border-subtle rounded-md shadow-lg py-2 px-1.5 flex flex-col gap-1">
+                <li><a href="spm-jard_journal/index.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">About SPM-JARD</a></li>
+                <li><a href="spm-jard_journal/index.html#editorial-commitment" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Editorial Board</a></li>
+                <li><a href="spm-jard_journal/index.html#journal-modules" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Aims and Scope</a></li>
+                <li><a href="spm-jard_journal/author_guildelines.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Author Guidelines</a></li>
+                <li><a href="spm-jard_journal/submit_manuscript.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Submit Manuscript</a></li>
+                <li><a href="spm-jard_journal/index.html#journal-modules" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Current Issue &amp; Archives</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="relative group">
+            <a href="insights/index.html" class="inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-wider py-gutter-xs hover:text-tangerine-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine">
+              <span>INSIGHT</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+            </a>
+            <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 w-60">
+              <ul class="bg-surface text-text-primary border border-border-subtle rounded-md shadow-lg py-2 px-1.5 flex flex-col gap-1">
+                <li><a href="insights/index.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">All Insights</a></li>
+                <li><a href="insights/article-template.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Economic Insights</a></li>
+                <li><a href="insights/article-template.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Policy Perspectives</a></li>
+                <li><a href="insights/article-template.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Data Stories</a></li>
+                <li><a href="insights/article-template.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Special Commentary</a></li>
+                <li><a href="insights/index.html#newsletter-signup" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">SPM Newsletter</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="relative group">
+            <a href="track-record/index.html" class="inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-wider py-gutter-xs hover:text-tangerine-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine">
+              <span>TRACK RECORD</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+            </a>
+            <div class="hidden group-hover:block group-focus-within:block absolute right-0 top-full pt-2 w-64">
+              <ul class="bg-surface text-text-primary border border-border-subtle rounded-md shadow-lg py-2 px-1.5 flex flex-col gap-1">
+                <li><a href="track-record/index.html#our-experience" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Our Experience</a></li>
+                <li><a href="track-record/project-listing.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Completed &amp; Ongoing Projects</a></li>
+                <li><a href="track-record/case-study-template.html" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Case Studies</a></li>
+                <li><a href="track-record/index.html#our-impact" class="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate transition-colors">Our Impact</a></li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md shrink-0">
+          <button id="search-toggle" type="button" aria-label="Open search" aria-expanded="false" aria-controls="header-search-panel" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-sm border border-current/25 hover:border-spm-tangerine focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+
+          <a href="contact.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md lg:px-gutter-lg py-gutter-xs rounded-sm bg-spm-tangerine text-on-primary font-label text-label-lg hover:bg-tangerine-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface focus-visible:ring-offset-2 focus-visible:ring-offset-midnight-navy transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+
+          <!-- Mobile Hamburger Toggle (< lg) -->
+          <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-sm border border-current/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Mobile Menu Drawer -->
+      <nav id="mobile-nav-drawer" aria-label="Mobile Navigation" class="hidden lg:hidden bg-surface text-text-primary border-b border-border-subtle px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <ul class="divide-y divide-border-subtle font-label text-label-md text-deep-navy">
+          <li><a href="index.html" class="flex items-center min-h-[44px] text-spm-tangerine">HOME</a></li>
+          <li><a href="about.html" class="flex items-center min-h-[44px]">ABOUT</a></li>
+          <li><a href="service/index.html" class="flex items-center min-h-[44px]">SERVICES</a></li>
+          <li><a href="research/index.html" class="flex items-center min-h-[44px]">RESEARCH</a></li>
+          <li><a href="spm-jard_journal/index.html" class="flex items-center min-h-[44px]">JOURNAL</a></li>
+          <li><a href="insights/index.html" class="flex items-center min-h-[44px]">INSIGHT</a></li>
+          <li><a href="track-record/index.html" class="flex items-center min-h-[44px]">TRACK RECORD</a></li>
+        </ul>
+      </nav>
+
+      <!-- Expandable Search Bar -->
+      <div id="header-search-panel" class="hidden bg-surface text-text-primary border-b border-border-subtle">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl py-gutter-md">
+          <form role="search" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md">
+            <label for="global-search-input" class="sr-only">Search</label>
+            <div class="relative flex-1 flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-text-secondary absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="global-search-input" type="search" placeholder="Search research, reports, insights, projects and pages…" class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded-sm bg-soft-tint border border-border-subtle text-body-md text-text-primary placeholder:text-text-secondary focus:border-deep-navy focus:ring-2 focus:ring-spm-tangerine focus:outline-none">
+            </div>
+            <button type="submit" class="min-h-[44px] px-gutter-lg rounded-sm bg-deep-navy text-on-secondary font-label text-label-md hover:bg-mid-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine">
+              <span data-design-text-token="label-md">Search</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <main id="home" class="flex-1">
+
+      <!-- 1. HERO (Dark Midnight Navy #0B1524, Video-led) -->
+      <section aria-label="Hero" class="relative min-h-[798px] lg:min-h-[880px] bg-midnight-navy text-on-midnight-navy flex flex-col justify-between pt-20 overflow-hidden" data-stitch-vh="min-h-[798px]===min-h-[78vh]|||lg:min-h-[880px]===lg:min-h-[86vh]">
+        <video id="hero-video" class="absolute inset-0 w-full h-full object-cover pointer-events-none" autoplay muted loop playsinline aria-hidden="true">
+          <source src="public/coverr-walking-to-the-mountain-top-8360-1080p.mp4" type="video/mp4">
+        </video>
+
+        <div class="absolute inset-0 bg-midnight-navy/70 bg-gradient-to-b from-midnight-navy/75 via-midnight-navy/65 to-midnight-navy/85 pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-[1280px] w-full mx-auto px-gutter-md lg:px-gutter-xl py-section flex-1 flex items-center justify-center">
+          <div class="w-full max-w-3xl mx-auto flex flex-col items-center text-center gap-gutter-md lg:gap-gutter-lg">
+            <h1 data-design-text-token="display-lg" class="w-full font-display text-display-lg-mobile lg:text-display-lg text-on-midnight-navy text-balance">
+              Research. Intelligence. Policy. Impact.
+            </h1>
+            <p data-design-text-token="standfirst" class="w-full font-standfirst text-body-md lg:text-standfirst text-on-midnight-navy/90 max-w-2xl text-pretty">
+              SPM Professionals delivers evidence-based economic research, policy advisory and development solutions to support better decisions, stronger institutions and sustainable outcomes.
+            </p>
+            <div class="w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-gutter-md pt-gutter-sm">
+              <a href="service/index.html" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-gutter-xl py-gutter-sm rounded-sm bg-spm-tangerine text-on-primary font-label text-label-lg hover:bg-tangerine-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface focus-visible:ring-offset-2 focus-visible:ring-offset-midnight-navy transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Explore Our Services</span>
+              </a>
+              <a href="research/index.html" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-gutter-xl py-gutter-sm rounded-sm bg-surface text-midnight-navy font-label text-label-md hover:bg-porcelain-slate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine focus-visible:ring-offset-2 focus-visible:ring-offset-midnight-navy transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Discover Our Research</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-10 max-w-[1280px] w-full mx-auto px-gutter-md lg:px-gutter-xl pb-gutter-lg flex items-center justify-end gap-gutter-md pointer-events-none">
+          <button id="hero-video-toggle" type="button" aria-pressed="false" aria-label="Pause background video" class="pointer-events-auto inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-xs rounded-sm bg-midnight-navy/90 border border-on-midnight-navy/40 text-on-midnight-navy font-label text-label-sm hover:bg-surface hover:text-midnight-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine transition-colors duration-state-change">
+            <span id="hero-video-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span>
+            <span id="hero-video-label" data-design-text-token="label-sm">Pause</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. WHO WE ARE (White #FFFFFF, narrow text column, generated image, Read more link) -->
+      <section id="who-we-are" class="bg-surface py-section border-b border-border-subtle">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md max-w-prose">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">Who We Are</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-md lg:text-body-lg text-text-primary text-pretty">
+              We are a multidisciplinary professional organisation working at the intersection of research, economic intelligence, policy and development. SPM Professionals supports governments, institutions, businesses and development organisations with analytical insight, strategic advice and practical solutions. Our work is grounded in understanding the context of each assignment, applying appropriate methods and translating evidence into recommendations that can inform action.
+            </p>
+            <p data-design-text-token="body-lg" class="font-body text-body-md lg:text-body-lg text-text-secondary text-pretty">
+              Our approach brings together research, data, professional expertise and capacity development. From economic analysis and policy advisory to programme design, monitoring and evaluation, we aim to help our partners make informed decisions and build systems that deliver lasting value.
+            </p>
+            <div class="pt-gutter-xs">
+              <a href="about.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-md text-deep-navy hover:text-spm-tangerine focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine">
+                <span data-design-text-token="label-md">Read more</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdU81126dNrfwqZ0dy8dKBroZlBcGRrIK68wj9sSSwvipDIdOQdlTJz0aLaH1OmFP9r8JOo226RtSPnqfgbdTArmMm5uGYDK3YcyT1GPakklnq8xQzMRr_BxJPNgf2fOuJ7QBD0tdyy9EcwPrbysb1qB_hQ0zbE_B1Gnf3fkutUpLuHlIuJIhHtv-UbzQbzqLkh4mEipiGQkpfeI2Fd4o-CBMfhpAZOgS0IbiSoqdssd2T7vESbn9HhfEauA" alt="SPM Professionals economic research library and workspace" class="w-full aspect-[4/3] object-cover rounded border border-border-subtle">
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CORE SERVICES (Porcelain Slate #F0F4F9, 4x2 card grid with coloured icons) -->
+      <section id="services" class="bg-porcelain-slate py-section border-b border-border-subtle">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-prose">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">Core Services</h2>
+            <p data-design-text-token="standfirst" class="font-standfirst text-body-md lg:text-standfirst text-text-primary text-pretty">
+              Our services respond to the connected challenges facing economies, institutions and communities. We provide specialist support in economic research and analysis, policy advisory, development consulting, public health, environment and climate, data and statistics, capacity building, and monitoring and evaluation.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <a href="service/single-service-template.html" class="group bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-deep-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="w-10 h-10 rounded-sm bg-tangerine-glow text-spm-tangerine inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">monitoring</span>
+                </span>
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-deep-navy group-hover:text-spm-tangerine">Economic Research &amp; Analysis</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">[Service summary: macroeconomic modelling, sector diagnostics, and applied fiscal analysis]</p>
               </div>
-<h3 class="font-headline-md text-headline-md text-text-inverse mt-space-xs">
-                Evidence-Based Policy &amp; Inclusive Growth in Sub-Saharan Africa
-              </h3>
-</div>
-<p class="font-body-sm text-body-sm text-surface-container-high leading-relaxed">
-              Inviting empirical submissions examining post-fiscal crisis stability, labor market absorption, and the efficacy of public capital investments across emerging economies.
-            </p>
-<div class="p-space-md bg-surface-ink rounded-lg space-y-space-xs" style="background-color: #09131f; border-left: 3px solid #FF5500;">
-<div class="flex items-center justify-between font-caption text-caption">
-<span class="text-outline-variant uppercase tracking-wider">Submission Deadline</span>
-<span class="text-surface-bright font-semibold">March 31, 2026</span>
-</div>
-<div class="flex items-center justify-between font-caption text-caption">
-<span class="text-outline-variant uppercase tracking-wider">Publication Volume</span>
-<span class="text-surface-bright font-semibold">Vol. 14, Issue 1 (Spring)</span>
-</div>
-</div>
-<div class="pt-space-xs">
-<a class="w-full inline-flex items-center justify-center px-space-md py-space-sm rounded-lg bg-accent-tangerine hover:bg-accent-tangerine-hover text-text-inverse font-label-caps text-label-caps uppercase tracking-wider transition-colors shadow-md group" href="#">
-<span>Submit Manuscript Online</span>
-<span class="material-symbols-outlined text-[18px] ml-space-xs transition-transform group-hover:translate-x-1">upload_file</span>
-</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- =========================================================================
-       MODULE 6: PRACTICAL DELIVERY & APPLIED ASSIGNMENTS (Selected Projects)
-       ========================================================================= -->
-<section class="w-full bg-surface-base py-space-3xl">
-<div class="max-w-[1280px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
-<!-- Section Header -->
-<div class="space-y-space-xs mb-space-2xl max-w-3xl">
-<div class="inline-flex items-center gap-space-xs">
-<span class="w-2 h-2 rounded-full bg-accent-tangerine"></span>
-<span class="font-label-caps text-label-caps uppercase tracking-widest text-text-muted">Fieldwork &amp; Implementation</span>
-</div>
-<h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">
-          Practical Delivery &amp; Applied Assignments
-        </h2>
-<p class="font-body-lg text-body-lg text-text-secondary leading-relaxed pt-space-xs">
-          Our projects bring research and professional expertise into practical settings. Explore selected assignments, research initiatives and development engagements that demonstrate the range of issues we work on, the methods we apply and the outputs we deliver.
-        </p>
-</div>
-<!-- 3 Verified Project Cards -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg mb-space-xl">
-<!-- Assignment 1 -->
-<div class="bg-surface-porcelain rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between group">
-<div class="p-space-lg space-y-space-md">
-<div class="space-y-space-xs">
-<div class="flex items-center justify-between text-text-muted">
-<span class="px-2 py-0.5 rounded text-[11px] font-semibold tracking-wider uppercase" style="background-color:#eaf1f8; color:#132742;">Public Finance &amp; Macroeconomics</span>
-<span class="font-caption text-caption">West Africa</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-tangerine transition-colors">
-                Regional Public Expenditure &amp; Fiscal Resilience Review
-              </h3>
-</div>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Diagnostic assessment of sovereign budget elasticity and expenditure effectiveness during macroeconomic downturns.
-            </p>
-<div class="p-space-md bg-surface-base rounded-lg space-y-space-xs">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted block">Delivered Outputs</span>
-<ul class="font-caption text-caption text-text-secondary space-y-1">
-<li class="flex items-start gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-accent-tangerine mt-0.5">check_circle</span>
-<span>Fiscal diagnostic econometric model</span>
-</li>
-<li class="flex items-start gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-accent-tangerine mt-0.5">check_circle</span>
-<span>5 policy reform briefs for finance ministry</span>
-</li>
-<li class="flex items-start gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-accent-tangerine mt-0.5">check_circle</span>
-<span>Multi-year medium-term revenue framework</span>
-</li>
-</ul>
-</div>
-</div>
-<div class="p-space-lg pt-0">
-<a class="inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-primary group-hover:text-accent-tangerine transition-colors" href="#">
-<span>Review Case Engagement</span>
-<span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-</div>
-</div>
-<!-- Assignment 2 -->
-<div class="bg-surface-porcelain rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between group">
-<div class="p-space-lg space-y-space-md">
-<div class="space-y-space-xs">
-<div class="flex items-center justify-between text-text-muted">
-<span class="px-2 py-0.5 rounded text-[11px] font-semibold tracking-wider uppercase" style="background-color:#eaf1f8; color:#132742;">Public Health &amp; Development</span>
-<span class="font-caption text-caption">Regional Focus</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-tangerine transition-colors">
-                Health Systems Financing &amp; Service-Delivery Evaluation
-              </h3>
-</div>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Evaluating primary healthcare resource allocation and non-clinical administrative operational pipelines.
-            </p>
-<div class="p-space-md bg-surface-base rounded-lg space-y-space-xs">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted block">Delivered Outputs</span>
-<ul class="font-caption text-caption text-text-secondary space-y-1">
-<li class="flex items-start gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-accent-tangerine mt-0.5">check_circle</span>
-<span>Primary facility field survey dataset</span>
-</li>
-<li class="flex items-start gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-accent-tangerine mt-0.5">check_circle</span>
-<span>Operational health-care delivery roadmap</span>
-</li>
-<li class="flex items-start gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-accent-tangerine mt-0.5">check_circle</span>
-<span>M&amp;E longitudinal monitoring matrix</span>
-</li>
-</ul>
-</div>
-</div>
-<div class="p-space-lg pt-0">
-<a class="inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-primary group-hover:text-accent-tangerine transition-colors" href="#">
-<span>Review Case Engagement</span>
-<span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-</div>
-</div>
-<!-- Assignment 3 -->
-<div class="bg-surface-porcelain rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between group">
-<div class="p-space-lg space-y-space-md">
-<div class="space-y-space-xs">
-<div class="flex items-center justify-between text-text-muted">
-<span class="px-2 py-0.5 rounded text-[11px] font-semibold tracking-wider uppercase" style="background-color:#eaf1f8; color:#132742;">Environment &amp; Climate</span>
-<span class="font-caption text-caption">Sub-Saharan Africa</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-tangerine transition-colors">
-                Climate Vulnerability &amp; Sustainable Agriculture Feasibility
-              </h3>
-</div>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Spatial vulnerability profiling and macroeconomic feasibility of smallholder resilience finance models.
-            </p>
-<div class="p-space-md bg-surface-base rounded-lg space-y-space-xs">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted block">Delivered Outputs</span>
-<ul class="font-caption text-caption text-text-secondary space-y-1">
-<li class="flex items-start gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-accent-tangerine mt-0.5">check_circle</span>
-<span>Micro-climate geo-risk indices</span>
-</li>
-<li class="flex items-start gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-accent-tangerine mt-0.5">check_circle</span>
-<span>Baseline survey: 1,200 agricultural enterprises</span>
-</li>
-<li class="flex items-start gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-accent-tangerine mt-0.5">check_circle</span>
-<span>Institutional climate adaptation strategy</span>
-</li>
-</ul>
-</div>
-</div>
-<div class="p-space-lg pt-0">
-<a class="inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-primary group-hover:text-accent-tangerine transition-colors" href="#">
-<span>Review Case Engagement</span>
-<span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-</div>
-</div>
-</div>
-<!-- Action Footer -->
-<div class="text-center">
-<a class="inline-flex items-center justify-center px-space-lg py-space-sm rounded-lg bg-surface-porcelain hover:bg-surface-container text-text-primary font-label-caps text-label-caps uppercase tracking-wider transition-colors shadow-sm group" href="#">
-<span>View All Projects &amp; Case Studies</span>
-<span class="material-symbols-outlined text-[18px] ml-space-xs transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-</div>
-</div>
-</section>
-<!-- =========================================================================
-       MODULE 7: LATEST INSIGHTS & COMMENTARY
-       ========================================================================= -->
-<section class="w-full bg-surface-porcelain py-space-3xl">
-<div class="max-w-[1280px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
-<!-- Section Header -->
-<div class="space-y-space-xs mb-space-2xl max-w-3xl">
-<div class="inline-flex items-center gap-space-xs">
-<span class="w-2 h-2 rounded-full bg-accent-tangerine"></span>
-<span class="font-label-caps text-label-caps uppercase tracking-widest text-text-muted">Analysis &amp; Commentary</span>
-</div>
-<h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">
-          Latest Insights
-        </h2>
-<p class="font-body-lg text-body-lg text-text-secondary leading-relaxed pt-space-xs">
-          Our Insights section presents accessible analysis of economic developments, public policy, industry trends and emerging development issues. Read perspectives from SPM professionals and invited contributors, supported by evidence, data and relevant research.
-        </p>
-</div>
-<!-- 3 Editorial Article Cards -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg mb-space-xl">
-<!-- Article 1 -->
-<article class="bg-surface-base rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between group">
-<div class="p-space-lg space-y-space-sm">
-<div class="flex items-center justify-between text-text-muted">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-accent-tangerine font-semibold">Economic Insights</span>
-<span class="font-caption text-caption">6 min read</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-tangerine transition-colors">
-<a href="#">Navigating Fiscal Space and Debt Restructuring in Emerging African Economies</a>
-</h3>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Evaluating the structural limitations of current debt relief mechanisms and exploring domestic revenue enhancement pathways under monetary contraction.
-            </p>
-</div>
-<div class="p-space-lg pt-0 flex items-center justify-between font-caption text-caption text-text-muted">
-<span class="font-medium text-text-primary">SPM Research Group</span>
-<span>Nov 2026</span>
-</div>
-</article>
-<!-- Article 2 -->
-<article class="bg-surface-base rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between group">
-<div class="p-space-lg space-y-space-sm">
-<div class="flex items-center justify-between text-text-muted">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-accent-tangerine font-semibold">Policy Perspectives</span>
-<span class="font-caption text-caption">8 min read</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-tangerine transition-colors">
-<a href="#">Institutional Reforms in Public Procurement: Moving from Compliance to Performance</a>
-</h3>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Why procedural checklists frequently fail to prevent fiscal leakages, and how algorithmic performance benchmarks restore accountability.
-            </p>
-</div>
-<div class="p-space-lg pt-0 flex items-center justify-between font-caption text-caption text-text-muted">
-<span class="font-medium text-text-primary">Policy Advisory Practice</span>
-<span>Nov 2026</span>
-</div>
-</article>
-<!-- Article 3 -->
-<article class="bg-surface-base rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between group">
-<div class="p-space-lg space-y-space-sm">
-<div class="flex items-center justify-between text-text-muted">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-accent-tangerine font-semibold">Data Stories</span>
-<span class="font-caption text-caption">5 min read</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-tangerine transition-colors">
-<a href="#">Tracking Sub-National Inflation Volatility: What Household Consumption Surveys Reveal</a>
-</h3>
-<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-              Empirical evidence from granular household monitoring demonstrates geographic divergence in real food basket inflation across regional trade corridors.
-            </p>
-</div>
-<div class="p-space-lg pt-0 flex items-center justify-between font-caption text-caption text-text-muted">
-<span class="font-medium text-text-primary">Data &amp; Statistics Team</span>
-<span>Nov 2026</span>
-</div>
-</article>
-</div>
-<!-- Action Footer -->
-<div class="text-center">
-<a class="inline-flex items-center justify-center px-space-lg py-space-sm rounded-lg bg-surface-base hover:bg-surface-container text-text-primary font-label-caps text-label-caps uppercase tracking-wider transition-colors shadow-sm group" href="#">
-<span>Read All Policy Insights &amp; Articles</span>
-<span class="material-symbols-outlined text-[18px] ml-space-xs transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-</div>
-</div>
-</section>
-<!-- =========================================================================
-       MODULE 8: EVIDENCE & INSTITUTIONAL REACH (Impact Snapshot Strip)
-       ========================================================================= -->
-<section class="w-full bg-surface-graphite text-text-inverse py-space-2xl" style="background: linear-gradient(135deg, #0b1726 0%, #132742 50%, #0d1b2e 100%); border-top: 1px solid #1f3b60; border-bottom: 1px solid #1f3b60;">
-<div class="max-w-[1280px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-xl">
-<div class="space-y-space-xs">
-<span class="font-headline-lg text-headline-lg text-accent-tangerine font-semibold block">8</span>
-<h3 class="font-headline-sm text-headline-sm text-text-inverse">Specialist Practice Areas</h3>
-<p class="font-caption text-caption text-outline-variant">Integrated multidisciplinary advisory units across research, policy, statistics, and development.</p>
-</div>
-<div class="space-y-space-xs">
-<span class="font-headline-lg text-headline-lg text-accent-tangerine font-semibold block">4</span>
-<h3 class="font-headline-sm text-headline-sm text-text-inverse">Flagship Economic Indices</h3>
-<p class="font-caption text-caption text-outline-variant">Under active methodological development: EMI, ESI, IAI, and FSI diagnostic frameworks.</p>
-</div>
-<div class="space-y-space-xs">
-<span class="font-headline-lg text-headline-lg text-accent-tangerine font-semibold block">100%</span>
-<h3 class="font-headline-sm text-headline-sm text-text-inverse">Multidisciplinary Teams</h3>
-<p class="font-caption text-caption text-outline-variant">Direct practical collaboration between public institutions, sovereign ministries, and civic partners.</p>
-</div>
-<div class="space-y-space-xs">
-<span class="font-headline-lg text-headline-lg text-accent-tangerine font-semibold block">1</span>
-<h3 class="font-headline-sm text-headline-sm text-text-inverse">Scholarly Journal (SPM-JARD)</h3>
-<p class="font-caption text-caption text-outline-variant">Rigorous double-anonymous peer-reviewed open access platform for empirical development science.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- =========================================================================
-       MODULE 9: INSTITUTIONAL COLLABORATION & PARTNERS
-       ========================================================================= -->
-<section class="w-full bg-surface-base py-space-3xl">
-<div class="max-w-[1280px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
-<!-- Section Header -->
-<div class="space-y-space-xs mb-space-2xl max-w-3xl">
-<div class="inline-flex items-center gap-space-xs">
-<span class="w-2 h-2 rounded-full bg-accent-tangerine"></span>
-<span class="font-label-caps text-label-caps uppercase tracking-widest text-text-muted">Partnerships</span>
-</div>
-<h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">
-          Institutional Collaboration
-        </h2>
-<p class="font-body-lg text-body-lg text-text-secondary leading-relaxed pt-space-xs">
-          We value collaboration with institutions, professionals and organisations whose expertise and objectives complement our work. Our partnerships support knowledge exchange, research collaboration, technical delivery and capacity development.
-        </p>
-</div>
-<!-- Partner Archetype Visual Strip -->
-<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md mb-space-xl">
-<div class="p-space-lg bg-surface-porcelain rounded-xl shadow-sm flex flex-col items-center justify-center text-center space-y-space-sm group">
-<div class="w-12 h-12 rounded-full bg-surface-base flex items-center justify-center text-text-muted group-hover:text-accent-tangerine transition-colors shadow-sm" style="background-color: #eaf1f8; color: #132742; border: 1px solid #c8d9eb;">
-<span class="material-symbols-outlined text-[24px]">account_balance</span>
-</div>
-<div>
-<span class="font-headline-sm text-headline-sm text-text-primary block">Research Universities</span>
-<span class="font-caption text-caption text-text-muted">Academic Joint Studies</span>
-</div>
-</div>
-<div class="p-space-lg bg-surface-porcelain rounded-xl shadow-sm flex flex-col items-center justify-center text-center space-y-space-sm group">
-<div class="w-12 h-12 rounded-full bg-surface-base flex items-center justify-center text-text-muted group-hover:text-accent-tangerine transition-colors shadow-sm" style="background-color: #eaf1f8; color: #132742; border: 1px solid #c8d9eb;">
-<span class="material-symbols-outlined text-[24px]">public</span>
-</div>
-<div>
-<span class="font-headline-sm text-headline-sm text-text-primary block">Development Agencies</span>
-<span class="font-caption text-caption text-text-muted">Multilateral Interventions</span>
-</div>
-</div>
-<div class="p-space-lg bg-surface-porcelain rounded-xl shadow-sm flex flex-col items-center justify-center text-center space-y-space-sm group">
-<div class="w-12 h-12 rounded-full bg-surface-base flex items-center justify-center text-text-muted group-hover:text-accent-tangerine transition-colors shadow-sm" style="background-color: #eaf1f8; color: #132742; border: 1px solid #c8d9eb;">
-<span class="material-symbols-outlined text-[24px]">domain</span>
-</div>
-<div>
-<span class="font-headline-sm text-headline-sm text-text-primary block">Public Policy Institutes</span>
-<span class="font-caption text-caption text-text-muted">Policy Diagnostic Networks</span>
-</div>
-</div>
-<div class="p-space-lg bg-surface-porcelain rounded-xl shadow-sm flex flex-col items-center justify-center text-center space-y-space-sm group">
-<div class="w-12 h-12 rounded-full bg-surface-base flex items-center justify-center text-text-muted group-hover:text-accent-tangerine transition-colors shadow-sm" style="background-color: #eaf1f8; color: #132742; border: 1px solid #c8d9eb;">
-<span class="material-symbols-outlined text-[24px]">groups</span>
-</div>
-<div>
-<span class="font-headline-sm text-headline-sm text-text-primary block">Civil Society Entities</span>
-<span class="font-caption text-caption text-text-muted">Evidence &amp; Community Impact</span>
-</div>
-</div>
-</div>
-<!-- Provenance Note -->
-<div class="p-space-md bg-surface-porcelain rounded-lg text-center max-w-2xl mx-auto">
-<p class="font-caption text-caption text-text-muted">
-          SPM collaborates with universities, research institutions, public agencies, development partners, and civil-society institutions where shared objectives create measurable public value.
-        </p>
-</div>
-</div>
-</section>
-<!-- =========================================================================
-       MODULE 10: HOMEPAGE CLOSING CALL TO ACTION & CONTACT STRIP
-       ========================================================================= -->
-<section class="w-full bg-surface-porcelain py-space-3xl">
-<div class="max-w-[1280px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
-<div class="bg-surface-graphite text-text-inverse p-space-xl md:p-space-2xl rounded-2xl shadow-xl space-y-space-xl" style="background: linear-gradient(145deg, #0d1b2e 0%, #132742 70%, #183355 100%); border: 1px solid #223e63; box-shadow: 0 20px 40px -10px rgba(13, 27, 46, 0.4);">
-<div class="max-w-2xl space-y-space-sm">
-<span class="font-label-caps text-label-caps uppercase tracking-widest text-accent-tangerine font-semibold block">Engage With SPM</span>
-<h2 class="font-headline-lg text-headline-lg text-text-inverse tracking-tight">
-            Have a research, policy or development challenge?
-          </h2>
-<p class="font-body-lg text-body-lg text-surface-container-high leading-relaxed">
-            Let us explore how evidence, analysis and practical expertise can help. Contact SPM Professionals to discuss your organisation's needs.
-          </p>
-</div>
-<!-- High-Contrast Action Row -->
-<div class="flex flex-wrap items-center gap-space-md">
-<a class="inline-flex items-center justify-center px-space-xl py-space-sm rounded-lg bg-accent-tangerine hover:bg-accent-tangerine-hover text-text-inverse font-label-caps text-label-caps uppercase tracking-wider transition-all shadow-md group" href="#">
-<span>Start a Conversation</span>
-<span class="material-symbols-outlined text-[18px] ml-space-xs transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-<a class="inline-flex items-center justify-center px-space-lg py-space-sm rounded-lg bg-surface-graphite hover:bg-surface-ink text-text-inverse font-label-caps text-label-caps uppercase tracking-wider transition-all shadow-sm group" href="#">
-<span class="material-symbols-outlined text-[18px] mr-space-xs text-accent-tangerine">download</span>
-<span>Download Corporate Profile (PDF)</span>
-</a>
-</div>
-<!-- Direct Routing Matrix -->
-<div class="pt-space-lg grid grid-cols-1 md:grid-cols-3 gap-space-md text-surface-container-high">
-<div class="space-y-space-xs">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-outline-variant block">Institutional Enquiries</span>
-<p class="font-body-sm text-body-sm text-surface-bright font-medium">contact@spmprofessionals.com</p>
-</div>
-<div class="space-y-space-xs">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-outline-variant block">Advisory &amp; Policy Strategy</span>
-<p class="font-body-sm text-body-sm text-surface-bright font-medium">advisory@spmprofessionals.com</p>
-</div>
-<div class="space-y-space-xs">
-<span class="font-label-caps text-label-caps uppercase tracking-wider text-outline-variant block">Journal Submissions (SPM-JARD)</span>
-<p class="font-body-sm text-body-sm text-surface-bright font-medium">editorial@spmprofessionals.com</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-</div>
-<script>
-  (function initHeroMotionToggle() {
-    const btn = document.getElementById('hero-motion-toggle');
-    const bgLayer = document.getElementById('hero-bg-layer');
-    const icon = document.getElementById('toggle-icon');
-    const label = document.getElementById('toggle-label');
-    
-    if (!btn || !bgLayer || !icon || !label) return;
+              <span class="material-symbols-outlined text-[18px] text-text-secondary group-hover:text-spm-tangerine self-end" aria-hidden="true">arrow_forward</span>
+            </a>
 
-    let isPlaying = true;
+            <a href="service/single-service-template.html" class="group bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-deep-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="w-10 h-10 rounded-sm bg-status-info-bg text-data-steel inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">policy</span>
+                </span>
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-deep-navy group-hover:text-spm-tangerine">Policy Advisory</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">[Service summary: regulatory review, institutional reform, and public policy briefs]</p>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-text-secondary group-hover:text-spm-tangerine self-end" aria-hidden="true">arrow_forward</span>
+            </a>
 
-    btn.addEventListener('click', function() {
-      isPlaying = !isPlaying;
-      if (isPlaying) {
-        bgLayer.style.opacity = '0.3';
-        icon.textContent = 'pause_circle';
-        label.textContent = 'Motion Active';
-      } else {
-        bgLayer.style.opacity = '0.12';
-        icon.textContent = 'play_circle';
-        label.textContent = 'Motion Paused';
+            <a href="service/single-service-template.html" class="group bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-deep-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="w-10 h-10 rounded-sm bg-status-success-bg text-data-teal inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance</span>
+                </span>
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-deep-navy group-hover:text-spm-tangerine">Development Consulting</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">[Service summary: programme design, technical delivery, and institutional strengthening]</p>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-text-secondary group-hover:text-spm-tangerine self-end" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="service/single-service-template.html" class="group bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-deep-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="w-10 h-10 rounded-sm bg-status-warning-bg text-data-amber inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">health_and_safety</span>
+                </span>
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-deep-navy group-hover:text-spm-tangerine">Public Health</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">[Service summary: non-clinical health systems research, financing, and policy evaluation]</p>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-text-secondary group-hover:text-spm-tangerine self-end" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="service/single-service-template.html" class="group bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-deep-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="w-10 h-10 rounded-sm bg-status-success-bg text-data-teal inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+                </span>
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-deep-navy group-hover:text-spm-tangerine">Environment &amp; Climate</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">[Service summary: climate resilience policy, environmental assessment, and sustainability]</p>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-text-secondary group-hover:text-spm-tangerine self-end" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="service/single-service-template.html" class="group bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-deep-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="w-10 h-10 rounded-sm bg-status-info-bg text-data-steel inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">analytics</span>
+                </span>
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-deep-navy group-hover:text-spm-tangerine">Data &amp; Statistics</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">[Service summary: survey design, statistical architecture, and composite index methods]</p>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-text-secondary group-hover:text-spm-tangerine self-end" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="service/single-service-template.html" class="group bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-deep-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="w-10 h-10 rounded-sm bg-tangerine-glow text-spm-tangerine inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+                </span>
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-deep-navy group-hover:text-spm-tangerine">Capacity Building</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">[Service summary: executive training, analytical workshops, and institutional capability]</p>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-text-secondary group-hover:text-spm-tangerine self-end" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="service/single-service-template.html" class="group bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-deep-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="w-10 h-10 rounded-sm bg-porcelain-slate text-deep-navy inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span>
+                </span>
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-deep-navy group-hover:text-spm-tangerine">Monitoring &amp; Evaluation</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">[Service summary: baseline studies, impact evaluation, and results-framework tracking]</p>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-text-secondary group-hover:text-spm-tangerine self-end" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. FEATURED RESEARCH AND INDICES (White #FFFFFF; Flagship block: EMI, ESI, IAI, FSI) -->
+      <section id="research" class="bg-surface py-section border-b border-border-subtle">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-prose">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">Featured Research and Indices</h2>
+            <p data-design-text-token="standfirst" class="font-standfirst text-body-md lg:text-standfirst text-text-primary text-pretty">
+              Explore research and analytical products developed to deepen understanding of economic and development issues. Through SPM Economic Intelligence, we are developing structured indices, reports and data-led publications designed to make complex evidence more accessible to decision-makers and the wider public.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <article class="bg-soft-tint border border-border-subtle border-t-4 border-t-deep-navy rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-deep-navy">EMI</span>
+                  <span class="px-gutter-xs py-0.5 rounded-sm bg-surface border border-border-subtle font-label text-label-sm text-text-secondary">[Latest release]</span>
+                </div>
+                <span class="font-body text-body-sm text-text-primary">[Full index name to be confirmed]</span>
+              </div>
+              <dl class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-border-subtle font-caption text-caption text-text-secondary">
+                <div class="flex justify-between gap-2"><dt>Period covered:</dt><dd class="font-mono">[Period]</dd></div>
+                <div class="flex justify-between gap-2"><dt>Release date:</dt><dd class="font-mono">[Release date]</dd></div>
+                <div class="flex justify-between gap-2"><dt>Source note:</dt><dd class="font-mono">[Source note]</dd></div>
+              </dl>
+              <a href="research/single-index-page-template.html" class="inline-flex items-center gap-1 font-label text-label-sm text-deep-navy hover:text-spm-tangerine pt-gutter-xs">
+                <span>[Methodology link]</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <article class="bg-soft-tint border border-border-subtle border-t-4 border-t-spm-tangerine rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-deep-navy">ESI</span>
+                  <span class="px-gutter-xs py-0.5 rounded-sm bg-surface border border-border-subtle font-label text-label-sm text-text-secondary">[Latest release]</span>
+                </div>
+                <span class="font-body text-body-sm text-text-primary">[Full index name to be confirmed]</span>
+              </div>
+              <dl class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-border-subtle font-caption text-caption text-text-secondary">
+                <div class="flex justify-between gap-2"><dt>Period covered:</dt><dd class="font-mono">[Period]</dd></div>
+                <div class="flex justify-between gap-2"><dt>Release date:</dt><dd class="font-mono">[Release date]</dd></div>
+                <div class="flex justify-between gap-2"><dt>Source note:</dt><dd class="font-mono">[Source note]</dd></div>
+              </dl>
+              <a href="research/single-index-page-template.html" class="inline-flex items-center gap-1 font-label text-label-sm text-deep-navy hover:text-spm-tangerine pt-gutter-xs">
+                <span>[Methodology link]</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <article class="bg-soft-tint border border-border-subtle border-t-4 border-t-data-teal rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-deep-navy">IAI</span>
+                  <span class="px-gutter-xs py-0.5 rounded-sm bg-surface border border-border-subtle font-label text-label-sm text-text-secondary">[Latest release]</span>
+                </div>
+                <span class="font-body text-body-sm text-text-primary">[Full index name to be confirmed]</span>
+              </div>
+              <dl class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-border-subtle font-caption text-caption text-text-secondary">
+                <div class="flex justify-between gap-2"><dt>Period covered:</dt><dd class="font-mono">[Period]</dd></div>
+                <div class="flex justify-between gap-2"><dt>Release date:</dt><dd class="font-mono">[Release date]</dd></div>
+                <div class="flex justify-between gap-2"><dt>Source note:</dt><dd class="font-mono">[Source note]</dd></div>
+              </dl>
+              <a href="research/single-index-page-template.html" class="inline-flex items-center gap-1 font-label text-label-sm text-deep-navy hover:text-spm-tangerine pt-gutter-xs">
+                <span>[Methodology link]</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <article class="bg-soft-tint border border-border-subtle border-t-4 border-t-data-steel rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-deep-navy">FSI</span>
+                  <span class="px-gutter-xs py-0.5 rounded-sm bg-surface border border-border-subtle font-label text-label-sm text-text-secondary">[Latest release]</span>
+                </div>
+                <span class="font-body text-body-sm text-text-primary">[Full index name to be confirmed]</span>
+              </div>
+              <dl class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-border-subtle font-caption text-caption text-text-secondary">
+                <div class="flex justify-between gap-2"><dt>Period covered:</dt><dd class="font-mono">[Period]</dd></div>
+                <div class="flex justify-between gap-2"><dt>Release date:</dt><dd class="font-mono">[Release date]</dd></div>
+                <div class="flex justify-between gap-2"><dt>Source note:</dt><dd class="font-mono">[Source note]</dd></div>
+              </dl>
+              <a href="research/single-index-page-template.html" class="inline-flex items-center gap-1 font-label text-label-sm text-deep-navy hover:text-spm-tangerine pt-gutter-xs">
+                <span>[Methodology link]</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. JOURNAL HIGHLIGHTS (Porcelain Slate #F0F4F9) -->
+      <section id="journal" class="bg-porcelain-slate py-section border-b border-border-subtle">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm max-w-prose">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">Journal Highlights</h2>
+              <p data-design-text-token="standfirst" class="font-standfirst text-body-md lg:text-standfirst text-text-primary text-pretty">
+                SPM Journal of Applied Research and Development (SPM-JARD) provides a platform for scholarly and applied research addressing contemporary economic, social, institutional, scientific and development challenges. Explore the journal&#39;s aims and scope, read published articles and access information for authors and reviewers.
+              </p>
+            </div>
+            <div>
+              <a href="spm-jard_journal/submit_manuscript.html" class="inline-flex items-center justify-center min-h-[48px] px-gutter-xl py-gutter-sm rounded-sm bg-spm-tangerine text-on-primary font-label text-label-lg hover:bg-tangerine-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-navy transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Submit to SPM-JARD</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-surface border border-border-subtle border-t-4 border-t-deep-navy rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-border-subtle">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-deep-navy">[Current issue: Vol., Issue, Year]</span>
+              <span data-design-text-token="caption" class="font-mono text-caption text-text-secondary">[ISSN / DOI]</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="bg-soft-tint border border-border-subtle rounded-sm p-gutter-sm flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="px-gutter-xs py-0.5 rounded-sm bg-status-success-bg text-status-success font-label text-label-sm">Peer-reviewed</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">[Date]</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-headline text-label-md text-text-primary">[Latest article title to be supplied]</span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">[Author(s)]</span>
+              </div>
+
+              <div class="bg-soft-tint border border-border-subtle rounded-sm p-gutter-sm flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="px-gutter-xs py-0.5 rounded-sm bg-status-success-bg text-status-success font-label text-label-sm">Peer-reviewed</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">[Date]</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-headline text-label-md text-text-primary">[Latest article title to be supplied]</span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">[Author(s)]</span>
+              </div>
+            </div>
+
+            <div class="bg-tangerine-glow border border-dashed border-placeholder-border rounded-sm p-gutter-sm flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-status-warning">Call for papers</span>
+              <span data-design-text-token="caption" class="font-mono text-caption text-text-primary">[Theme and submission deadline to be supplied]</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PROJECTS (White #FFFFFF; 3 project cards) -->
+      <section id="projects" class="bg-surface py-section border-b border-border-subtle">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-prose">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">Projects</h2>
+            <p data-design-text-token="standfirst" class="font-standfirst text-body-md lg:text-standfirst text-text-primary text-pretty">
+              Our projects bring research and professional expertise into practical settings. Explore selected assignments, research initiatives and development engagements that demonstrate the range of issues we work on, the methods we apply and the outputs we deliver.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-soft-tint border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-sm bg-status-success-bg text-status-success font-label text-label-sm border border-border-subtle">[Status: Completed]</span>
+                  <span class="font-mono text-caption text-text-secondary">[Period]</span>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">[Project title to be supplied]</h3>
+                <div class="flex flex-wrap gap-gutter-sm font-caption text-caption text-text-secondary">
+                  <span>Sector: <strong class="font-normal text-text-primary">[Sector]</strong></span>
+                  <span>·</span>
+                  <span>Location: <strong class="font-normal text-text-primary">[Location]</strong></span>
+                </div>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary pt-gutter-sm border-t border-border-subtle">[Outcome summary to be supplied]</p>
+            </article>
+
+            <article class="bg-soft-tint border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-sm bg-status-info-bg text-status-info font-label text-label-sm border border-border-subtle">[Status: Ongoing]</span>
+                  <span class="font-mono text-caption text-text-secondary">[Period]</span>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">[Project title to be supplied]</h3>
+                <div class="flex flex-wrap gap-gutter-sm font-caption text-caption text-text-secondary">
+                  <span>Sector: <strong class="font-normal text-text-primary">[Sector]</strong></span>
+                  <span>·</span>
+                  <span>Location: <strong class="font-normal text-text-primary">[Location]</strong></span>
+                </div>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary pt-gutter-sm border-t border-border-subtle">[Outcome summary to be supplied]</p>
+            </article>
+
+            <article class="bg-soft-tint border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-sm bg-status-success-bg text-status-success font-label text-label-sm border border-border-subtle">[Status: Completed]</span>
+                  <span class="font-mono text-caption text-text-secondary">[Period]</span>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">[Project title to be supplied]</h3>
+                <div class="flex flex-wrap gap-gutter-sm font-caption text-caption text-text-secondary">
+                  <span>Sector: <strong class="font-normal text-text-primary">[Sector]</strong></span>
+                  <span>·</span>
+                  <span>Location: <strong class="font-normal text-text-primary">[Location]</strong></span>
+                </div>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary pt-gutter-sm border-t border-border-subtle">[Outcome summary to be supplied]</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. LATEST INSIGHTS (Porcelain Slate #F0F4F9; 3 article cards) -->
+      <section id="insights" class="bg-porcelain-slate py-section border-b border-border-subtle">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-prose">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">Latest Insights</h2>
+              <p data-design-text-token="standfirst" class="font-standfirst text-body-md lg:text-standfirst text-text-primary text-pretty">
+                Our Insights section presents accessible analysis of economic developments, public policy, industry trends and emerging development issues. Read perspectives from SPM professionals and invited contributors, supported by evidence, data and relevant research.
+              </p>
+            </div>
+            <a href="insights/index.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] shrink-0 font-label text-label-md text-deep-navy hover:text-spm-tangerine focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine">
+              <span data-design-text-token="label-md">Read the latest insights</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="self-start px-gutter-sm py-0.5 rounded-sm bg-tangerine-glow text-status-warning font-label text-label-sm">[Economic Insights]</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">[Article title to be supplied]</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">[Standfirst summary to be supplied]</p>
+              </div>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary pt-gutter-sm border-t border-border-subtle">[Author] · [Date]</span>
+            </article>
+
+            <article class="bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="self-start px-gutter-sm py-0.5 rounded-sm bg-status-info-bg text-status-info font-label text-label-sm">[Policy Perspectives]</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">[Article title to be supplied]</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">[Standfirst summary to be supplied]</p>
+              </div>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary pt-gutter-sm border-t border-border-subtle">[Author] · [Date]</span>
+            </article>
+
+            <article class="bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="self-start px-gutter-sm py-0.5 rounded-sm bg-porcelain-slate text-deep-navy font-label text-label-sm">[Data Stories]</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">[Article title to be supplied]</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">[Standfirst summary to be supplied]</p>
+              </div>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary pt-gutter-sm border-t border-border-subtle">[Author] · [Date]</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. TRACK RECORD STAT STRIP (Dark Midnight Navy matching attached reference, centered numbers) -->
+      <section id="track-record" class="bg-midnight-navy text-on-midnight-navy py-section border-b border-mid-navy">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl text-center">
+            <div class="flex flex-col items-center gap-gutter-xs">
+              <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-spm-tangerine tabular-nums">1200+</span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-midnight-navy">Trusted by 1200+ clients</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-midnight-navy/75 max-w-xs">[Supporting caption to be supplied]</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-gutter-xs">
+              <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-spm-tangerine tabular-nums">1262</span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-midnight-navy">1262 projects done</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-midnight-navy/75 max-w-xs">[Supporting caption to be supplied]</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-gutter-xs">
+              <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-spm-tangerine tabular-nums">15+</span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-midnight-navy">15+ years of experience</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-midnight-navy/75 max-w-xs">[Supporting caption to be supplied]</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. PARTNERS (Porcelain Slate #F0F4F9; continuous scrolling logo marquee) -->
+      <section id="partners" class="bg-porcelain-slate py-section border-b border-border-subtle overflow-hidden">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-lg mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-prose">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">Partners</h2>
+            <p data-design-text-token="standfirst" class="font-standfirst text-body-md lg:text-standfirst text-text-primary text-pretty">
+              We value collaboration with institutions, professionals and organisations whose expertise and objectives complement our work. Our partnerships support knowledge exchange, research collaboration, technical delivery and capacity development.
+            </p>
+          </div>
+        </div>
+
+        <!-- Continuous Horizontal Scrolling Logo Track -->
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl">
+          <div class="relative w-full overflow-hidden">
+            <div class="animate-partner-marquee gap-gutter-lg">
+              <div class="w-48 h-20 shrink-0 bg-surface border border-dashed border-placeholder-border rounded-sm flex items-center justify-center"><span class="font-mono text-mono-md text-text-secondary">[Partner logo 1]</span></div>
+              <div class="w-48 h-20 shrink-0 bg-surface border border-dashed border-placeholder-border rounded-sm flex items-center justify-center"><span class="font-mono text-mono-md text-text-secondary">[Partner logo 2]</span></div>
+              <div class="w-48 h-20 shrink-0 bg-surface border border-dashed border-placeholder-border rounded-sm flex items-center justify-center"><span class="font-mono text-mono-md text-text-secondary">[Partner logo 3]</span></div>
+              <div class="w-48 h-20 shrink-0 bg-surface border border-dashed border-placeholder-border rounded-sm flex items-center justify-center"><span class="font-mono text-mono-md text-text-secondary">[Partner logo 4]</span></div>
+              <div class="w-48 h-20 shrink-0 bg-surface border border-dashed border-placeholder-border rounded-sm flex items-center justify-center"><span class="font-mono text-mono-md text-text-secondary">[Partner logo 5]</span></div>
+              <div class="w-48 h-20 shrink-0 bg-surface border border-dashed border-placeholder-border rounded-sm flex items-center justify-center"><span class="font-mono text-mono-md text-text-secondary">[Partner logo 6]</span></div>
+              <!-- Duplicate set for seamless loop -->
+              <div class="w-48 h-20 shrink-0 bg-surface border border-dashed border-placeholder-border rounded-sm flex items-center justify-center" aria-hidden="true"><span class="font-mono text-mono-md text-text-secondary">[Partner logo 1]</span></div>
+              <div class="w-48 h-20 shrink-0 bg-surface border border-dashed border-placeholder-border rounded-sm flex items-center justify-center" aria-hidden="true"><span class="font-mono text-mono-md text-text-secondary">[Partner logo 2]</span></div>
+              <div class="w-48 h-20 shrink-0 bg-surface border border-dashed border-placeholder-border rounded-sm flex items-center justify-center" aria-hidden="true"><span class="font-mono text-mono-md text-text-secondary">[Partner logo 3]</span></div>
+              <div class="w-48 h-20 shrink-0 bg-surface border border-dashed border-placeholder-border rounded-sm flex items-center justify-center" aria-hidden="true"><span class="font-mono text-mono-md text-text-secondary">[Partner logo 4]</span></div>
+              <div class="w-48 h-20 shrink-0 bg-surface border border-dashed border-placeholder-border rounded-sm flex items-center justify-center" aria-hidden="true"><span class="font-mono text-mono-md text-text-secondary">[Partner logo 5]</span></div>
+              <div class="w-48 h-20 shrink-0 bg-surface border border-dashed border-placeholder-border rounded-sm flex items-center justify-center" aria-hidden="true"><span class="font-mono text-mono-md text-text-secondary">[Partner logo 6]</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. TESTIMONIALS (White #FFFFFF; 3 placeholder testimonials) -->
+      <section id="testimonial" class="bg-surface py-section border-b border-border-subtle">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">Testimonials</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <blockquote class="bg-soft-tint border border-border-subtle rounded-sm p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-[28px] text-deep-navy/30 select-none" aria-hidden="true">format_quote</span>
+                <p data-design-text-token="body-lg" class="font-headline text-body-md lg:text-body-lg text-text-primary">[Approved quote to be supplied]</p>
+              </div>
+              <footer class="font-body text-body-sm text-text-secondary pt-gutter-md border-t border-border-subtle">
+                <span class="block font-bold text-text-primary">[Full name]</span>
+                <span>[Position], [Organisation]</span>
+              </footer>
+            </blockquote>
+
+            <blockquote class="bg-soft-tint border border-border-subtle rounded-sm p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-[28px] text-deep-navy/30 select-none" aria-hidden="true">format_quote</span>
+                <p data-design-text-token="body-lg" class="font-headline text-body-md lg:text-body-lg text-text-primary">[Approved quote to be supplied]</p>
+              </div>
+              <footer class="font-body text-body-sm text-text-secondary pt-gutter-md border-t border-border-subtle">
+                <span class="block font-bold text-text-primary">[Full name]</span>
+                <span>[Position], [Organisation]</span>
+              </footer>
+            </blockquote>
+
+            <blockquote class="bg-soft-tint border border-border-subtle rounded-sm p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-[28px] text-deep-navy/30 select-none" aria-hidden="true">format_quote</span>
+                <p data-design-text-token="body-lg" class="font-headline text-body-md lg:text-body-lg text-text-primary">[Approved quote to be supplied]</p>
+              </div>
+              <footer class="font-body text-body-sm text-text-secondary pt-gutter-md border-t border-border-subtle">
+                <span class="block font-bold text-text-primary">[Full name]</span>
+                <span>[Position], [Organisation]</span>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. CLOSING CTA BAND (Porcelain Slate outer light wrapper, rounded Midnight Navy card matching attached reference, WITHOUT "ENGAGE WITH SPM") -->
+      <section id="contact" class="bg-porcelain-slate py-section">
+        <div class="max-w-[1040px] mx-auto px-gutter-md lg:px-gutter-xl">
+          <div class="bg-midnight-navy text-on-midnight-navy rounded-lg p-gutter-xl lg:p-12 flex flex-col gap-gutter-lg shadow-lg">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-midnight-navy max-w-xl text-balance">
+              Have a research, policy or development challenge?
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-md lg:text-body-lg text-on-midnight-navy/85 max-w-prose text-pretty">
+              Let us explore how evidence, analysis and practical expertise can help. Contact SPM Professionals to discuss your organisation&#39;s needs.
+            </p>
+
+            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-gutter-md pt-gutter-xs">
+              <a href="contact.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-gutter-sm rounded-sm bg-spm-tangerine text-on-primary font-label text-label-md uppercase tracking-wider hover:bg-tangerine-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface">
+                <span data-design-text-token="label-md">START A CONVERSATION</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="about.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-gutter-sm rounded-sm bg-deep-navy border border-on-midnight-navy/25 text-on-midnight-navy font-label text-label-md uppercase tracking-wider hover:bg-mid-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spm-tangerine">
+                <span class="material-symbols-outlined text-[18px] text-spm-tangerine" aria-hidden="true">download</span>
+                <span data-design-text-token="label-md">DOWNLOAD CORPORATE PROFILE (PDF)</span>
+              </a>
+            </div>
+
+            <div class="pt-gutter-lg mt-gutter-xs border-t border-on-midnight-navy/15 grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase tracking-wider text-on-midnight-navy/60">INSTITUTIONAL ENQUIRIES</span>
+                <span class="font-mono text-body-sm text-on-midnight-navy">[Email]</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase tracking-wider text-on-midnight-navy/60">ADVISORY &amp; POLICY STRATEGY</span>
+                <span class="font-mono text-body-sm text-on-midnight-navy">[Email]</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase tracking-wider text-on-midnight-navy/60">TELEPHONE</span>
+                <span class="font-mono text-body-sm text-on-midnight-navy">[Telephone]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 12. FOOTER BOOKEND (Dark Midnight Navy #0B1524, White Text) -->
+    <footer class="bg-midnight-navy text-on-midnight-navy pt-section pb-gutter-xl border-t border-mid-navy">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA-eKNLJI-eEZUuRHBhX5COwivDiJpEnv3bm9swxQjnAxQFa_HK89JOkUrOhJlz__eJuBfGWqARRXnu74-MyrS0_o0XR3dG1O9Sg6jQeUlZmwwX269LdRGHn6KIl1zfAj0kJpaC8B6eVoEYOg4-4IUJGpX4QQVB2gUQB9m8WI4d2fIKDgZnQ2laHXDfVHrQP6BaoKE0hGuq__ery8cHmgJs27pVEYsmZTp2Wnkqi_I_oslgktihbLD3ZrY" alt="SPM Professionals" class="h-10 w-auto object-contain self-start">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-midnight-navy/85 max-w-prose">
+              SPM Professionals is a multidisciplinary research, advisory and development organisation providing economic intelligence, applied research, policy advisory and capacity-development solutions. We work to support informed decisions, stronger institutions and sustainable outcomes.
+            </p>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+            <ul class="grid grid-cols-2 lg:grid-cols-1 gap-gutter-xs font-body text-body-sm text-on-midnight-navy/85">
+              <li><a href="about.html" class="hover:text-tangerine-ember inline-block py-1">About SPM</a></li>
+              <li><a href="service/index.html" class="hover:text-tangerine-ember inline-block py-1">Services</a></li>
+              <li><a href="research/index.html" class="hover:text-tangerine-ember inline-block py-1">Research</a></li>
+              <li><a href="spm-jard_journal/index.html" class="hover:text-tangerine-ember inline-block py-1">SPM-JARD</a></li>
+              <li><a href="insights/index.html" class="hover:text-tangerine-ember inline-block py-1">Insights</a></li>
+              <li><a href="track-record/index.html" class="hover:text-tangerine-ember inline-block py-1">Track Record</a></li>
+              <li><a href="contact.html" class="hover:text-tangerine-ember inline-block py-1">Contact</a></li>
+            </ul>
+          </div>
+
+          <div id="newsletter" class="lg:col-span-4 flex flex-col gap-gutter-sm">
+            <form class="flex flex-col gap-gutter-sm" onsubmit="event.preventDefault();">
+              <label for="footer-newsletter-email" class="font-label text-label-sm text-on-midnight-navy">[Newsletter]</label>
+              <div class="flex flex-col sm:flex-row gap-gutter-sm">
+                <input id="footer-newsletter-email" type="email" required placeholder="[Email]" class="flex-1 min-h-[44px] px-gutter-md rounded-sm bg-mid-navy border border-on-midnight-navy/25 text-on-midnight-navy placeholder:text-on-midnight-navy/60 focus:border-spm-tangerine focus:ring-2 focus:ring-spm-tangerine focus:outline-none">
+                <button type="submit" class="min-h-[44px] px-gutter-lg rounded-sm bg-spm-tangerine text-on-primary font-label text-label-lg hover:bg-tangerine-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface">
+                  <span data-design-text-token="label-lg">[Subscribe]</span>
+                </button>
+              </div>
+            </form>
+            <div class="pt-gutter-sm">
+              <span data-design-text-token="caption" class="font-caption text-caption text-on-midnight-navy/75">[Social links]</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-on-midnight-navy/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md font-caption text-caption text-on-midnight-navy/75">
+          <span>© [Year] SPM Professionals. All rights reserved.</span>
+          <div class="flex items-center gap-gutter-lg">
+            <a href="#privacy" class="hover:text-on-midnight-navy">Privacy Policy</a>
+            <a href="#terms" class="hover:text-on-midnight-navy">Terms of Use</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var header = document.getElementById('site-header');
+      function updateHeader() {
+        if (window.scrollY > 40) {
+          header.classList.remove('bg-midnight-navy/85', 'text-on-midnight-navy', 'border-on-midnight-navy/10');
+          header.classList.add('bg-surface', 'text-deep-navy', 'border-border-subtle', 'shadow-sm');
+        } else {
+          header.classList.add('bg-midnight-navy/85', 'text-on-midnight-navy', 'border-on-midnight-navy/10');
+          header.classList.remove('bg-surface', 'text-deep-navy', 'border-border-subtle', 'shadow-sm');
+        }
       }
-    });
-  })();
-</script></main><footer class="w-full bg-surface-graphite text-text-inverse border-t border-border-strong" style="background-color: #0b1726; border-top: 1px solid #1f3b60;"><div class="max-w-[1280px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop py-space-3xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-xl pb-space-2xl border-b border-outline/30"><div class="space-y-space-md"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded bg-surface-base flex items-center justify-center"><span class="font-headline-sm text-headline-sm text-primary font-bold">S</span></div><span class="font-headline-sm text-headline-sm tracking-tight text-text-inverse font-semibold">SPM Professionals</span></div><p class="font-body-sm text-body-sm text-outline-variant leading-relaxed">SPM Professionals delivers evidence-based economic research, policy advisory and development solutions to support better decisions, stronger institutions and sustainable outcomes.</p></div><div><h3 class="font-label-caps text-label-caps uppercase tracking-widest text-text-inverse mb-space-md font-semibold">Core Practices</h3><ul class="space-y-space-xs font-body-sm text-body-sm text-outline-variant"><li><a class="hover:text-text-inverse transition-colors" href="#">Economic Research</a></li><li><a class="hover:text-text-inverse transition-colors" href="#">Policy Advisory</a></li><li><a class="hover:text-text-inverse transition-colors" href="#">Development Consulting</a></li><li><a class="hover:text-text-inverse transition-colors" href="#">Public Health</a></li><li><a class="hover:text-text-inverse transition-colors" href="#">Environment &amp; Climate</a></li><li><a class="hover:text-text-inverse transition-colors" href="#">Data &amp; Statistics</a></li><li><a class="hover:text-text-inverse transition-colors" href="#">Capacity Building</a></li><li><a class="hover:text-text-inverse transition-colors" href="#">Monitoring &amp; Evaluation</a></li></ul></div><div><h3 class="font-label-caps text-label-caps uppercase tracking-widest text-text-inverse mb-space-md font-semibold">Flagship Knowledge</h3><ul class="space-y-space-xs font-body-sm text-body-sm text-outline-variant"><li><a class="hover:text-text-inverse transition-colors" href="#">SPM Economic Intelligence</a></li><li><a class="hover:text-text-inverse transition-colors" href="#">EMI / ESI / IAI / FSI Indices</a></li><li><a class="hover:text-text-inverse transition-colors" href="#">SPM-JARD Journal</a></li><li><a class="hover:text-text-inverse transition-colors" href="#">Reports &amp; Working Papers</a></li><li><a class="hover:text-text-inverse transition-colors" href="#">Insight Commentary</a></li></ul></div><div><h3 class="font-label-caps text-label-caps uppercase tracking-widest text-text-inverse mb-space-md font-semibold">Institution &amp; Engagement</h3><ul class="space-y-space-xs font-body-sm text-body-sm text-outline-variant"><li><a class="hover:text-text-inverse transition-colors" href="#">About SPM</a></li><li><a class="hover:text-text-inverse transition-colors" href="#">Leadership</a></li><li><a class="hover:text-text-inverse transition-colors" href="#">Institutional Partnerships</a></li><li><a class="hover:text-text-inverse transition-colors" href="#">Track Record</a></li><li><a class="hover:text-text-inverse transition-colors" href="#">Case Studies</a></li><li><a class="hover:text-text-inverse transition-colors" href="#">Contact &amp; Enquiries</a></li></ul></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-sm font-caption text-caption text-outline-variant"><p>Copyright © 2026 SPM Professionals. All rights reserved.</p><div class="flex flex-wrap items-center gap-space-md"><a class="hover:text-text-inverse transition-colors" href="#">Privacy Policy</a><span>|</span><a class="hover:text-text-inverse transition-colors" href="#">Cookie Notice</a><span>|</span><a class="hover:text-text-inverse transition-colors" href="#">Terms of Use</a><span>|</span><span class="text-outline">Accessible research and policy evidence.</span></div></div></div></footer>
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+
+      var searchToggle = document.getElementById('search-toggle');
+      var searchPanel = document.getElementById('header-search-panel');
+      if (searchToggle && searchPanel) {
+        searchToggle.addEventListener('click', function () {
+          var expanded = searchToggle.getAttribute('aria-expanded') === 'true';
+          searchToggle.setAttribute('aria-expanded', String(!expanded));
+          searchPanel.classList.toggle('hidden');
+        });
+      }
+
+      var mobileToggle = document.getElementById('mobile-menu-toggle');
+      var mobileDrawer = document.getElementById('mobile-nav-drawer');
+      var mobileIcon = document.getElementById('mobile-menu-icon');
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', function () {
+          var expanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+          mobileToggle.setAttribute('aria-expanded', String(!expanded));
+          mobileDrawer.classList.toggle('hidden');
+          mobileIcon.textContent = expanded ? 'menu' : 'close';
+        });
+      }
+
+      var heroVideo = document.getElementById('hero-video');
+      var videoToggle = document.getElementById('hero-video-toggle');
+      var videoIcon = document.getElementById('hero-video-icon');
+      var videoLabel = document.getElementById('hero-video-label');
+      if (videoToggle) {
+        videoToggle.addEventListener('click', function () {
+          var paused = videoToggle.getAttribute('aria-pressed') === 'true';
+          if (heroVideo) {
+            if (paused) {
+              heroVideo.play();
+            } else {
+              heroVideo.pause();
+            }
+          }
+          videoToggle.setAttribute('aria-pressed', String(!paused));
+          videoIcon.textContent = paused ? 'pause' : 'play_arrow';
+          videoLabel.textContent = paused ? 'Pause' : 'Play';
+          videoToggle.setAttribute('aria-label', paused ? 'Pause background video' : 'Play background video');
+        });
+      }
+    })();
+  </script>
+
+
 </body></html>
