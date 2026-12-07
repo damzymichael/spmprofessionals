@@ -2,9 +2,21 @@ import type { Field, GroupField } from 'payload'
 
 import deepMerge from '@/utilities/deepMerge'
 
-export type LinkAppearances = 'default' | 'outline'
+export type LinkAppearances = 'primary' | 'secondary' | 'text' | 'default' | 'outline'
 
 export const appearanceOptions: Record<LinkAppearances, { label: string; value: string }> = {
+  primary: {
+    label: 'Primary (Tangerine)',
+    value: 'primary',
+  },
+  secondary: {
+    label: 'Secondary (Navy / Outline)',
+    value: 'secondary',
+  },
+  text: {
+    label: 'Text Link',
+    value: 'text',
+  },
   default: {
     label: 'Default',
     value: 'default',
@@ -75,7 +87,17 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
         condition: (_, siblingData) => siblingData?.type === 'reference',
       },
       label: 'Document to link to',
-      relationTo: ['pages', 'posts'],
+      relationTo: [
+        'pages',
+        'services',
+        'insights',
+        'publications',
+        'indices',
+        'projects',
+        'case-studies',
+        'colloquium-editions',
+        'academy-programmes',
+      ] as never,
       required: true,
     },
     {

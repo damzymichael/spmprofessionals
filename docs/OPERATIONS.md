@@ -1,0 +1,76 @@
+# SPM Professionals Website — Operations & Handover Guide
+
+## 1. Architecture Overview
+- **Frontend & CMS:** Next.js 16 (App Router) + Payload CMS 3.94.2 (`src/payload.config.ts`)
+- **Database:** MongoDB (`@payloadcms/db-mongodb`, `MONGODB_URI` or `DATABASE_URL`)
+- **Media Storage:** Cloudinary (`cloudinary` v2 SDK via `@payloadcms/plugin-cloud-storage` adapter in `src/lib/cloudinaryAdapter.ts`; local disk fallback in dev when Cloudinary env vars are omitted)
+- **Email Transport:** Resend (`RESEND_API_KEY`) or SMTP (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`); console-log transport in local dev
+
+---
+
+## 2. Environment Variables (see `.env.example`)
+- `DATABASE_URL` / `MONGODB_URI`: MongoDB connection string
+- `PAYLOAD_SECRET`: Random 32+ char secret for JWT/session encryption
+- `NEXT_PUBLIC_SERVER_URL`: Canonical public URL (no trailing slash)
+- `CRON_SECRET`: Bearer token for `/api/payload-jobs/run`
+- `PREVIEW_SECRET`: Secret for Draft/Live Preview
+- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_FOLDER`
+- `SMTP_*` or `RESEND_API_KEY`, `SMTP_FROM`
+- `NEWSLETTER_PROVIDER`: `store-only` (default) | `mailchimp` | `brevo`
+- `NEXT_PUBLIC_GA_ID` or `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (optional, consent-aware)
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` or `HCAPTCHA_SECRET_KEY` (optional)
+- `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`
+
+---
+
+## 3. Cloudinary Checklist
+1. Ensure **PDF and ZIP delivery** is enabled in Cloudinary Security Settings (*Settings → Security → PDF and ZIP files delivery* = Allowed). Without this, `/api/download/[id]` redirects to Cloudinary will return 401/403 for PDFs.
+2. Check your Cloudinary plan's **per-file size limits** (free tier: 10 MB images/raw, 100 MB video).
+3. For **20–50 MB hero videos** on serverless hosts (which cap request bodies around 4.5 MB), either:
+   - Use the signed direct-upload endpoint (`POST /api/cloudinary/sign`) or upload directly to Cloudinary and paste the URL/asset, OR
+   - Compress hero loops to 10–15 seconds, 1080p or lower, MP4 (H.264) / WebM (~3–5 MB).
+4. **Asset Backup:** Enable Cloudinary auto-backup to an S3/GCS bucket or schedule periodic exports via the Cloudinary Admin API.
+
+---
+
+## 4. MongoDB Schema Changes & Backups
+- MongoDB does **not** use SQL migrations. Structural changes are applied by updating `src/payload.config.ts` and running `pnpm seed:spm` (idempotent).
+- **Backups:**
+  - If hosted on MongoDB Atlas: enable **Continuous Cloud Backup / Snapshots** with point-in-time recovery.
+  - Otherwise, schedule `mongodump --uri="$MONGODB_URI" --archive=spm-backup-$(date +%F).gz --gzip`.
+- **Restore Test Procedure:**
+  1. Restore archive to a staging database: `mongorestore --uri="$STAGING_MONGODB_URI" --archive=spm-backup.gz --gzip --drop`
+  2. Start the app against staging and verify `/`, `/admin`, `/services`, and `/research`.
+
+---
+
+## 5. Scheduled Publishing Cron Runner
+Payload's `schedulePublish` queues jobs in `payload-jobs`. Configure your host's cron (e.g. Vercel Cron or system crontab) to call every 5 minutes:
+```bash
+curl -H "Authorization: Bearer $CRON_SECRET" https://your-domain.org/api/payload-jobs/run
+```
+
+---
+
+## 6. Security & Access Control
+- **MFA Mitigation:** Payload's built-in email/password auth does not include native TOTP MFA. Enforce host-level SSO / Cloudflare Access / IP allow-listing on `/admin`, plus strong unique passwords (14+ chars). Lockout after 5 failed attempts (10 min) is enabled on `users`.
+- **Least Privilege:** Only `administrator` and `publisher` roles can set `_status: published` (enforced server-side in `src/access/roles.ts`).
+- **Headers:** `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, and `Permissions-Policy` are configured in `next.config.ts`.
+
+---
+
+## 7. Redirects Import
+1. Populate `docs/REDIRECT_MAP_TEMPLATE.csv` (`from,to,type`).
+2. Run `npm run import:redirects` (or `pnpm import:redirects`).
+
+---
+
+## 8. Ownership & Handover Checklist
+- [ ] Domain & DNS registrar under SPM Professionals account
+- [ ] Hosting account (e.g. Vercel / cloud VM) under SPM Professionals
+- [ ] MongoDB Atlas cluster & backups under SPM Professionals
+- [ ] Cloudinary account under SPM Professionals
+- [ ] GitHub/source repository under SPM Professionals
+- [ ] Email provider (SMTP / Resend) & Newsletter provider under SPM Professionals
+- [ ] Analytics (GA4 / Plausible) under SPM Professionals
+- [ ] Initial Administrator password rotated from `SEED_ADMIN_PASSWORD`

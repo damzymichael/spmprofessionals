@@ -68,10 +68,27 @@ export interface Config {
   blocks: {};
   collections: {
     pages: Page;
+    services: Service;
+    publications: Publication;
+    indices: Index;
+    'index-releases': IndexRelease;
+    insights: Insight;
+    'insight-categories': InsightCategory;
+    projects: Project;
+    'case-studies': CaseStudy;
+    testimonials: Testimonial;
+    partners: Partner;
+    'impact-indicators': ImpactIndicator;
     posts: Post;
+    people: Person;
     media: Media;
     categories: Category;
+    'newsletter-subscribers': NewsletterSubscriber;
+    'editorial-board': EditorialBoard;
+    'colloquium-editions': ColloquiumEdition;
+    'academy-programmes': AcademyProgramme;
     users: User;
+    'audit-log': AuditLog;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -90,10 +107,27 @@ export interface Config {
   };
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
+    services: ServicesSelect<false> | ServicesSelect<true>;
+    publications: PublicationsSelect<false> | PublicationsSelect<true>;
+    indices: IndicesSelect<false> | IndicesSelect<true>;
+    'index-releases': IndexReleasesSelect<false> | IndexReleasesSelect<true>;
+    insights: InsightsSelect<false> | InsightsSelect<true>;
+    'insight-categories': InsightCategoriesSelect<false> | InsightCategoriesSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
+    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    partners: PartnersSelect<false> | PartnersSelect<true>;
+    'impact-indicators': ImpactIndicatorsSelect<false> | ImpactIndicatorsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
+    people: PeopleSelect<false> | PeopleSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    'newsletter-subscribers': NewsletterSubscribersSelect<false> | NewsletterSubscribersSelect<true>;
+    'editorial-board': EditorialBoardSelect<false> | EditorialBoardSelect<true>;
+    'colloquium-editions': ColloquiumEditionsSelect<false> | ColloquiumEditionsSelect<true>;
+    'academy-programmes': AcademyProgrammesSelect<false> | AcademyProgrammesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -110,12 +144,22 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    'site-settings': SiteSetting;
     header: Header;
     footer: Footer;
+    homepage: Homepage;
+    'enquiry-routing': EnquiryRouting;
+    announcement: Announcement;
+    'journal-settings': JournalSetting;
   };
   globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    homepage: HomepageSelect<false> | HomepageSelect<true>;
+    'enquiry-routing': EnquiryRoutingSelect<false> | EnquiryRoutingSelect<true>;
+    announcement: AnnouncementSelect<false> | AnnouncementSelect<true>;
+    'journal-settings': JournalSettingsSelect<false> | JournalSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -152,6 +196,8 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Flexible institutional pages built from reusable sections (blocks). Use Parent Page to create nested addresses like /about/leadership.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
@@ -186,8 +232,36 @@ export interface Page {
                   value: string | Page;
                 } | null)
               | ({
-                  relationTo: 'posts';
-                  value: string | Post;
+                  relationTo: 'services';
+                  value: string | Service;
+                } | null)
+              | ({
+                  relationTo: 'insights';
+                  value: string | Insight;
+                } | null)
+              | ({
+                  relationTo: 'publications';
+                  value: string | Publication;
+                } | null)
+              | ({
+                  relationTo: 'indices';
+                  value: string | Index;
+                } | null)
+              | ({
+                  relationTo: 'projects';
+                  value: string | Project;
+                } | null)
+              | ({
+                  relationTo: 'case-studies';
+                  value: string | CaseStudy;
+                } | null)
+              | ({
+                  relationTo: 'colloquium-editions';
+                  value: string | ColloquiumEdition;
+                } | null)
+              | ({
+                  relationTo: 'academy-programmes';
+                  value: string | AcademyProgramme;
                 } | null);
             url?: string | null;
             label: string;
@@ -201,7 +275,878 @@ export interface Page {
       | null;
     media?: (string | null) | Media;
   };
-  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[];
+  layout: (
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        variant?: ('dark' | 'light') | null;
+        eyebrow?: string | null;
+        headline: string;
+        supportingCopy?: string | null;
+        image?: (string | null) | Media;
+        primaryCta: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'services';
+                value: string | Service;
+              } | null)
+            | ({
+                relationTo: 'insights';
+                value: string | Insight;
+              } | null)
+            | ({
+                relationTo: 'publications';
+                value: string | Publication;
+              } | null)
+            | ({
+                relationTo: 'indices';
+                value: string | Index;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: string | Project;
+              } | null)
+            | ({
+                relationTo: 'case-studies';
+                value: string | CaseStudy;
+              } | null)
+            | ({
+                relationTo: 'colloquium-editions';
+                value: string | ColloquiumEdition;
+              } | null)
+            | ({
+                relationTo: 'academy-programmes';
+                value: string | AcademyProgramme;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('primary' | 'secondary') | null;
+        };
+        secondaryCta: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'services';
+                value: string | Service;
+              } | null)
+            | ({
+                relationTo: 'insights';
+                value: string | Insight;
+              } | null)
+            | ({
+                relationTo: 'publications';
+                value: string | Publication;
+              } | null)
+            | ({
+                relationTo: 'indices';
+                value: string | Index;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: string | Project;
+              } | null)
+            | ({
+                relationTo: 'case-studies';
+                value: string | CaseStudy;
+              } | null)
+            | ({
+                relationTo: 'colloquium-editions';
+                value: string | ColloquiumEdition;
+              } | null)
+            | ({
+                relationTo: 'academy-programmes';
+                value: string | AcademyProgramme;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('secondary' | 'text') | null;
+        };
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'hero';
+      }
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        surface?: ('white' | 'slate') | null;
+        narrow?: boolean | null;
+        heading?: string | null;
+        content: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        };
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'richText';
+      }
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        surface?: ('white' | 'slate') | null;
+        mediaPosition?: ('right' | 'left') | null;
+        heading?: string | null;
+        content: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        };
+        image?: (string | null) | Media;
+        cta: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'services';
+                value: string | Service;
+              } | null)
+            | ({
+                relationTo: 'insights';
+                value: string | Insight;
+              } | null)
+            | ({
+                relationTo: 'publications';
+                value: string | Publication;
+              } | null)
+            | ({
+                relationTo: 'indices';
+                value: string | Index;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: string | Project;
+              } | null)
+            | ({
+                relationTo: 'case-studies';
+                value: string | CaseStudy;
+              } | null)
+            | ({
+                relationTo: 'colloquium-editions';
+                value: string | ColloquiumEdition;
+              } | null)
+            | ({
+                relationTo: 'academy-programmes';
+                value: string | AcademyProgramme;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('primary' | 'secondary' | 'text') | null;
+        };
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'imageText';
+      }
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        surface?: ('white' | 'slate') | null;
+        columns?: ('2' | '3' | '4') | null;
+        heading?: string | null;
+        intro?: string | null;
+        cards: {
+          image?: (string | null) | Media;
+          badge?: string | null;
+          title: string;
+          text?: string | null;
+          link: {
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
+            reference?:
+              | ({
+                  relationTo: 'pages';
+                  value: string | Page;
+                } | null)
+              | ({
+                  relationTo: 'services';
+                  value: string | Service;
+                } | null)
+              | ({
+                  relationTo: 'insights';
+                  value: string | Insight;
+                } | null)
+              | ({
+                  relationTo: 'publications';
+                  value: string | Publication;
+                } | null)
+              | ({
+                  relationTo: 'indices';
+                  value: string | Index;
+                } | null)
+              | ({
+                  relationTo: 'projects';
+                  value: string | Project;
+                } | null)
+              | ({
+                  relationTo: 'case-studies';
+                  value: string | CaseStudy;
+                } | null)
+              | ({
+                  relationTo: 'colloquium-editions';
+                  value: string | ColloquiumEdition;
+                } | null)
+              | ({
+                  relationTo: 'academy-programmes';
+                  value: string | AcademyProgramme;
+                } | null);
+            url?: string | null;
+            label: string;
+            /**
+             * Choose how the link should be rendered.
+             */
+            appearance?: ('text' | 'primary' | 'secondary') | null;
+          };
+          id?: string | null;
+        }[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'cardGrid';
+      }
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        surface?: ('white' | 'slate') | null;
+        heading?: string | null;
+        intro?: string | null;
+        collection:
+          | 'services'
+          | 'insights'
+          | 'publications'
+          | 'projects'
+          | 'case-studies'
+          | 'people'
+          | 'partners'
+          | 'testimonials'
+          | 'colloquium-editions'
+          | 'academy-programmes';
+        layout?: ('grid' | 'list') | null;
+        limit?: number | null;
+        featuredOnly?: boolean | null;
+        filterValue?: string | null;
+        viewAllLink: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'services';
+                value: string | Service;
+              } | null)
+            | ({
+                relationTo: 'insights';
+                value: string | Insight;
+              } | null)
+            | ({
+                relationTo: 'publications';
+                value: string | Publication;
+              } | null)
+            | ({
+                relationTo: 'indices';
+                value: string | Index;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: string | Project;
+              } | null)
+            | ({
+                relationTo: 'case-studies';
+                value: string | CaseStudy;
+              } | null)
+            | ({
+                relationTo: 'colloquium-editions';
+                value: string | ColloquiumEdition;
+              } | null)
+            | ({
+                relationTo: 'academy-programmes';
+                value: string | AcademyProgramme;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('secondary' | 'text') | null;
+        };
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'collectionFeed';
+      }
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        variant?: ('slate' | 'glow') | null;
+        heading: string;
+        copy?: string | null;
+        primaryCta: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'services';
+                value: string | Service;
+              } | null)
+            | ({
+                relationTo: 'insights';
+                value: string | Insight;
+              } | null)
+            | ({
+                relationTo: 'publications';
+                value: string | Publication;
+              } | null)
+            | ({
+                relationTo: 'indices';
+                value: string | Index;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: string | Project;
+              } | null)
+            | ({
+                relationTo: 'case-studies';
+                value: string | CaseStudy;
+              } | null)
+            | ({
+                relationTo: 'colloquium-editions';
+                value: string | ColloquiumEdition;
+              } | null)
+            | ({
+                relationTo: 'academy-programmes';
+                value: string | AcademyProgramme;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('primary' | 'secondary') | null;
+        };
+        secondaryCta: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'services';
+                value: string | Service;
+              } | null)
+            | ({
+                relationTo: 'insights';
+                value: string | Insight;
+              } | null)
+            | ({
+                relationTo: 'publications';
+                value: string | Publication;
+              } | null)
+            | ({
+                relationTo: 'indices';
+                value: string | Index;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: string | Project;
+              } | null)
+            | ({
+                relationTo: 'case-studies';
+                value: string | CaseStudy;
+              } | null)
+            | ({
+                relationTo: 'colloquium-editions';
+                value: string | ColloquiumEdition;
+              } | null)
+            | ({
+                relationTo: 'academy-programmes';
+                value: string | AcademyProgramme;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('secondary' | 'text') | null;
+        };
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'ctaBand';
+      }
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        heading?: string | null;
+        intro?: string | null;
+        /**
+         * Automatically pulls ONLY Impact Indicators marked "Verified". Hides the entire section if none are verified.
+         */
+        limit?: number | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'statsStrip';
+      }
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        heading?: string | null;
+        intro?: string | null;
+        /**
+         * Automatically pulls ONLY Partners with "Permission Confirmed" ticked. Hides if none exist.
+         */
+        limit?: number | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'logoStrip';
+      }
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        heading?: string | null;
+        intro?: string | null;
+        /**
+         * Automatically pulls ONLY Testimonials with "Consent Confirmed" ticked and not past their review-by date. Hides if none exist.
+         */
+        limit?: number | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'testimonials';
+      }
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        heading?: string | null;
+        items: {
+          question: string;
+          answer: {
+            root: {
+              type: string;
+              children: {
+                type: any;
+                version: number;
+                [k: string]: unknown;
+              }[];
+              direction: ('ltr' | 'rtl') | null;
+              format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+              indent: number;
+              version: number;
+            };
+            [k: string]: unknown;
+          };
+          id?: string | null;
+        }[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'faq';
+      }
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        heading?: string | null;
+        intro?: string | null;
+        items: {
+          title: string;
+          description?: string | null;
+          file: string | Media;
+          version?: string | null;
+          releaseDate?: string | null;
+          id?: string | null;
+        }[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'downloadsList';
+      }
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        heading?: string | null;
+        items: {
+          period: string;
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'timeline';
+      }
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        heading?: string | null;
+        videoFile?: (string | null) | Media;
+        embedUrl?: string | null;
+        caption?: string | null;
+        transcript?: string | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'videoEmbed';
+      }
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        heading?: string | null;
+        tabs: {
+          label: string;
+          content: {
+            root: {
+              type: string;
+              children: {
+                type: any;
+                version: number;
+                [k: string]: unknown;
+              }[];
+              direction: ('ltr' | 'rtl') | null;
+              format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+              indent: number;
+              version: number;
+            };
+            [k: string]: unknown;
+          };
+          id?: string | null;
+        }[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'tabs';
+      }
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        heading?: string | null;
+        copy?: string | null;
+        cta: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'services';
+                value: string | Service;
+              } | null)
+            | ({
+                relationTo: 'insights';
+                value: string | Insight;
+              } | null)
+            | ({
+                relationTo: 'publications';
+                value: string | Publication;
+              } | null)
+            | ({
+                relationTo: 'indices';
+                value: string | Index;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: string | Project;
+              } | null)
+            | ({
+                relationTo: 'case-studies';
+                value: string | CaseStudy;
+              } | null)
+            | ({
+                relationTo: 'colloquium-editions';
+                value: string | ColloquiumEdition;
+              } | null)
+            | ({
+                relationTo: 'academy-programmes';
+                value: string | AcademyProgramme;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('primary' | 'secondary') | null;
+        };
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'contactStrip';
+      }
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        heading?: string | null;
+        intro?: string | null;
+        cta: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'services';
+                value: string | Service;
+              } | null)
+            | ({
+                relationTo: 'insights';
+                value: string | Insight;
+              } | null)
+            | ({
+                relationTo: 'publications';
+                value: string | Publication;
+              } | null)
+            | ({
+                relationTo: 'indices';
+                value: string | Index;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: string | Project;
+              } | null)
+            | ({
+                relationTo: 'case-studies';
+                value: string | CaseStudy;
+              } | null)
+            | ({
+                relationTo: 'colloquium-editions';
+                value: string | ColloquiumEdition;
+              } | null)
+            | ({
+                relationTo: 'academy-programmes';
+                value: string | AcademyProgramme;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('secondary' | 'text') | null;
+        };
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'indexSpotlight';
+      }
+    | {
+        /**
+         * Temporarily hide without deleting.
+         */
+        hidden?: boolean | null;
+        /**
+         * Optional URL hash target (e.g. "overview").
+         */
+        anchorId?: string | null;
+        spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+        variant?: ('forthcoming' | 'info') | null;
+        title?: string | null;
+        message: string;
+        cta: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'services';
+                value: string | Service;
+              } | null)
+            | ({
+                relationTo: 'insights';
+                value: string | Insight;
+              } | null)
+            | ({
+                relationTo: 'publications';
+                value: string | Publication;
+              } | null)
+            | ({
+                relationTo: 'indices';
+                value: string | Index;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: string | Project;
+              } | null)
+            | ({
+                relationTo: 'case-studies';
+                value: string | CaseStudy;
+              } | null)
+            | ({
+                relationTo: 'colloquium-editions';
+                value: string | ColloquiumEdition;
+              } | null)
+            | ({
+                relationTo: 'academy-programmes';
+                value: string | AcademyProgramme;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('secondary' | 'text') | null;
+        };
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'statusNotice';
+      }
+    | FormBlock
+  )[];
   meta?: {
     title?: string | null;
     /**
@@ -212,21 +1157,165 @@ export interface Page {
   };
   publishedAt?: string | null;
   /**
+   * Internal editorial sign-off status: Draft -> In review -> Approved.
+   */
+  approvalStatus?: ('draft' | 'in-review' | 'approved') | null;
+  /**
+   * Automatically recorded when a staff member saves changes.
+   */
+  lastEditedBy?: (string | null) | User;
+  createdBy?: (string | null) | User;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  parent?: (string | null) | Page;
+  breadcrumbs?:
+    | {
+        doc?: (string | null) | Page;
+        url?: string | null;
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * SPM’s eight specialist service lines. Each uses a consistent template. Do not promise guaranteed outcomes or imply clinical services on Public Health.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services".
+ */
+export interface Service {
+  id: string;
+  title: string;
+  order?: number | null;
+  /**
+   * Shown on the Services landing page and Homepage service cards.
+   */
+  cardSummary?: string | null;
+  overview: string;
+  clientChallenges?: string | null;
+  approach?: string | null;
+  capabilities?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
+  typicalDeliverables?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
+  deliverablesSummary?: string | null;
+  sectors?:
+    | {
+        sector: string;
+        id?: string | null;
+      }[]
+    | null;
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  ctaLink: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: string | Service;
+        } | null)
+      | ({
+          relationTo: 'insights';
+          value: string | Insight;
+        } | null)
+      | ({
+          relationTo: 'publications';
+          value: string | Publication;
+        } | null)
+      | ({
+          relationTo: 'indices';
+          value: string | Index;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: string | Project;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: string | CaseStudy;
+        } | null)
+      | ({
+          relationTo: 'colloquium-editions';
+          value: string | ColloquiumEdition;
+        } | null)
+      | ({
+          relationTo: 'academy-programmes';
+          value: string | AcademyProgramme;
+        } | null);
+    url?: string | null;
+    label: string;
+    /**
+     * Choose how the link should be rendered.
+     */
+    appearance?: ('primary' | 'secondary') | null;
+  };
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+    description?: string | null;
+  };
+  publishedAt?: string | null;
+  /**
+   * Internal editorial sign-off status: Draft -> In review -> Approved.
+   */
+  approvalStatus?: ('draft' | 'in-review' | 'approved') | null;
+  /**
+   * Automatically recorded when a staff member saves changes.
+   */
+  lastEditedBy?: (string | null) | User;
+  createdBy?: (string | null) | User;
+  /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
   slug: string;
   updatedAt: string;
   createdAt: string;
+  deletedAt?: string | null;
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Editorial articles, commentary, data stories, and news. Tick "Opinion Piece" for personal commentary so visitors see the official disclaimer.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "posts".
+ * via the `definition` "insights".
  */
-export interface Post {
+export interface Insight {
   id: string;
   title: string;
+  standfirst?: string | null;
+  category: string | InsightCategory;
+  authors?: (string | Person)[] | null;
+  featured?: boolean | null;
+  isOpinion?: boolean | null;
   heroImage?: (string | null) | Media;
   content: {
     root: {
@@ -243,8 +1332,20 @@ export interface Post {
     };
     [k: string]: unknown;
   };
-  relatedPosts?: (string | Post)[] | null;
-  categories?: (string | Category)[] | null;
+  sources?:
+    | {
+        citation: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  tags?:
+    | {
+        tag: string;
+        id?: string | null;
+      }[]
+    | null;
+  relatedInsights?: (string | Insight)[] | null;
   meta?: {
     title?: string | null;
     /**
@@ -254,13 +1355,17 @@ export interface Post {
     description?: string | null;
   };
   publishedAt?: string | null;
-  authors?: (string | User)[] | null;
-  populatedAuthors?:
-    | {
-        id?: string | null;
-        name?: string | null;
-      }[]
-    | null;
+  updatedDate?: string | null;
+  readingTime?: number | null;
+  /**
+   * Internal editorial sign-off status: Draft -> In review -> Approved.
+   */
+  approvalStatus?: ('draft' | 'in-review' | 'approved') | null;
+  /**
+   * Automatically recorded when a staff member saves changes.
+   */
+  lastEditedBy?: (string | null) | User;
+  createdBy?: (string | null) | User;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -268,15 +1373,98 @@ export interface Post {
   slug: string;
   updatedAt: string;
   createdAt: string;
+  deletedAt?: string | null;
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * The nine approved Insight categories.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "insight-categories".
+ */
+export interface InsightCategory {
+  id: string;
+  title: string;
+  description?: string | null;
+  order?: number | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Leadership team, insight authors, Colloquium speakers, and Academy trainers. A profile ONLY renders publicly when "Consent to Publish" is ticked.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "people".
+ */
+export interface Person {
+  id: string;
+  name: string;
+  title?: string | null;
+  categories: ('leadership' | 'author' | 'colloquium-speaker' | 'academy-trainer')[];
+  /**
+   * REQUIRED: Tick only after obtaining written permission to publish name, bio, and photograph.
+   */
+  consentToPublish?: boolean | null;
+  order?: number | null;
+  bio?: string | null;
+  credentials?: string | null;
+  expertise?:
+    | {
+        area: string;
+        id?: string | null;
+      }[]
+    | null;
+  photo?: (string | null) | Media;
+  links?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Internal editorial sign-off status: Draft -> In review -> Approved.
+   */
+  approvalStatus?: ('draft' | 'in-review' | 'approved') | null;
+  /**
+   * Automatically recorded when a staff member saves changes.
+   */
+  lastEditedBy?: (string | null) | User;
+  createdBy?: (string | null) | User;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+}
+/**
+ * Images, PDFs, datasets, and hero videos (stored on Cloudinary in production). Keep images under 5 MB; hero videos should be silent, looping MP4/WebM (10–15s, 1080p or lower, ideally under 5 MB; up to 50 MB via direct upload).
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: string;
+  /**
+   * Tick ONLY for purely decorative visuals. Informative images MUST have descriptive alt text for screen readers.
+   */
+  isDecorative?: boolean | null;
+  /**
+   * Required for all informative images. Describe what the image shows for visitors using screen readers.
+   */
   alt?: string | null;
+  /**
+   * Photographer, illustrator, or source credit where required.
+   */
+  credit?: string | null;
   caption?: {
     root: {
       type: string;
@@ -292,6 +1480,10 @@ export interface Media {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * For video or audio interviews/media: provide a text transcript for accessibility.
+   */
+  transcript?: string | null;
   folder?: (string | null) | FolderInterface;
   updatedAt: string;
   createdAt: string;
@@ -390,36 +1582,18 @@ export interface FolderInterface {
   createdAt: string;
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories".
- */
-export interface Category {
-  id: string;
-  title: string;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  parent?: (string | null) | Category;
-  breadcrumbs?:
-    | {
-        doc?: (string | null) | Category;
-        url?: string | null;
-        label?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
+ * Staff accounts and editorial roles. Only Administrators can create or modify user roles.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
   id: string;
-  name?: string | null;
+  name: string;
+  /**
+   * Assign one or more roles. Only Administrators and Publishers can publish content live.
+   */
+  roles: ('administrator' | 'publisher' | 'editor' | 'contributor' | 'journal-editor' | 'analyst')[];
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -441,11 +1615,251 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Research reports, working papers, and policy briefs. Working papers and preliminary analysis are automatically distinguished from peer-reviewed research.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CallToActionBlock".
+ * via the `definition` "publications".
  */
-export interface CallToActionBlock {
-  richText?: {
+export interface Publication {
+  id: string;
+  title: string;
+  type: 'report' | 'working-paper' | 'policy-brief' | 'other';
+  publicationDate?: string | null;
+  featured?: boolean | null;
+  abstract: string;
+  authors?: (string | Person)[] | null;
+  series?: string | null;
+  topic?: string | null;
+  sector?: string | null;
+  geography?: string | null;
+  periodCovered?: string | null;
+  methodologyNote?: string | null;
+  keywords?:
+    | {
+        keyword: string;
+        id?: string | null;
+      }[]
+    | null;
+  funder?: string | null;
+  citation?: string | null;
+  /**
+   * Tick ONLY if this publication underwent formal peer review. Working papers and preliminary outputs must NOT be marked peer-reviewed.
+   */
+  peerReviewed?: boolean | null;
+  disclaimer?: string | null;
+  file?: (string | null) | Media;
+  version?: string | null;
+  licence?: string | null;
+  doi?: string | null;
+  relatedPublications?: (string | Publication)[] | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+    description?: string | null;
+  };
+  publishedAt?: string | null;
+  /**
+   * Internal editorial sign-off status: Draft -> In review -> Approved.
+   */
+  approvalStatus?: ('draft' | 'in-review' | 'approved') | null;
+  /**
+   * Automatically recorded when a staff member saves changes.
+   */
+  lastEditedBy?: (string | null) | User;
+  createdBy?: (string | null) | User;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * SPM Economic Intelligence indices (EMI, ESI, IAI, FSI). Full Name is REQUIRED before an index can be published. Never invent acronym expansions.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "indices".
+ */
+export interface Index {
+  id: string;
+  acronym: string;
+  /**
+   * Leave blank until SPM leadership confirms the official expansion. Publishing is blocked while empty.
+   */
+  fullName?: string | null;
+  order?: number | null;
+  purpose?: string | null;
+  whatItMeasures?: string | null;
+  coverage?: string | null;
+  frequency?: string | null;
+  framework?: string | null;
+  indicatorDefinitions?: string | null;
+  dataSources?: string | null;
+  normalisationWeightingAggregation?: string | null;
+  missingDataTreatment?: string | null;
+  revisionPolicy?: string | null;
+  limitations?: string | null;
+  citation?: string | null;
+  contactEmail?: string | null;
+  methodologyFile?: (string | null) | Media;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+    description?: string | null;
+  };
+  publishedAt?: string | null;
+  /**
+   * Internal editorial sign-off status: Draft -> In review -> Approved.
+   */
+  approvalStatus?: ('draft' | 'in-review' | 'approved') | null;
+  /**
+   * Automatically recorded when a staff member saves changes.
+   */
+  lastEditedBy?: (string | null) | User;
+  createdBy?: (string | null) | User;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Public-facing and anonymised project records. Use Confidentiality = Anonymised to hide identifying client details, or Hidden to keep internal.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects".
+ */
+export interface Project {
+  id: string;
+  title: string;
+  sector: string;
+  countryLocation?: string | null;
+  period?: string | null;
+  status: 'completed' | 'ongoing';
+  confidentiality: 'public' | 'anonymised' | 'hidden';
+  fundedProject?: boolean | null;
+  spmRole?: string | null;
+  summary: string;
+  objectives?: string | null;
+  methods?: string | null;
+  outputs?: string | null;
+  outcomes?: string | null;
+  clientFunderDisclosure?: string | null;
+  /**
+   * Internal note pointing to contract, sign-off, or permission record.
+   */
+  evidenceReference?: string | null;
+  relatedPublications?: (string | Publication)[] | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+    description?: string | null;
+  };
+  publishedAt?: string | null;
+  /**
+   * Internal editorial sign-off status: Draft -> In review -> Approved.
+   */
+  approvalStatus?: ('draft' | 'in-review' | 'approved') | null;
+  /**
+   * Automatically recorded when a staff member saves changes.
+   */
+  lastEditedBy?: (string | null) | User;
+  createdBy?: (string | null) | User;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Structured case studies explaining challenge, context, methods, outputs, outcome evidence, and limitations.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies".
+ */
+export interface CaseStudy {
+  id: string;
+  title: string;
+  sector?: string | null;
+  relatedProject?: (string | null) | Project;
+  /**
+   * Confirm permission before naming client or disclosing identifying details.
+   */
+  clientApproval?: boolean | null;
+  challenge: string;
+  context?: string | null;
+  objectives?: string | null;
+  scope?: string | null;
+  methods?: string | null;
+  spmRole?: string | null;
+  activities?: string | null;
+  deliverables?: string | null;
+  outcomes?: string | null;
+  evidence?: string | null;
+  lessons?: string | null;
+  limitations?: string | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+    description?: string | null;
+  };
+  publishedAt?: string | null;
+  /**
+   * Internal editorial sign-off status: Draft -> In review -> Approved.
+   */
+  approvalStatus?: ('draft' | 'in-review' | 'approved') | null;
+  /**
+   * Automatically recorded when a staff member saves changes.
+   */
+  lastEditedBy?: (string | null) | User;
+  createdBy?: (string | null) | User;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Paul Alaje Colloquium editions. Every field except Title and Slug is optional; empty fields hide automatically. Use Additional Details for custom labelled sections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "colloquium-editions".
+ */
+export interface ColloquiumEdition {
+  id: string;
+  title: string;
+  status?: ('upcoming' | 'past') | null;
+  dates?: string | null;
+  venue?: string | null;
+  theme?: string | null;
+  body?: {
     root: {
       type: string;
       children: {
@@ -460,43 +1874,91 @@ export interface CallToActionBlock {
     };
     [k: string]: unknown;
   } | null;
-  links?:
+  programme?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  speakers?: (string | Person)[] | null;
+  proceedingsFiles?:
     | {
-        link: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: string | Page;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: string | Post;
-              } | null);
-          url?: string | null;
-          label: string;
-          /**
-           * Choose how the link should be rendered.
-           */
-          appearance?: ('default' | 'outline') | null;
-        };
+        title: string;
+        file: string | Media;
         id?: string | null;
       }[]
     | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'cta';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ContentBlock".
- */
-export interface ContentBlock {
-  columns?:
+  gallery?:
     | {
-        size?: ('oneThird' | 'half' | 'twoThirds' | 'full') | null;
-        richText?: {
+        media: string | Media;
+        id?: string | null;
+      }[]
+    | null;
+  registrationLink: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: string | Service;
+        } | null)
+      | ({
+          relationTo: 'insights';
+          value: string | Insight;
+        } | null)
+      | ({
+          relationTo: 'publications';
+          value: string | Publication;
+        } | null)
+      | ({
+          relationTo: 'indices';
+          value: string | Index;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: string | Project;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: string | CaseStudy;
+        } | null)
+      | ({
+          relationTo: 'colloquium-editions';
+          value: string | ColloquiumEdition;
+        } | null)
+      | ({
+          relationTo: 'academy-programmes';
+          value: string | AcademyProgramme;
+        } | null);
+    url?: string | null;
+    label: string;
+    /**
+     * Choose how the link should be rendered.
+     */
+    appearance?: ('primary' | 'secondary') | null;
+  };
+  contactEmail?: string | null;
+  publishPermissionConfirmed?: boolean | null;
+  /**
+   * Add any extra labelled information (e.g. Dress code, Partners, Language) without developer changes.
+   */
+  additionalDetails?:
+    | {
+        label: string;
+        value: {
           root: {
             type: string;
             children: {
@@ -510,50 +1972,43 @@ export interface ContentBlock {
             version: number;
           };
           [k: string]: unknown;
-        } | null;
-        enableLink?: boolean | null;
-        link?: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: string | Page;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: string | Post;
-              } | null);
-          url?: string | null;
-          label: string;
-          /**
-           * Choose how the link should be rendered.
-           */
-          appearance?: ('default' | 'outline') | null;
         };
         id?: string | null;
       }[]
     | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'content';
+  publishedAt?: string | null;
+  /**
+   * Internal editorial sign-off status: Draft -> In review -> Approved.
+   */
+  approvalStatus?: ('draft' | 'in-review' | 'approved') | null;
+  /**
+   * Automatically recorded when a staff member saves changes.
+   */
+  lastEditedBy?: (string | null) | User;
+  createdBy?: (string | null) | User;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
 }
 /**
+ * SPM-Academy programmes and courses. Every field except Title and Slug is optional; empty fields hide automatically. Use Additional Details for custom labelled rows.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "MediaBlock".
+ * via the `definition` "academy-programmes".
  */
-export interface MediaBlock {
-  media: string | Media;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'mediaBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ArchiveBlock".
- */
-export interface ArchiveBlock {
-  introContent?: {
+export interface AcademyProgramme {
+  id: string;
+  title: string;
+  category?: string | null;
+  status?: ('upcoming' | 'ongoing' | 'completed' | 'archived') | null;
+  description?: string | null;
+  body?: {
     root: {
       type: string;
       children: {
@@ -568,19 +2023,107 @@ export interface ArchiveBlock {
     };
     [k: string]: unknown;
   } | null;
-  populateBy?: ('collection' | 'selection') | null;
-  relationTo?: 'posts' | null;
-  categories?: (string | Category)[] | null;
-  limit?: number | null;
-  selectedDocs?:
+  learningObjectives?:
     | {
-        relationTo: 'posts';
-        value: string | Post;
+        objective: string;
+        id?: string | null;
       }[]
     | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'archive';
+  audience?: string | null;
+  entryRequirements?: string | null;
+  deliveryMode?: string | null;
+  duration?: string | null;
+  dates?: string | null;
+  fees?: string | null;
+  trainers?: (string | Person)[] | null;
+  registrationLink: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: string | Service;
+        } | null)
+      | ({
+          relationTo: 'insights';
+          value: string | Insight;
+        } | null)
+      | ({
+          relationTo: 'publications';
+          value: string | Publication;
+        } | null)
+      | ({
+          relationTo: 'indices';
+          value: string | Index;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: string | Project;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: string | CaseStudy;
+        } | null)
+      | ({
+          relationTo: 'colloquium-editions';
+          value: string | ColloquiumEdition;
+        } | null)
+      | ({
+          relationTo: 'academy-programmes';
+          value: string | AcademyProgramme;
+        } | null);
+    url?: string | null;
+    label: string;
+    /**
+     * Choose how the link should be rendered.
+     */
+    appearance?: ('primary' | 'secondary') | null;
+  };
+  certificateArrangement?: string | null;
+  additionalDetails?:
+    | {
+        label: string;
+        value: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  publishedAt?: string | null;
+  /**
+   * Internal editorial sign-off status: Draft -> In review -> Approved.
+   */
+  approvalStatus?: ('draft' | 'in-review' | 'approved') | null;
+  /**
+   * Automatically recorded when a staff member saves changes.
+   */
+  lastEditedBy?: (string | null) | User;
+  createdBy?: (string | null) | User;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -774,13 +2317,299 @@ export interface Form {
   createdAt: string;
 }
 /**
+ * Periodic data releases for EMI, ESI, IAI, and FSI. Clearly label every data point as Observed, Estimate, or Projection.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "index-releases".
+ */
+export interface IndexRelease {
+  id: string;
+  title: string;
+  index: string | Index;
+  period: string;
+  publicationDate: string;
+  headlineValue?: string | null;
+  unit?: string | null;
+  interpretation?: string | null;
+  methodologyVersion?: string | null;
+  chartTitle?: string | null;
+  chartUnits?: string | null;
+  chartSource?: string | null;
+  chartNotes?: string | null;
+  dataPoints?:
+    | {
+        period: string;
+        value: number;
+        kind: 'observed' | 'estimate' | 'projection';
+        id?: string | null;
+      }[]
+    | null;
+  technicalReport?: (string | null) | Media;
+  datasetFile?: (string | null) | Media;
+  revisionNote?: string | null;
+  publishedAt?: string | null;
+  /**
+   * Internal editorial sign-off status: Draft -> In review -> Approved.
+   */
+  approvalStatus?: ('draft' | 'in-review' | 'approved') | null;
+  /**
+   * Automatically recorded when a staff member saves changes.
+   */
+  lastEditedBy?: (string | null) | User;
+  createdBy?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Attributable client/partner feedback. ONLY renders publicly when "Consent Confirmed" is ticked and the review-by date has not passed.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: string;
+  quote: string;
+  name: string;
+  role: string;
+  organisation: string;
+  photo?: (string | null) | Media;
+  consentConfirmed?: boolean | null;
+  consentDate?: string | null;
+  /**
+   * Testimonial hides automatically after this date until renewed.
+   */
+  reviewBy?: string | null;
+  /**
+   * Internal editorial sign-off status: Draft -> In review -> Approved.
+   */
+  approvalStatus?: ('draft' | 'in-review' | 'approved') | null;
+  /**
+   * Automatically recorded when a staff member saves changes.
+   */
+  lastEditedBy?: (string | null) | User;
+  createdBy?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+}
+/**
+ * Institutional partners, clients, funders, and collaborators. ONLY renders publicly when "Permission Confirmed" is ticked.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners".
+ */
+export interface Partner {
+  id: string;
+  name: string;
+  relationshipType:
+    | 'Institutional partner'
+    | 'Research collaborator'
+    | 'Consortium member'
+    | 'Technical partner'
+    | 'Client'
+    | 'Funder'
+    | 'Event partner';
+  logo?: (string | null) | Media;
+  link?: string | null;
+  scope?: string | null;
+  period?: string | null;
+  permissionConfirmed?: boolean | null;
+  /**
+   * Internal editorial sign-off status: Draft -> In review -> Approved.
+   */
+  approvalStatus?: ('draft' | 'in-review' | 'approved') | null;
+  /**
+   * Automatically recorded when a staff member saves changes.
+   */
+  lastEditedBy?: (string | null) | User;
+  createdBy?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+}
+/**
+ * Verified evidence indicators. ONLY rows with "Verified" ticked render publicly. Do not enter unverified legacy counts.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "impact-indicators".
+ */
+export interface ImpactIndicator {
+  id: string;
+  label: string;
+  value: string;
+  type: 'input' | 'activity' | 'output' | 'outcome' | 'estimated-impact';
+  definition: string;
+  period: string;
+  source: string;
+  method: string;
+  limitations?: string | null;
+  /**
+   * ONLY verified indicators appear on the public website.
+   */
+  verified?: boolean | null;
+  order?: number | null;
+  /**
+   * Internal editorial sign-off status: Draft -> In review -> Approved.
+   */
+  approvalStatus?: ('draft' | 'in-review' | 'approved') | null;
+  /**
+   * Automatically recorded when a staff member saves changes.
+   */
+  lastEditedBy?: (string | null) | User;
+  createdBy?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: string;
+  title: string;
+  heroImage?: (string | null) | Media;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  relatedPosts?: (string | Post)[] | null;
+  categories?: (string | Category)[] | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+    description?: string | null;
+  };
+  publishedAt?: string | null;
+  authors?: (string | User)[] | null;
+  populatedAuthors?:
+    | {
+        id?: string | null;
+        name?: string | null;
+      }[]
+    | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: string;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  parent?: (string | null) | Category;
+  breadcrumbs?:
+    | {
+        doc?: (string | null) | Category;
+        url?: string | null;
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Double opt-in newsletter subscribers. Only "Confirmed" subscribers are active. Restricted to Administrators and Publishers.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-subscribers".
+ */
+export interface NewsletterSubscriber {
+  id: string;
+  email: string;
+  status: 'pending' | 'confirmed' | 'unsubscribed';
+  consentText: string;
+  consentedAt: string;
+  confirmToken?: string | null;
+  unsubscribeToken?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * SPM-JARD Editorial Board members. ONLY renders publicly when "Consent Confirmed" is ticked.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "editorial-board".
+ */
+export interface EditorialBoard {
+  id: string;
+  name: string;
+  role: string;
+  affiliation: string;
+  country?: string | null;
+  expertise?: string | null;
+  photo?: (string | null) | Media;
+  consentConfirmed?: boolean | null;
+  order?: number | null;
+  /**
+   * Internal editorial sign-off status: Draft -> In review -> Approved.
+   */
+  approvalStatus?: ('draft' | 'in-review' | 'approved') | null;
+  /**
+   * Automatically recorded when a staff member saves changes.
+   */
+  lastEditedBy?: (string | null) | User;
+  createdBy?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+}
+/**
+ * Read-only record of content creates, updates, publishes, unpublishes, deletes, and logins.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-log".
+ */
+export interface AuditLog {
+  id: string;
+  summary: string;
+  action: 'create' | 'update' | 'publish' | 'unpublish' | 'delete' | 'login';
+  collectionSlug: string;
+  documentId?: string | null;
+  documentTitle?: string | null;
+  actor?: (string | null) | User;
+  actorEmail?: string | null;
+  details?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
   id: string;
   /**
-   * You will need to rebuild the website when changing this field.
+   * Source path (e.g. /old-page). Changes apply immediately on next request.
    */
   from: string;
   to?: {
@@ -791,8 +2620,20 @@ export interface Redirect {
           value: string | Page;
         } | null)
       | ({
-          relationTo: 'posts';
-          value: string | Post;
+          relationTo: 'services';
+          value: string | Service;
+        } | null)
+      | ({
+          relationTo: 'insights';
+          value: string | Insight;
+        } | null)
+      | ({
+          relationTo: 'publications';
+          value: string | Publication;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: string | Project;
         } | null);
     url?: string | null;
   };
@@ -826,10 +2667,43 @@ export interface Search {
   id: string;
   title?: string | null;
   priority?: number | null;
-  doc: {
-    relationTo: 'posts';
-    value: string | Post;
-  };
+  doc:
+    | {
+        relationTo: 'pages';
+        value: string | Page;
+      }
+    | {
+        relationTo: 'services';
+        value: string | Service;
+      }
+    | {
+        relationTo: 'insights';
+        value: string | Insight;
+      }
+    | {
+        relationTo: 'publications';
+        value: string | Publication;
+      }
+    | {
+        relationTo: 'indices';
+        value: string | Index;
+      }
+    | {
+        relationTo: 'projects';
+        value: string | Project;
+      }
+    | {
+        relationTo: 'case-studies';
+        value: string | CaseStudy;
+      }
+    | {
+        relationTo: 'colloquium-editions';
+        value: string | ColloquiumEdition;
+      }
+    | {
+        relationTo: 'academy-programmes';
+        value: string | AcademyProgramme;
+      };
   slug?: string | null;
   meta?: {
     title?: string | null;
@@ -968,8 +2842,56 @@ export interface PayloadLockedDocument {
         value: string | Page;
       } | null)
     | ({
+        relationTo: 'services';
+        value: string | Service;
+      } | null)
+    | ({
+        relationTo: 'publications';
+        value: string | Publication;
+      } | null)
+    | ({
+        relationTo: 'indices';
+        value: string | Index;
+      } | null)
+    | ({
+        relationTo: 'index-releases';
+        value: string | IndexRelease;
+      } | null)
+    | ({
+        relationTo: 'insights';
+        value: string | Insight;
+      } | null)
+    | ({
+        relationTo: 'insight-categories';
+        value: string | InsightCategory;
+      } | null)
+    | ({
+        relationTo: 'projects';
+        value: string | Project;
+      } | null)
+    | ({
+        relationTo: 'case-studies';
+        value: string | CaseStudy;
+      } | null)
+    | ({
+        relationTo: 'testimonials';
+        value: string | Testimonial;
+      } | null)
+    | ({
+        relationTo: 'partners';
+        value: string | Partner;
+      } | null)
+    | ({
+        relationTo: 'impact-indicators';
+        value: string | ImpactIndicator;
+      } | null)
+    | ({
         relationTo: 'posts';
         value: string | Post;
+      } | null)
+    | ({
+        relationTo: 'people';
+        value: string | Person;
       } | null)
     | ({
         relationTo: 'media';
@@ -980,8 +2902,28 @@ export interface PayloadLockedDocument {
         value: string | Category;
       } | null)
     | ({
+        relationTo: 'newsletter-subscribers';
+        value: string | NewsletterSubscriber;
+      } | null)
+    | ({
+        relationTo: 'editorial-board';
+        value: string | EditorialBoard;
+      } | null)
+    | ({
+        relationTo: 'colloquium-editions';
+        value: string | ColloquiumEdition;
+      } | null)
+    | ({
+        relationTo: 'academy-programmes';
+        value: string | AcademyProgramme;
+      } | null)
+    | ({
         relationTo: 'users';
         value: string | User;
+      } | null)
+    | ({
+        relationTo: 'audit-log';
+        value: string | AuditLog;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -1076,10 +3018,355 @@ export interface PagesSelect<T extends boolean = true> {
   layout?:
     | T
     | {
-        cta?: T | CallToActionBlockSelect<T>;
-        content?: T | ContentBlockSelect<T>;
-        mediaBlock?: T | MediaBlockSelect<T>;
-        archive?: T | ArchiveBlockSelect<T>;
+        hero?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              variant?: T;
+              eyebrow?: T;
+              headline?: T;
+              supportingCopy?: T;
+              image?: T;
+              primaryCta?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              secondaryCta?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        richText?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              surface?: T;
+              narrow?: T;
+              heading?: T;
+              content?: T;
+              id?: T;
+              blockName?: T;
+            };
+        imageText?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              surface?: T;
+              mediaPosition?: T;
+              heading?: T;
+              content?: T;
+              image?: T;
+              cta?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        cardGrid?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              surface?: T;
+              columns?: T;
+              heading?: T;
+              intro?: T;
+              cards?:
+                | T
+                | {
+                    image?: T;
+                    badge?: T;
+                    title?: T;
+                    text?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          newTab?: T;
+                          reference?: T;
+                          url?: T;
+                          label?: T;
+                          appearance?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        collectionFeed?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              surface?: T;
+              heading?: T;
+              intro?: T;
+              collection?: T;
+              layout?: T;
+              limit?: T;
+              featuredOnly?: T;
+              filterValue?: T;
+              viewAllLink?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ctaBand?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              variant?: T;
+              heading?: T;
+              copy?: T;
+              primaryCta?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              secondaryCta?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        statsStrip?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              intro?: T;
+              limit?: T;
+              id?: T;
+              blockName?: T;
+            };
+        logoStrip?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              intro?: T;
+              limit?: T;
+              id?: T;
+              blockName?: T;
+            };
+        testimonials?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              intro?: T;
+              limit?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faq?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              items?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        downloadsList?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              intro?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    file?: T;
+                    version?: T;
+                    releaseDate?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        timeline?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              items?:
+                | T
+                | {
+                    period?: T;
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        videoEmbed?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              videoFile?: T;
+              embedUrl?: T;
+              caption?: T;
+              transcript?: T;
+              id?: T;
+              blockName?: T;
+            };
+        tabs?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              tabs?:
+                | T
+                | {
+                    label?: T;
+                    content?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        contactStrip?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              copy?: T;
+              cta?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        indexSpotlight?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              intro?: T;
+              cta?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        statusNotice?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              variant?: T;
+              title?: T;
+              message?: T;
+              cta?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
         formBlock?: T | FormBlockSelect<T>;
       };
   meta?:
@@ -1090,84 +3377,24 @@ export interface PagesSelect<T extends boolean = true> {
         description?: T;
       };
   publishedAt?: T;
+  approvalStatus?: T;
+  lastEditedBy?: T;
+  createdBy?: T;
   generateSlug?: T;
   slug?: T;
+  parent?: T;
+  breadcrumbs?:
+    | T
+    | {
+        doc?: T;
+        url?: T;
+        label?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
+  deletedAt?: T;
   _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CallToActionBlock_select".
- */
-export interface CallToActionBlockSelect<T extends boolean = true> {
-  richText?: T;
-  links?:
-    | T
-    | {
-        link?:
-          | T
-          | {
-              type?: T;
-              newTab?: T;
-              reference?: T;
-              url?: T;
-              label?: T;
-              appearance?: T;
-            };
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ContentBlock_select".
- */
-export interface ContentBlockSelect<T extends boolean = true> {
-  columns?:
-    | T
-    | {
-        size?: T;
-        richText?: T;
-        enableLink?: T;
-        link?:
-          | T
-          | {
-              type?: T;
-              newTab?: T;
-              reference?: T;
-              url?: T;
-              label?: T;
-              appearance?: T;
-            };
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "MediaBlock_select".
- */
-export interface MediaBlockSelect<T extends boolean = true> {
-  media?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ArchiveBlock_select".
- */
-export interface ArchiveBlockSelect<T extends boolean = true> {
-  introContent?: T;
-  populateBy?: T;
-  relationTo?: T;
-  categories?: T;
-  limit?: T;
-  selectedDocs?: T;
-  id?: T;
-  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1179,6 +3406,397 @@ export interface FormBlockSelect<T extends boolean = true> {
   introContent?: T;
   id?: T;
   blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services_select".
+ */
+export interface ServicesSelect<T extends boolean = true> {
+  title?: T;
+  order?: T;
+  cardSummary?: T;
+  overview?: T;
+  clientChallenges?: T;
+  approach?: T;
+  capabilities?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
+  typicalDeliverables?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
+  deliverablesSummary?: T;
+  sectors?:
+    | T
+    | {
+        sector?: T;
+        id?: T;
+      };
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  ctaLink?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+        appearance?: T;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  publishedAt?: T;
+  approvalStatus?: T;
+  lastEditedBy?: T;
+  createdBy?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "publications_select".
+ */
+export interface PublicationsSelect<T extends boolean = true> {
+  title?: T;
+  type?: T;
+  publicationDate?: T;
+  featured?: T;
+  abstract?: T;
+  authors?: T;
+  series?: T;
+  topic?: T;
+  sector?: T;
+  geography?: T;
+  periodCovered?: T;
+  methodologyNote?: T;
+  keywords?:
+    | T
+    | {
+        keyword?: T;
+        id?: T;
+      };
+  funder?: T;
+  citation?: T;
+  peerReviewed?: T;
+  disclaimer?: T;
+  file?: T;
+  version?: T;
+  licence?: T;
+  doi?: T;
+  relatedPublications?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  publishedAt?: T;
+  approvalStatus?: T;
+  lastEditedBy?: T;
+  createdBy?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "indices_select".
+ */
+export interface IndicesSelect<T extends boolean = true> {
+  acronym?: T;
+  fullName?: T;
+  order?: T;
+  purpose?: T;
+  whatItMeasures?: T;
+  coverage?: T;
+  frequency?: T;
+  framework?: T;
+  indicatorDefinitions?: T;
+  dataSources?: T;
+  normalisationWeightingAggregation?: T;
+  missingDataTreatment?: T;
+  revisionPolicy?: T;
+  limitations?: T;
+  citation?: T;
+  contactEmail?: T;
+  methodologyFile?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  publishedAt?: T;
+  approvalStatus?: T;
+  lastEditedBy?: T;
+  createdBy?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "index-releases_select".
+ */
+export interface IndexReleasesSelect<T extends boolean = true> {
+  title?: T;
+  index?: T;
+  period?: T;
+  publicationDate?: T;
+  headlineValue?: T;
+  unit?: T;
+  interpretation?: T;
+  methodologyVersion?: T;
+  chartTitle?: T;
+  chartUnits?: T;
+  chartSource?: T;
+  chartNotes?: T;
+  dataPoints?:
+    | T
+    | {
+        period?: T;
+        value?: T;
+        kind?: T;
+        id?: T;
+      };
+  technicalReport?: T;
+  datasetFile?: T;
+  revisionNote?: T;
+  publishedAt?: T;
+  approvalStatus?: T;
+  lastEditedBy?: T;
+  createdBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "insights_select".
+ */
+export interface InsightsSelect<T extends boolean = true> {
+  title?: T;
+  standfirst?: T;
+  category?: T;
+  authors?: T;
+  featured?: T;
+  isOpinion?: T;
+  heroImage?: T;
+  content?: T;
+  sources?:
+    | T
+    | {
+        citation?: T;
+        url?: T;
+        id?: T;
+      };
+  tags?:
+    | T
+    | {
+        tag?: T;
+        id?: T;
+      };
+  relatedInsights?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  publishedAt?: T;
+  updatedDate?: T;
+  readingTime?: T;
+  approvalStatus?: T;
+  lastEditedBy?: T;
+  createdBy?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "insight-categories_select".
+ */
+export interface InsightCategoriesSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  order?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects_select".
+ */
+export interface ProjectsSelect<T extends boolean = true> {
+  title?: T;
+  sector?: T;
+  countryLocation?: T;
+  period?: T;
+  status?: T;
+  confidentiality?: T;
+  fundedProject?: T;
+  spmRole?: T;
+  summary?: T;
+  objectives?: T;
+  methods?: T;
+  outputs?: T;
+  outcomes?: T;
+  clientFunderDisclosure?: T;
+  evidenceReference?: T;
+  relatedPublications?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  publishedAt?: T;
+  approvalStatus?: T;
+  lastEditedBy?: T;
+  createdBy?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies_select".
+ */
+export interface CaseStudiesSelect<T extends boolean = true> {
+  title?: T;
+  sector?: T;
+  relatedProject?: T;
+  clientApproval?: T;
+  challenge?: T;
+  context?: T;
+  objectives?: T;
+  scope?: T;
+  methods?: T;
+  spmRole?: T;
+  activities?: T;
+  deliverables?: T;
+  outcomes?: T;
+  evidence?: T;
+  lessons?: T;
+  limitations?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  publishedAt?: T;
+  approvalStatus?: T;
+  lastEditedBy?: T;
+  createdBy?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials_select".
+ */
+export interface TestimonialsSelect<T extends boolean = true> {
+  quote?: T;
+  name?: T;
+  role?: T;
+  organisation?: T;
+  photo?: T;
+  consentConfirmed?: T;
+  consentDate?: T;
+  reviewBy?: T;
+  approvalStatus?: T;
+  lastEditedBy?: T;
+  createdBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners_select".
+ */
+export interface PartnersSelect<T extends boolean = true> {
+  name?: T;
+  relationshipType?: T;
+  logo?: T;
+  link?: T;
+  scope?: T;
+  period?: T;
+  permissionConfirmed?: T;
+  approvalStatus?: T;
+  lastEditedBy?: T;
+  createdBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "impact-indicators_select".
+ */
+export interface ImpactIndicatorsSelect<T extends boolean = true> {
+  label?: T;
+  value?: T;
+  type?: T;
+  definition?: T;
+  period?: T;
+  source?: T;
+  method?: T;
+  limitations?: T;
+  verified?: T;
+  order?: T;
+  approvalStatus?: T;
+  lastEditedBy?: T;
+  createdBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1213,11 +3831,49 @@ export interface PostsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "people_select".
+ */
+export interface PeopleSelect<T extends boolean = true> {
+  name?: T;
+  title?: T;
+  categories?: T;
+  consentToPublish?: T;
+  order?: T;
+  bio?: T;
+  credentials?: T;
+  expertise?:
+    | T
+    | {
+        area?: T;
+        id?: T;
+      };
+  photo?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  approvalStatus?: T;
+  lastEditedBy?: T;
+  createdBy?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
+  isDecorative?: T;
   alt?: T;
+  credit?: T;
   caption?: T;
+  transcript?: T;
   folder?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1327,10 +3983,153 @@ export interface CategoriesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-subscribers_select".
+ */
+export interface NewsletterSubscribersSelect<T extends boolean = true> {
+  email?: T;
+  status?: T;
+  consentText?: T;
+  consentedAt?: T;
+  confirmToken?: T;
+  unsubscribeToken?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "editorial-board_select".
+ */
+export interface EditorialBoardSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  affiliation?: T;
+  country?: T;
+  expertise?: T;
+  photo?: T;
+  consentConfirmed?: T;
+  order?: T;
+  approvalStatus?: T;
+  lastEditedBy?: T;
+  createdBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "colloquium-editions_select".
+ */
+export interface ColloquiumEditionsSelect<T extends boolean = true> {
+  title?: T;
+  status?: T;
+  dates?: T;
+  venue?: T;
+  theme?: T;
+  body?: T;
+  programme?: T;
+  speakers?: T;
+  proceedingsFiles?:
+    | T
+    | {
+        title?: T;
+        file?: T;
+        id?: T;
+      };
+  gallery?:
+    | T
+    | {
+        media?: T;
+        id?: T;
+      };
+  registrationLink?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+        appearance?: T;
+      };
+  contactEmail?: T;
+  publishPermissionConfirmed?: T;
+  additionalDetails?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  publishedAt?: T;
+  approvalStatus?: T;
+  lastEditedBy?: T;
+  createdBy?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "academy-programmes_select".
+ */
+export interface AcademyProgrammesSelect<T extends boolean = true> {
+  title?: T;
+  category?: T;
+  status?: T;
+  description?: T;
+  body?: T;
+  learningObjectives?:
+    | T
+    | {
+        objective?: T;
+        id?: T;
+      };
+  audience?: T;
+  entryRequirements?: T;
+  deliveryMode?: T;
+  duration?: T;
+  dates?: T;
+  fees?: T;
+  trainers?: T;
+  registrationLink?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+        appearance?: T;
+      };
+  certificateArrangement?: T;
+  additionalDetails?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  publishedAt?: T;
+  approvalStatus?: T;
+  lastEditedBy?: T;
+  createdBy?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  roles?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -1348,6 +4147,22 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-log_select".
+ */
+export interface AuditLogSelect<T extends boolean = true> {
+  summary?: T;
+  action?: T;
+  collectionSlug?: T;
+  documentId?: T;
+  documentTitle?: T;
+  actor?: T;
+  actorEmail?: T;
+  details?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1625,12 +4440,314 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Organisation name, logos, official contact details, social links, and copyright text. Empty contact fields are automatically hidden on the public website.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: string;
+  orgName: string;
+  tagline?: string | null;
+  logoLight?: (string | null) | Media;
+  logoDark?: (string | null) | Media;
+  officialEmail?: string | null;
+  officialPhone?: string | null;
+  officeAddress?: string | null;
+  /**
+   * Example: Monday – Friday, 08:30 – 17:00 WAT
+   */
+  businessHours?: string | null;
+  /**
+   * Verified Google Maps or OpenStreetMap embed URL. Leave blank to hide the map.
+   */
+  mapEmbedUrl?: string | null;
+  socialLinks?:
+    | {
+        platform: 'linkedin' | 'x' | 'youtube' | 'facebook' | 'instagram';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  footerText?: string | null;
+  /**
+   * Use {{year}} to automatically insert the current year.
+   */
+  copyrightText?: string | null;
+  defaultSeoImage?: (string | null) | Media;
+  privacyNoticeLink: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: string | Service;
+        } | null)
+      | ({
+          relationTo: 'insights';
+          value: string | Insight;
+        } | null)
+      | ({
+          relationTo: 'publications';
+          value: string | Publication;
+        } | null)
+      | ({
+          relationTo: 'indices';
+          value: string | Index;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: string | Project;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: string | CaseStudy;
+        } | null)
+      | ({
+          relationTo: 'colloquium-editions';
+          value: string | ColloquiumEdition;
+        } | null)
+      | ({
+          relationTo: 'academy-programmes';
+          value: string | AcademyProgramme;
+        } | null);
+    url?: string | null;
+    label: string;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Controls the primary navigation bar (max 2 levels), dropdown items, Contact button, and search toggle.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header".
  */
 export interface Header {
   id: string;
+  /**
+   * Primary menu items in display order. Add children to create a dropdown (e.g. Knowledge & Engagement -> SPM Journal, Paul Alaje Colloquium, SPM-Academy).
+   */
   navItems?:
+    | {
+        label: string;
+        hidden?: boolean | null;
+        hasLink?: boolean | null;
+        link?: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'services';
+                value: string | Service;
+              } | null)
+            | ({
+                relationTo: 'insights';
+                value: string | Insight;
+              } | null)
+            | ({
+                relationTo: 'publications';
+                value: string | Publication;
+              } | null)
+            | ({
+                relationTo: 'indices';
+                value: string | Index;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: string | Project;
+              } | null)
+            | ({
+                relationTo: 'case-studies';
+                value: string | CaseStudy;
+              } | null)
+            | ({
+                relationTo: 'colloquium-editions';
+                value: string | ColloquiumEdition;
+              } | null)
+            | ({
+                relationTo: 'academy-programmes';
+                value: string | AcademyProgramme;
+              } | null);
+          url?: string | null;
+        };
+        /**
+         * Optional dropdown links under this menu item.
+         */
+        children?:
+          | {
+              label: string;
+              hidden?: boolean | null;
+              link?: {
+                type?: ('reference' | 'custom') | null;
+                newTab?: boolean | null;
+                reference?:
+                  | ({
+                      relationTo: 'pages';
+                      value: string | Page;
+                    } | null)
+                  | ({
+                      relationTo: 'services';
+                      value: string | Service;
+                    } | null)
+                  | ({
+                      relationTo: 'insights';
+                      value: string | Insight;
+                    } | null)
+                  | ({
+                      relationTo: 'publications';
+                      value: string | Publication;
+                    } | null)
+                  | ({
+                      relationTo: 'indices';
+                      value: string | Index;
+                    } | null)
+                  | ({
+                      relationTo: 'projects';
+                      value: string | Project;
+                    } | null)
+                  | ({
+                      relationTo: 'case-studies';
+                      value: string | CaseStudy;
+                    } | null)
+                  | ({
+                      relationTo: 'colloquium-editions';
+                      value: string | ColloquiumEdition;
+                    } | null)
+                  | ({
+                      relationTo: 'academy-programmes';
+                      value: string | AcademyProgramme;
+                    } | null);
+                url?: string | null;
+              };
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Primary Contact button shown in the top-right of the header.
+   */
+  contactButton: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: string | Service;
+        } | null)
+      | ({
+          relationTo: 'insights';
+          value: string | Insight;
+        } | null)
+      | ({
+          relationTo: 'publications';
+          value: string | Publication;
+        } | null)
+      | ({
+          relationTo: 'indices';
+          value: string | Index;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: string | Project;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: string | CaseStudy;
+        } | null)
+      | ({
+          relationTo: 'colloquium-editions';
+          value: string | ColloquiumEdition;
+        } | null)
+      | ({
+          relationTo: 'academy-programmes';
+          value: string | AcademyProgramme;
+        } | null);
+    url?: string | null;
+    label: string;
+  };
+  showSearch?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Controls footer link columns, legal links, and the footer newsletter signup blurb.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: string;
+  columns?:
+    | {
+        heading: string;
+        links?:
+          | {
+              link: {
+                type?: ('reference' | 'custom') | null;
+                newTab?: boolean | null;
+                reference?:
+                  | ({
+                      relationTo: 'pages';
+                      value: string | Page;
+                    } | null)
+                  | ({
+                      relationTo: 'services';
+                      value: string | Service;
+                    } | null)
+                  | ({
+                      relationTo: 'insights';
+                      value: string | Insight;
+                    } | null)
+                  | ({
+                      relationTo: 'publications';
+                      value: string | Publication;
+                    } | null)
+                  | ({
+                      relationTo: 'indices';
+                      value: string | Index;
+                    } | null)
+                  | ({
+                      relationTo: 'projects';
+                      value: string | Project;
+                    } | null)
+                  | ({
+                      relationTo: 'case-studies';
+                      value: string | CaseStudy;
+                    } | null)
+                  | ({
+                      relationTo: 'colloquium-editions';
+                      value: string | ColloquiumEdition;
+                    } | null)
+                  | ({
+                      relationTo: 'academy-programmes';
+                      value: string | AcademyProgramme;
+                    } | null);
+                url?: string | null;
+                label: string;
+              };
+              hidden?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  legalLinks?:
     | {
         link: {
           type?: ('reference' | 'custom') | null;
@@ -1641,12 +4758,1063 @@ export interface Header {
                 value: string | Page;
               } | null)
             | ({
-                relationTo: 'posts';
-                value: string | Post;
+                relationTo: 'services';
+                value: string | Service;
+              } | null)
+            | ({
+                relationTo: 'insights';
+                value: string | Insight;
+              } | null)
+            | ({
+                relationTo: 'publications';
+                value: string | Publication;
+              } | null)
+            | ({
+                relationTo: 'indices';
+                value: string | Index;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: string | Project;
+              } | null)
+            | ({
+                relationTo: 'case-studies';
+                value: string | CaseStudy;
+              } | null)
+            | ({
+                relationTo: 'colloquium-editions';
+                value: string | ColloquiumEdition;
+              } | null)
+            | ({
+                relationTo: 'academy-programmes';
+                value: string | AcademyProgramme;
               } | null);
           url?: string | null;
           label: string;
         };
+        hidden?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  showNewsletterSignup?: boolean | null;
+  newsletterHeading?: string | null;
+  newsletterBlurb?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Controls the homepage hero (headline, supporting copy, buttons, looping video & poster image) and the ordered, reorderable modules below it.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage".
+ */
+export interface Homepage {
+  id: string;
+  hero: {
+    headline: string;
+    supportingCopy: string;
+    /**
+     * Silent, looping video, ~10–15 seconds, 1080p or lower, MP4 (H.264) or WebM, ideally a few MB. Always add a poster image below.
+     */
+    video?: (string | null) | Media;
+    /**
+     * Shown immediately while video loads, on mobile/slow connections, or when reduced motion is enabled.
+     */
+    posterImage?: (string | null) | Media;
+    primaryCta: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'services';
+            value: string | Service;
+          } | null)
+        | ({
+            relationTo: 'insights';
+            value: string | Insight;
+          } | null)
+        | ({
+            relationTo: 'publications';
+            value: string | Publication;
+          } | null)
+        | ({
+            relationTo: 'indices';
+            value: string | Index;
+          } | null)
+        | ({
+            relationTo: 'projects';
+            value: string | Project;
+          } | null)
+        | ({
+            relationTo: 'case-studies';
+            value: string | CaseStudy;
+          } | null)
+        | ({
+            relationTo: 'colloquium-editions';
+            value: string | ColloquiumEdition;
+          } | null)
+        | ({
+            relationTo: 'academy-programmes';
+            value: string | AcademyProgramme;
+          } | null);
+      url?: string | null;
+      label: string;
+      /**
+       * Choose how the link should be rendered.
+       */
+      appearance?: ('primary' | 'secondary') | null;
+    };
+    secondaryCta: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'services';
+            value: string | Service;
+          } | null)
+        | ({
+            relationTo: 'insights';
+            value: string | Insight;
+          } | null)
+        | ({
+            relationTo: 'publications';
+            value: string | Publication;
+          } | null)
+        | ({
+            relationTo: 'indices';
+            value: string | Index;
+          } | null)
+        | ({
+            relationTo: 'projects';
+            value: string | Project;
+          } | null)
+        | ({
+            relationTo: 'case-studies';
+            value: string | CaseStudy;
+          } | null)
+        | ({
+            relationTo: 'colloquium-editions';
+            value: string | ColloquiumEdition;
+          } | null)
+        | ({
+            relationTo: 'academy-programmes';
+            value: string | AcademyProgramme;
+          } | null);
+      url?: string | null;
+      label: string;
+      /**
+       * Choose how the link should be rendered.
+       */
+      appearance?: ('secondary' | 'primary') | null;
+    };
+  };
+  /**
+   * Add, reorder, or hide homepage sections. Modules connected to empty collections (such as unverified stats or unconsented testimonials) automatically hide themselves.
+   */
+  modules?:
+    | (
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            variant?: ('dark' | 'light') | null;
+            eyebrow?: string | null;
+            headline: string;
+            supportingCopy?: string | null;
+            image?: (string | null) | Media;
+            primaryCta: {
+              type?: ('reference' | 'custom') | null;
+              newTab?: boolean | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: string | Page;
+                  } | null)
+                | ({
+                    relationTo: 'services';
+                    value: string | Service;
+                  } | null)
+                | ({
+                    relationTo: 'insights';
+                    value: string | Insight;
+                  } | null)
+                | ({
+                    relationTo: 'publications';
+                    value: string | Publication;
+                  } | null)
+                | ({
+                    relationTo: 'indices';
+                    value: string | Index;
+                  } | null)
+                | ({
+                    relationTo: 'projects';
+                    value: string | Project;
+                  } | null)
+                | ({
+                    relationTo: 'case-studies';
+                    value: string | CaseStudy;
+                  } | null)
+                | ({
+                    relationTo: 'colloquium-editions';
+                    value: string | ColloquiumEdition;
+                  } | null)
+                | ({
+                    relationTo: 'academy-programmes';
+                    value: string | AcademyProgramme;
+                  } | null);
+              url?: string | null;
+              label: string;
+              /**
+               * Choose how the link should be rendered.
+               */
+              appearance?: ('primary' | 'secondary') | null;
+            };
+            secondaryCta: {
+              type?: ('reference' | 'custom') | null;
+              newTab?: boolean | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: string | Page;
+                  } | null)
+                | ({
+                    relationTo: 'services';
+                    value: string | Service;
+                  } | null)
+                | ({
+                    relationTo: 'insights';
+                    value: string | Insight;
+                  } | null)
+                | ({
+                    relationTo: 'publications';
+                    value: string | Publication;
+                  } | null)
+                | ({
+                    relationTo: 'indices';
+                    value: string | Index;
+                  } | null)
+                | ({
+                    relationTo: 'projects';
+                    value: string | Project;
+                  } | null)
+                | ({
+                    relationTo: 'case-studies';
+                    value: string | CaseStudy;
+                  } | null)
+                | ({
+                    relationTo: 'colloquium-editions';
+                    value: string | ColloquiumEdition;
+                  } | null)
+                | ({
+                    relationTo: 'academy-programmes';
+                    value: string | AcademyProgramme;
+                  } | null);
+              url?: string | null;
+              label: string;
+              /**
+               * Choose how the link should be rendered.
+               */
+              appearance?: ('secondary' | 'text') | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hero';
+          }
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            surface?: ('white' | 'slate') | null;
+            narrow?: boolean | null;
+            heading?: string | null;
+            content: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            surface?: ('white' | 'slate') | null;
+            mediaPosition?: ('right' | 'left') | null;
+            heading?: string | null;
+            content: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            image?: (string | null) | Media;
+            cta: {
+              type?: ('reference' | 'custom') | null;
+              newTab?: boolean | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: string | Page;
+                  } | null)
+                | ({
+                    relationTo: 'services';
+                    value: string | Service;
+                  } | null)
+                | ({
+                    relationTo: 'insights';
+                    value: string | Insight;
+                  } | null)
+                | ({
+                    relationTo: 'publications';
+                    value: string | Publication;
+                  } | null)
+                | ({
+                    relationTo: 'indices';
+                    value: string | Index;
+                  } | null)
+                | ({
+                    relationTo: 'projects';
+                    value: string | Project;
+                  } | null)
+                | ({
+                    relationTo: 'case-studies';
+                    value: string | CaseStudy;
+                  } | null)
+                | ({
+                    relationTo: 'colloquium-editions';
+                    value: string | ColloquiumEdition;
+                  } | null)
+                | ({
+                    relationTo: 'academy-programmes';
+                    value: string | AcademyProgramme;
+                  } | null);
+              url?: string | null;
+              label: string;
+              /**
+               * Choose how the link should be rendered.
+               */
+              appearance?: ('primary' | 'secondary' | 'text') | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'imageText';
+          }
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            surface?: ('white' | 'slate') | null;
+            columns?: ('2' | '3' | '4') | null;
+            heading?: string | null;
+            intro?: string | null;
+            cards: {
+              image?: (string | null) | Media;
+              badge?: string | null;
+              title: string;
+              text?: string | null;
+              link: {
+                type?: ('reference' | 'custom') | null;
+                newTab?: boolean | null;
+                reference?:
+                  | ({
+                      relationTo: 'pages';
+                      value: string | Page;
+                    } | null)
+                  | ({
+                      relationTo: 'services';
+                      value: string | Service;
+                    } | null)
+                  | ({
+                      relationTo: 'insights';
+                      value: string | Insight;
+                    } | null)
+                  | ({
+                      relationTo: 'publications';
+                      value: string | Publication;
+                    } | null)
+                  | ({
+                      relationTo: 'indices';
+                      value: string | Index;
+                    } | null)
+                  | ({
+                      relationTo: 'projects';
+                      value: string | Project;
+                    } | null)
+                  | ({
+                      relationTo: 'case-studies';
+                      value: string | CaseStudy;
+                    } | null)
+                  | ({
+                      relationTo: 'colloquium-editions';
+                      value: string | ColloquiumEdition;
+                    } | null)
+                  | ({
+                      relationTo: 'academy-programmes';
+                      value: string | AcademyProgramme;
+                    } | null);
+                url?: string | null;
+                label: string;
+                /**
+                 * Choose how the link should be rendered.
+                 */
+                appearance?: ('text' | 'primary' | 'secondary') | null;
+              };
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cardGrid';
+          }
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            surface?: ('white' | 'slate') | null;
+            heading?: string | null;
+            intro?: string | null;
+            collection:
+              | 'services'
+              | 'insights'
+              | 'publications'
+              | 'projects'
+              | 'case-studies'
+              | 'people'
+              | 'partners'
+              | 'testimonials'
+              | 'colloquium-editions'
+              | 'academy-programmes';
+            layout?: ('grid' | 'list') | null;
+            limit?: number | null;
+            featuredOnly?: boolean | null;
+            filterValue?: string | null;
+            viewAllLink: {
+              type?: ('reference' | 'custom') | null;
+              newTab?: boolean | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: string | Page;
+                  } | null)
+                | ({
+                    relationTo: 'services';
+                    value: string | Service;
+                  } | null)
+                | ({
+                    relationTo: 'insights';
+                    value: string | Insight;
+                  } | null)
+                | ({
+                    relationTo: 'publications';
+                    value: string | Publication;
+                  } | null)
+                | ({
+                    relationTo: 'indices';
+                    value: string | Index;
+                  } | null)
+                | ({
+                    relationTo: 'projects';
+                    value: string | Project;
+                  } | null)
+                | ({
+                    relationTo: 'case-studies';
+                    value: string | CaseStudy;
+                  } | null)
+                | ({
+                    relationTo: 'colloquium-editions';
+                    value: string | ColloquiumEdition;
+                  } | null)
+                | ({
+                    relationTo: 'academy-programmes';
+                    value: string | AcademyProgramme;
+                  } | null);
+              url?: string | null;
+              label: string;
+              /**
+               * Choose how the link should be rendered.
+               */
+              appearance?: ('secondary' | 'text') | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'collectionFeed';
+          }
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            variant?: ('slate' | 'glow') | null;
+            heading: string;
+            copy?: string | null;
+            primaryCta: {
+              type?: ('reference' | 'custom') | null;
+              newTab?: boolean | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: string | Page;
+                  } | null)
+                | ({
+                    relationTo: 'services';
+                    value: string | Service;
+                  } | null)
+                | ({
+                    relationTo: 'insights';
+                    value: string | Insight;
+                  } | null)
+                | ({
+                    relationTo: 'publications';
+                    value: string | Publication;
+                  } | null)
+                | ({
+                    relationTo: 'indices';
+                    value: string | Index;
+                  } | null)
+                | ({
+                    relationTo: 'projects';
+                    value: string | Project;
+                  } | null)
+                | ({
+                    relationTo: 'case-studies';
+                    value: string | CaseStudy;
+                  } | null)
+                | ({
+                    relationTo: 'colloquium-editions';
+                    value: string | ColloquiumEdition;
+                  } | null)
+                | ({
+                    relationTo: 'academy-programmes';
+                    value: string | AcademyProgramme;
+                  } | null);
+              url?: string | null;
+              label: string;
+              /**
+               * Choose how the link should be rendered.
+               */
+              appearance?: ('primary' | 'secondary') | null;
+            };
+            secondaryCta: {
+              type?: ('reference' | 'custom') | null;
+              newTab?: boolean | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: string | Page;
+                  } | null)
+                | ({
+                    relationTo: 'services';
+                    value: string | Service;
+                  } | null)
+                | ({
+                    relationTo: 'insights';
+                    value: string | Insight;
+                  } | null)
+                | ({
+                    relationTo: 'publications';
+                    value: string | Publication;
+                  } | null)
+                | ({
+                    relationTo: 'indices';
+                    value: string | Index;
+                  } | null)
+                | ({
+                    relationTo: 'projects';
+                    value: string | Project;
+                  } | null)
+                | ({
+                    relationTo: 'case-studies';
+                    value: string | CaseStudy;
+                  } | null)
+                | ({
+                    relationTo: 'colloquium-editions';
+                    value: string | ColloquiumEdition;
+                  } | null)
+                | ({
+                    relationTo: 'academy-programmes';
+                    value: string | AcademyProgramme;
+                  } | null);
+              url?: string | null;
+              label: string;
+              /**
+               * Choose how the link should be rendered.
+               */
+              appearance?: ('secondary' | 'text') | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ctaBand';
+          }
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            heading?: string | null;
+            intro?: string | null;
+            /**
+             * Automatically pulls ONLY Impact Indicators marked "Verified". Hides the entire section if none are verified.
+             */
+            limit?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'statsStrip';
+          }
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            heading?: string | null;
+            intro?: string | null;
+            /**
+             * Automatically pulls ONLY Partners with "Permission Confirmed" ticked. Hides if none exist.
+             */
+            limit?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'logoStrip';
+          }
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            heading?: string | null;
+            intro?: string | null;
+            /**
+             * Automatically pulls ONLY Testimonials with "Consent Confirmed" ticked and not past their review-by date. Hides if none exist.
+             */
+            limit?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'testimonials';
+          }
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            heading?: string | null;
+            items: {
+              question: string;
+              answer: {
+                root: {
+                  type: string;
+                  children: {
+                    type: any;
+                    version: number;
+                    [k: string]: unknown;
+                  }[];
+                  direction: ('ltr' | 'rtl') | null;
+                  format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                  indent: number;
+                  version: number;
+                };
+                [k: string]: unknown;
+              };
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faq';
+          }
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            heading?: string | null;
+            intro?: string | null;
+            items: {
+              title: string;
+              description?: string | null;
+              file: string | Media;
+              version?: string | null;
+              releaseDate?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'downloadsList';
+          }
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            heading?: string | null;
+            items: {
+              period: string;
+              title: string;
+              description?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'timeline';
+          }
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            heading?: string | null;
+            videoFile?: (string | null) | Media;
+            embedUrl?: string | null;
+            caption?: string | null;
+            transcript?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'videoEmbed';
+          }
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            heading?: string | null;
+            tabs: {
+              label: string;
+              content: {
+                root: {
+                  type: string;
+                  children: {
+                    type: any;
+                    version: number;
+                    [k: string]: unknown;
+                  }[];
+                  direction: ('ltr' | 'rtl') | null;
+                  format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                  indent: number;
+                  version: number;
+                };
+                [k: string]: unknown;
+              };
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'tabs';
+          }
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            heading?: string | null;
+            copy?: string | null;
+            cta: {
+              type?: ('reference' | 'custom') | null;
+              newTab?: boolean | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: string | Page;
+                  } | null)
+                | ({
+                    relationTo: 'services';
+                    value: string | Service;
+                  } | null)
+                | ({
+                    relationTo: 'insights';
+                    value: string | Insight;
+                  } | null)
+                | ({
+                    relationTo: 'publications';
+                    value: string | Publication;
+                  } | null)
+                | ({
+                    relationTo: 'indices';
+                    value: string | Index;
+                  } | null)
+                | ({
+                    relationTo: 'projects';
+                    value: string | Project;
+                  } | null)
+                | ({
+                    relationTo: 'case-studies';
+                    value: string | CaseStudy;
+                  } | null)
+                | ({
+                    relationTo: 'colloquium-editions';
+                    value: string | ColloquiumEdition;
+                  } | null)
+                | ({
+                    relationTo: 'academy-programmes';
+                    value: string | AcademyProgramme;
+                  } | null);
+              url?: string | null;
+              label: string;
+              /**
+               * Choose how the link should be rendered.
+               */
+              appearance?: ('primary' | 'secondary') | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactStrip';
+          }
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            heading?: string | null;
+            intro?: string | null;
+            cta: {
+              type?: ('reference' | 'custom') | null;
+              newTab?: boolean | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: string | Page;
+                  } | null)
+                | ({
+                    relationTo: 'services';
+                    value: string | Service;
+                  } | null)
+                | ({
+                    relationTo: 'insights';
+                    value: string | Insight;
+                  } | null)
+                | ({
+                    relationTo: 'publications';
+                    value: string | Publication;
+                  } | null)
+                | ({
+                    relationTo: 'indices';
+                    value: string | Index;
+                  } | null)
+                | ({
+                    relationTo: 'projects';
+                    value: string | Project;
+                  } | null)
+                | ({
+                    relationTo: 'case-studies';
+                    value: string | CaseStudy;
+                  } | null)
+                | ({
+                    relationTo: 'colloquium-editions';
+                    value: string | ColloquiumEdition;
+                  } | null)
+                | ({
+                    relationTo: 'academy-programmes';
+                    value: string | AcademyProgramme;
+                  } | null);
+              url?: string | null;
+              label: string;
+              /**
+               * Choose how the link should be rendered.
+               */
+              appearance?: ('secondary' | 'text') | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'indexSpotlight';
+          }
+        | {
+            /**
+             * Temporarily hide without deleting.
+             */
+            hidden?: boolean | null;
+            /**
+             * Optional URL hash target (e.g. "overview").
+             */
+            anchorId?: string | null;
+            spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+            variant?: ('forthcoming' | 'info') | null;
+            title?: string | null;
+            message: string;
+            cta: {
+              type?: ('reference' | 'custom') | null;
+              newTab?: boolean | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: string | Page;
+                  } | null)
+                | ({
+                    relationTo: 'services';
+                    value: string | Service;
+                  } | null)
+                | ({
+                    relationTo: 'insights';
+                    value: string | Insight;
+                  } | null)
+                | ({
+                    relationTo: 'publications';
+                    value: string | Publication;
+                  } | null)
+                | ({
+                    relationTo: 'indices';
+                    value: string | Index;
+                  } | null)
+                | ({
+                    relationTo: 'projects';
+                    value: string | Project;
+                  } | null)
+                | ({
+                    relationTo: 'case-studies';
+                    value: string | CaseStudy;
+                  } | null)
+                | ({
+                    relationTo: 'colloquium-editions';
+                    value: string | ColloquiumEdition;
+                  } | null)
+                | ({
+                    relationTo: 'academy-programmes';
+                    value: string | AcademyProgramme;
+                  } | null);
+              url?: string | null;
+              label: string;
+              /**
+               * Choose how the link should be rendered.
+               */
+              appearance?: ('secondary' | 'text') | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'statusNotice';
+          }
+        | FormBlock
+      )[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Configure which email address(es) receive contact form submissions for each enquiry type.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiry-routing".
+ */
+export interface EnquiryRouting {
+  id: string;
+  /**
+   * Comma-separated email addresses used if a specific enquiry type has no route.
+   */
+  defaultRecipients?: string | null;
+  routes?:
+    | {
+        enquiryType: 'consulting' | 'research' | 'training' | 'me' | 'journal' | 'media' | 'partnership' | 'other';
+        /**
+         * One or more email addresses, separated by commas.
+         */
+        recipients: string;
         id?: string | null;
       }[]
     | null;
@@ -1654,33 +5822,130 @@ export interface Header {
   createdAt?: string | null;
 }
 /**
+ * Optional top-of-site banner for calls for papers, upcoming Colloquium editions, or important notices.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "footer".
+ * via the `definition` "announcement".
  */
-export interface Footer {
+export interface Announcement {
   id: string;
-  navItems?:
-    | {
-        link: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: string | Page;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: string | Post;
-              } | null);
-          url?: string | null;
-          label: string;
-        };
-        id?: string | null;
-      }[]
-    | null;
+  enabled?: boolean | null;
+  text?: string | null;
+  link: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: string | Service;
+        } | null)
+      | ({
+          relationTo: 'insights';
+          value: string | Insight;
+        } | null)
+      | ({
+          relationTo: 'publications';
+          value: string | Publication;
+        } | null)
+      | ({
+          relationTo: 'indices';
+          value: string | Index;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: string | Project;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: string | CaseStudy;
+        } | null)
+      | ({
+          relationTo: 'colloquium-editions';
+          value: string | ColloquiumEdition;
+        } | null)
+      | ({
+          relationTo: 'academy-programmes';
+          value: string | AcademyProgramme;
+        } | null);
+    url?: string | null;
+    label: string;
+  };
+  startDate?: string | null;
+  endDate?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * Controls SPM-JARD operational status (Forthcoming vs Live), ISSN display, and external OJS links. ISSN only displays publicly when "ISSN Confirmed" is ticked.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "journal-settings".
+ */
+export interface JournalSetting {
+  id: string;
+  status: 'forthcoming' | 'live';
+  forthcomingNotice?: string | null;
+  officialTitle?: string | null;
+  publisher?: string | null;
+  issn?: string | null;
+  eissn?: string | null;
+  /**
+   * ISSN/eISSN will ONLY render publicly when this box is ticked.
+   */
+  issnConfirmed?: boolean | null;
+  frequency?: string | null;
+  language?: string | null;
+  accessModel?: string | null;
+  contactEmail?: string | null;
+  /**
+   * External Open Journal Systems (OJS) base URL for current issues & archives.
+   */
+  ojsUrl?: string | null;
+  submissionUrl?: string | null;
+  reviewerRegistrationUrl?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  orgName?: T;
+  tagline?: T;
+  logoLight?: T;
+  logoDark?: T;
+  officialEmail?: T;
+  officialPhone?: T;
+  officeAddress?: T;
+  businessHours?: T;
+  mapEmbedUrl?: T;
+  socialLinks?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
+  footerText?: T;
+  copyrightText?: T;
+  defaultSeoImage?: T;
+  privacyNoticeLink?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1690,6 +5955,9 @@ export interface HeaderSelect<T extends boolean = true> {
   navItems?:
     | T
     | {
+        label?: T;
+        hidden?: T;
+        hasLink?: T;
         link?:
           | T
           | {
@@ -1697,10 +5965,34 @@ export interface HeaderSelect<T extends boolean = true> {
               newTab?: T;
               reference?: T;
               url?: T;
+            };
+        children?:
+          | T
+          | {
               label?: T;
+              hidden?: T;
+              link?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                  };
+              id?: T;
             };
         id?: T;
       };
+  contactButton?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  showSearch?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1710,7 +6002,28 @@ export interface HeaderSelect<T extends boolean = true> {
  * via the `definition` "footer_select".
  */
 export interface FooterSelect<T extends boolean = true> {
-  navItems?:
+  columns?:
+    | T
+    | {
+        heading?: T;
+        links?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                  };
+              hidden?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  legalLinks?:
     | T
     | {
         link?:
@@ -1722,8 +6035,465 @@ export interface FooterSelect<T extends boolean = true> {
               url?: T;
               label?: T;
             };
+        hidden?: T;
         id?: T;
       };
+  showNewsletterSignup?: T;
+  newsletterHeading?: T;
+  newsletterBlurb?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage_select".
+ */
+export interface HomepageSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        headline?: T;
+        supportingCopy?: T;
+        video?: T;
+        posterImage?: T;
+        primaryCta?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+            };
+        secondaryCta?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+            };
+      };
+  modules?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              variant?: T;
+              eyebrow?: T;
+              headline?: T;
+              supportingCopy?: T;
+              image?: T;
+              primaryCta?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              secondaryCta?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        richText?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              surface?: T;
+              narrow?: T;
+              heading?: T;
+              content?: T;
+              id?: T;
+              blockName?: T;
+            };
+        imageText?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              surface?: T;
+              mediaPosition?: T;
+              heading?: T;
+              content?: T;
+              image?: T;
+              cta?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        cardGrid?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              surface?: T;
+              columns?: T;
+              heading?: T;
+              intro?: T;
+              cards?:
+                | T
+                | {
+                    image?: T;
+                    badge?: T;
+                    title?: T;
+                    text?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          newTab?: T;
+                          reference?: T;
+                          url?: T;
+                          label?: T;
+                          appearance?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        collectionFeed?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              surface?: T;
+              heading?: T;
+              intro?: T;
+              collection?: T;
+              layout?: T;
+              limit?: T;
+              featuredOnly?: T;
+              filterValue?: T;
+              viewAllLink?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ctaBand?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              variant?: T;
+              heading?: T;
+              copy?: T;
+              primaryCta?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              secondaryCta?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        statsStrip?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              intro?: T;
+              limit?: T;
+              id?: T;
+              blockName?: T;
+            };
+        logoStrip?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              intro?: T;
+              limit?: T;
+              id?: T;
+              blockName?: T;
+            };
+        testimonials?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              intro?: T;
+              limit?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faq?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              items?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        downloadsList?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              intro?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    file?: T;
+                    version?: T;
+                    releaseDate?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        timeline?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              items?:
+                | T
+                | {
+                    period?: T;
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        videoEmbed?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              videoFile?: T;
+              embedUrl?: T;
+              caption?: T;
+              transcript?: T;
+              id?: T;
+              blockName?: T;
+            };
+        tabs?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              tabs?:
+                | T
+                | {
+                    label?: T;
+                    content?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        contactStrip?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              copy?: T;
+              cta?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        indexSpotlight?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              heading?: T;
+              intro?: T;
+              cta?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        statusNotice?:
+          | T
+          | {
+              hidden?: T;
+              anchorId?: T;
+              spacing?: T;
+              variant?: T;
+              title?: T;
+              message?: T;
+              cta?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        formBlock?: T | FormBlockSelect<T>;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiry-routing_select".
+ */
+export interface EnquiryRoutingSelect<T extends boolean = true> {
+  defaultRecipients?: T;
+  routes?:
+    | T
+    | {
+        enquiryType?: T;
+        recipients?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "announcement_select".
+ */
+export interface AnnouncementSelect<T extends boolean = true> {
+  enabled?: T;
+  text?: T;
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  startDate?: T;
+  endDate?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "journal-settings_select".
+ */
+export interface JournalSettingsSelect<T extends boolean = true> {
+  status?: T;
+  forthcomingNotice?: T;
+  officialTitle?: T;
+  publisher?: T;
+  issn?: T;
+  eissn?: T;
+  issnConfirmed?: T;
+  frequency?: T;
+  language?: T;
+  accessModel?: T;
+  contactEmail?: T;
+  ojsUrl?: T;
+  submissionUrl?: T;
+  reviewerRegistrationUrl?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1752,8 +6522,44 @@ export interface TaskSchedulePublish {
           value: string | Page;
         } | null)
       | ({
+          relationTo: 'services';
+          value: string | Service;
+        } | null)
+      | ({
+          relationTo: 'publications';
+          value: string | Publication;
+        } | null)
+      | ({
+          relationTo: 'indices';
+          value: string | Index;
+        } | null)
+      | ({
+          relationTo: 'index-releases';
+          value: string | IndexRelease;
+        } | null)
+      | ({
+          relationTo: 'insights';
+          value: string | Insight;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: string | Project;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: string | CaseStudy;
+        } | null)
+      | ({
           relationTo: 'posts';
           value: string | Post;
+        } | null)
+      | ({
+          relationTo: 'colloquium-editions';
+          value: string | ColloquiumEdition;
+        } | null)
+      | ({
+          relationTo: 'academy-programmes';
+          value: string | AcademyProgramme;
         } | null);
     global?: string | null;
     user?: {
@@ -1798,6 +6604,16 @@ export interface CodeBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'code';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MediaBlock".
+ */
+export interface MediaBlock {
+  media: string | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'mediaBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

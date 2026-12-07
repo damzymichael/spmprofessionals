@@ -4,13 +4,35 @@ import path from 'path'
 import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
+import { AcademyProgrammes } from './collections/AcademyProgrammes'
+import { AuditLog } from './collections/AuditLog'
+import { CaseStudies } from './collections/CaseStudies'
 import { Categories } from './collections/Categories'
+import { ColloquiumEditions } from './collections/ColloquiumEditions'
+import { EditorialBoard } from './collections/EditorialBoard'
+import { ImpactIndicators } from './collections/ImpactIndicators'
+import { IndexReleases } from './collections/IndexReleases'
+import { Indices } from './collections/Indices'
+import { InsightCategories } from './collections/InsightCategories'
+import { Insights } from './collections/Insights'
 import { Media } from './collections/Media'
+import { NewsletterSubscribers } from './collections/NewsletterSubscribers'
 import { Pages } from './collections/Pages'
+import { Partners } from './collections/Partners'
+import { People } from './collections/People'
 import { Posts } from './collections/Posts'
+import { Projects } from './collections/Projects'
+import { Publications } from './collections/Publications'
+import { Services } from './collections/Services'
+import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
+import { Announcement } from './globals/Announcement'
+import { EnquiryRouting } from './globals/EnquiryRouting'
+import { Homepage } from './globals/Homepage'
+import { JournalSettings } from './globals/JournalSettings'
+import { SiteSettings } from './globals/SiteSettings'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
@@ -58,11 +80,42 @@ export default buildConfig({
   // This config helps us configure global or default features that the other editors can inherit
   editor: defaultLexical,
   db: mongooseAdapter({
-    url: process.env.DATABASE_URL || '',
+    url: process.env.MONGODB_URI || process.env.DATABASE_URL || '',
   }),
-  collections: [Pages, Posts, Media, Categories, Users],
+  collections: [
+    Pages,
+    Services,
+    Publications,
+    Indices,
+    IndexReleases,
+    Insights,
+    InsightCategories,
+    Projects,
+    CaseStudies,
+    Testimonials,
+    Partners,
+    ImpactIndicators,
+    Posts,
+    People,
+    Media,
+    Categories,
+    NewsletterSubscribers,
+    EditorialBoard,
+    ColloquiumEditions,
+    AcademyProgrammes,
+    Users,
+    AuditLog,
+  ],
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer],
+  globals: [
+    SiteSettings,
+    Header,
+    Footer,
+    Homepage,
+    EnquiryRouting,
+    Announcement,
+    JournalSettings,
+  ],
   plugins,
   secret: process.env.PAYLOAD_SECRET,
   sharp,
