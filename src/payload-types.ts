@@ -291,7 +291,7 @@ export interface Page {
         headline: string;
         supportingCopy?: string | null;
         image?: (string | null) | Media;
-        primaryCta: {
+        primaryCta?: {
           type?: ('reference' | 'custom') | null;
           newTab?: boolean | null;
           reference?:
@@ -332,13 +332,13 @@ export interface Page {
                 value: string | AcademyProgramme;
               } | null);
           url?: string | null;
-          label: string;
+          label?: string | null;
           /**
            * Choose how the link should be rendered.
            */
           appearance?: ('primary' | 'secondary') | null;
         };
-        secondaryCta: {
+        secondaryCta?: {
           type?: ('reference' | 'custom') | null;
           newTab?: boolean | null;
           reference?:
@@ -379,7 +379,7 @@ export interface Page {
                 value: string | AcademyProgramme;
               } | null);
           url?: string | null;
-          label: string;
+          label?: string | null;
           /**
            * Choose how the link should be rendered.
            */
@@ -450,7 +450,7 @@ export interface Page {
           [k: string]: unknown;
         };
         image?: (string | null) | Media;
-        cta: {
+        cta?: {
           type?: ('reference' | 'custom') | null;
           newTab?: boolean | null;
           reference?:
@@ -491,7 +491,7 @@ export interface Page {
                 value: string | AcademyProgramme;
               } | null);
           url?: string | null;
-          label: string;
+          label?: string | null;
           /**
            * Choose how the link should be rendered.
            */
@@ -520,7 +520,7 @@ export interface Page {
           badge?: string | null;
           title: string;
           text?: string | null;
-          link: {
+          link?: {
             type?: ('reference' | 'custom') | null;
             newTab?: boolean | null;
             reference?:
@@ -561,7 +561,7 @@ export interface Page {
                   value: string | AcademyProgramme;
                 } | null);
             url?: string | null;
-            label: string;
+            label?: string | null;
             /**
              * Choose how the link should be rendered.
              */
@@ -601,7 +601,7 @@ export interface Page {
         limit?: number | null;
         featuredOnly?: boolean | null;
         filterValue?: string | null;
-        viewAllLink: {
+        viewAllLink?: {
           type?: ('reference' | 'custom') | null;
           newTab?: boolean | null;
           reference?:
@@ -642,7 +642,7 @@ export interface Page {
                 value: string | AcademyProgramme;
               } | null);
           url?: string | null;
-          label: string;
+          label?: string | null;
           /**
            * Choose how the link should be rendered.
            */
@@ -712,7 +712,7 @@ export interface Page {
            */
           appearance?: ('primary' | 'secondary') | null;
         };
-        secondaryCta: {
+        secondaryCta?: {
           type?: ('reference' | 'custom') | null;
           newTab?: boolean | null;
           reference?:
@@ -753,7 +753,7 @@ export interface Page {
                 value: string | AcademyProgramme;
               } | null);
           url?: string | null;
-          label: string;
+          label?: string | null;
           /**
            * Choose how the link should be rendered.
            */
@@ -967,7 +967,7 @@ export interface Page {
         spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
         heading?: string | null;
         copy?: string | null;
-        cta: {
+        cta?: {
           type?: ('reference' | 'custom') | null;
           newTab?: boolean | null;
           reference?:
@@ -1008,7 +1008,7 @@ export interface Page {
                 value: string | AcademyProgramme;
               } | null);
           url?: string | null;
-          label: string;
+          label?: string | null;
           /**
            * Choose how the link should be rendered.
            */
@@ -1030,7 +1030,7 @@ export interface Page {
         spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
         heading?: string | null;
         intro?: string | null;
-        cta: {
+        cta?: {
           type?: ('reference' | 'custom') | null;
           newTab?: boolean | null;
           reference?:
@@ -1071,7 +1071,7 @@ export interface Page {
                 value: string | AcademyProgramme;
               } | null);
           url?: string | null;
-          label: string;
+          label?: string | null;
           /**
            * Choose how the link should be rendered.
            */
@@ -1094,7 +1094,7 @@ export interface Page {
         variant?: ('forthcoming' | 'info') | null;
         title?: string | null;
         message: string;
-        cta: {
+        cta?: {
           type?: ('reference' | 'custom') | null;
           newTab?: boolean | null;
           reference?:
@@ -1135,7 +1135,7 @@ export interface Page {
                 value: string | AcademyProgramme;
               } | null);
           url?: string | null;
-          label: string;
+          label?: string | null;
           /**
            * Choose how the link should be rendered.
            */
@@ -1227,7 +1227,7 @@ export interface Service {
         id?: string | null;
       }[]
     | null;
-  ctaLink: {
+  ctaLink?: {
     type?: ('reference' | 'custom') | null;
     newTab?: boolean | null;
     reference?:
@@ -1268,7 +1268,7 @@ export interface Service {
           value: string | AcademyProgramme;
         } | null);
     url?: string | null;
-    label: string;
+    label?: string | null;
     /**
      * Choose how the link should be rendered.
      */
@@ -1903,7 +1903,7 @@ export interface ColloquiumEdition {
         id?: string | null;
       }[]
     | null;
-  registrationLink: {
+  registrationLink?: {
     type?: ('reference' | 'custom') | null;
     newTab?: boolean | null;
     reference?:
@@ -1944,7 +1944,7 @@ export interface ColloquiumEdition {
           value: string | AcademyProgramme;
         } | null);
     url?: string | null;
-    label: string;
+    label?: string | null;
     /**
      * Choose how the link should be rendered.
      */
@@ -2036,7 +2036,7 @@ export interface AcademyProgramme {
   dates?: string | null;
   fees?: string | null;
   trainers?: (string | Person)[] | null;
-  registrationLink: {
+  registrationLink?: {
     type?: ('reference' | 'custom') | null;
     newTab?: boolean | null;
     reference?:
@@ -2077,7 +2077,7 @@ export interface AcademyProgramme {
           value: string | AcademyProgramme;
         } | null);
     url?: string | null;
-    label: string;
+    label?: string | null;
     /**
      * Choose how the link should be rendered.
      */
@@ -4936,7 +4936,7 @@ export interface Homepage {
             headline: string;
             supportingCopy?: string | null;
             image?: (string | null) | Media;
-            primaryCta: {
+            primaryCta?: {
               type?: ('reference' | 'custom') | null;
               newTab?: boolean | null;
               reference?:
@@ -4977,13 +4977,13 @@ export interface Homepage {
                     value: string | AcademyProgramme;
                   } | null);
               url?: string | null;
-              label: string;
+              label?: string | null;
               /**
                * Choose how the link should be rendered.
                */
               appearance?: ('primary' | 'secondary') | null;
             };
-            secondaryCta: {
+            secondaryCta?: {
               type?: ('reference' | 'custom') | null;
               newTab?: boolean | null;
               reference?:
@@ -5024,7 +5024,7 @@ export interface Homepage {
                     value: string | AcademyProgramme;
                   } | null);
               url?: string | null;
-              label: string;
+              label?: string | null;
               /**
                * Choose how the link should be rendered.
                */
@@ -5095,7 +5095,7 @@ export interface Homepage {
               [k: string]: unknown;
             };
             image?: (string | null) | Media;
-            cta: {
+            cta?: {
               type?: ('reference' | 'custom') | null;
               newTab?: boolean | null;
               reference?:
@@ -5136,7 +5136,7 @@ export interface Homepage {
                     value: string | AcademyProgramme;
                   } | null);
               url?: string | null;
-              label: string;
+              label?: string | null;
               /**
                * Choose how the link should be rendered.
                */
@@ -5165,7 +5165,7 @@ export interface Homepage {
               badge?: string | null;
               title: string;
               text?: string | null;
-              link: {
+              link?: {
                 type?: ('reference' | 'custom') | null;
                 newTab?: boolean | null;
                 reference?:
@@ -5206,7 +5206,7 @@ export interface Homepage {
                       value: string | AcademyProgramme;
                     } | null);
                 url?: string | null;
-                label: string;
+                label?: string | null;
                 /**
                  * Choose how the link should be rendered.
                  */
@@ -5246,7 +5246,7 @@ export interface Homepage {
             limit?: number | null;
             featuredOnly?: boolean | null;
             filterValue?: string | null;
-            viewAllLink: {
+            viewAllLink?: {
               type?: ('reference' | 'custom') | null;
               newTab?: boolean | null;
               reference?:
@@ -5287,7 +5287,7 @@ export interface Homepage {
                     value: string | AcademyProgramme;
                   } | null);
               url?: string | null;
-              label: string;
+              label?: string | null;
               /**
                * Choose how the link should be rendered.
                */
@@ -5357,7 +5357,7 @@ export interface Homepage {
                */
               appearance?: ('primary' | 'secondary') | null;
             };
-            secondaryCta: {
+            secondaryCta?: {
               type?: ('reference' | 'custom') | null;
               newTab?: boolean | null;
               reference?:
@@ -5398,7 +5398,7 @@ export interface Homepage {
                     value: string | AcademyProgramme;
                   } | null);
               url?: string | null;
-              label: string;
+              label?: string | null;
               /**
                * Choose how the link should be rendered.
                */
@@ -5612,7 +5612,7 @@ export interface Homepage {
             spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
             heading?: string | null;
             copy?: string | null;
-            cta: {
+            cta?: {
               type?: ('reference' | 'custom') | null;
               newTab?: boolean | null;
               reference?:
@@ -5653,7 +5653,7 @@ export interface Homepage {
                     value: string | AcademyProgramme;
                   } | null);
               url?: string | null;
-              label: string;
+              label?: string | null;
               /**
                * Choose how the link should be rendered.
                */
@@ -5675,7 +5675,7 @@ export interface Homepage {
             spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
             heading?: string | null;
             intro?: string | null;
-            cta: {
+            cta?: {
               type?: ('reference' | 'custom') | null;
               newTab?: boolean | null;
               reference?:
@@ -5716,7 +5716,7 @@ export interface Homepage {
                     value: string | AcademyProgramme;
                   } | null);
               url?: string | null;
-              label: string;
+              label?: string | null;
               /**
                * Choose how the link should be rendered.
                */
@@ -5739,7 +5739,7 @@ export interface Homepage {
             variant?: ('forthcoming' | 'info') | null;
             title?: string | null;
             message: string;
-            cta: {
+            cta?: {
               type?: ('reference' | 'custom') | null;
               newTab?: boolean | null;
               reference?:
@@ -5780,7 +5780,7 @@ export interface Homepage {
                     value: string | AcademyProgramme;
                   } | null);
               url?: string | null;
-              label: string;
+              label?: string | null;
               /**
                * Choose how the link should be rendered.
                */
@@ -5831,7 +5831,7 @@ export interface Announcement {
   id: string;
   enabled?: boolean | null;
   text?: string | null;
-  link: {
+  link?: {
     type?: ('reference' | 'custom') | null;
     newTab?: boolean | null;
     reference?:
@@ -5872,7 +5872,7 @@ export interface Announcement {
           value: string | AcademyProgramme;
         } | null);
     url?: string | null;
-    label: string;
+    label?: string | null;
   };
   startDate?: string | null;
   endDate?: string | null;

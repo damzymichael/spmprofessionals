@@ -30,10 +30,17 @@ export const appearanceOptions: Record<LinkAppearances, { label: string; value: 
 type LinkType = (options?: {
   appearances?: LinkAppearances[] | false
   disableLabel?: boolean
+  required?: boolean
   overrides?: Partial<GroupField>
 }) => Field
 
-export const link: LinkType = ({ appearances, disableLabel = false, overrides = {} } = {}) => {
+export const link: LinkType = ({
+  appearances,
+  disableLabel = false,
+  required = true,
+  overrides = {},
+} = {}) => {
+  const isRequired = overrides.required !== undefined ? Boolean(overrides.required) : required
   const linkResult: GroupField = {
     name: 'link',
     type: 'group',
@@ -98,7 +105,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
         'colloquium-editions',
         'academy-programmes',
       ] as never,
-      required: true,
+      required: isRequired,
     },
     {
       name: 'url',
@@ -107,7 +114,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
         condition: (_, siblingData) => siblingData?.type === 'custom',
       },
       label: 'Custom URL',
-      required: true,
+      required: isRequired,
     },
   ]
 
@@ -131,7 +138,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
             width: '50%',
           },
           label: 'Label',
-          required: true,
+          required: isRequired,
         },
       ],
     })
@@ -152,7 +159,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
       admin: {
         description: 'Choose how the link should be rendered.',
       },
-      defaultValue: 'default',
+      defaultValue: appearanceOptionsToUse[0]?.value || 'primary',
       options: appearanceOptionsToUse,
     })
   }
