@@ -17,7 +17,8 @@ Please return information grouped by the numbered sections below. Where an item 
 - [ ] Full office address, and confirmation that we may show a map of it
 - [ ] Business days and hours
 - [ ] Official social media accounts (links)
-- [ ] Which mailbox should receive website enquiries (contact form and service enquiry forms)
+- [ ] **Contact form recipient:** the email address(es) that should receive messages sent through the website's contact form and service enquiry forms, and the name/role of the person responsible for that inbox
+- [ ] Whether different enquiry types should go to different addresses (e.g. consulting, research collaboration, journal/manuscript, media, partnerships). If so, the email address for each
 
 ### 2. Website forms and newsletter
 - [ ] Choice of form service to deliver website enquiries by email (e.g. Formspree), or approval for us to set one up
