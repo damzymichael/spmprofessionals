@@ -1,0 +1,297 @@
+import Link from 'next/link'
+import type { ReactNode } from 'react'
+
+export function cn(...classes: (string | false | null | undefined)[]) {
+  return classes.filter(Boolean).join(' ')
+}
+
+export function Icon({ name, className }: { name: string; className?: string }) {
+  return (
+    <span className={cn('material-symbols-outlined', className)} aria-hidden="true">
+      {name}
+    </span>
+  )
+}
+
+export function Container({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cn('max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl', className)}>{children}</div>
+}
+
+type Crumb = { label: string; href?: string }
+
+export function PageHero({
+  title,
+  standfirst,
+  eyebrow,
+  crumbs,
+  children,
+}: {
+  title: ReactNode
+  standfirst?: ReactNode
+  eyebrow?: ReactNode
+  crumbs?: Crumb[]
+  children?: ReactNode
+}) {
+  return (
+    <section
+      aria-label="Page title"
+      className="bg-gradient-to-br from-midnight-navy via-deep-navy to-mid-navy text-on-midnight-navy pt-28 lg:pt-36 pb-section border-b border-mid-navy"
+    >
+      <Container className="flex flex-col gap-gutter-md">
+        {crumbs && crumbs.length > 0 && (
+          <nav aria-label="Breadcrumb">
+            <ol className="flex flex-wrap items-center gap-gutter-xs font-label text-label-sm text-on-midnight-navy/70">
+              <li>
+                <Link href="/" className="hover:text-tangerine-ember">
+                  Home
+                </Link>
+              </li>
+              {crumbs.map((c) => (
+                <li key={c.label} className="flex items-center gap-gutter-xs">
+                  <Icon name="chevron_right" className="text-[16px]" />
+                  {c.href ? (
+                    <Link href={c.href} className="hover:text-tangerine-ember">
+                      {c.label}
+                    </Link>
+                  ) : (
+                    <span aria-current="page" className="text-on-midnight-navy">
+                      {c.label}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        {eyebrow && (
+          <span className="font-label text-label-sm uppercase tracking-wider text-spm-tangerine">{eyebrow}</span>
+        )}
+        <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-midnight-navy text-balance">
+          {title}
+        </h1>
+        {standfirst && (
+          <p className="font-standfirst text-body-md lg:text-standfirst text-on-midnight-navy/90 text-pretty max-w-prose">
+            {standfirst}
+          </p>
+        )}
+        {children}
+      </Container>
+    </section>
+  )
+}
+
+export function Section({
+  id,
+  tone = 'white',
+  children,
+  className,
+  label,
+}: {
+  id?: string
+  tone?: 'white' | 'slate'
+  children: ReactNode
+  className?: string
+  label?: string
+}) {
+  return (
+    <section
+      id={id}
+      aria-label={label}
+      className={cn(
+        tone === 'white' ? 'bg-surface' : 'bg-porcelain-slate',
+        'py-section border-b border-border-subtle',
+        className,
+      )}
+    >
+      <Container className="flex flex-col gap-gutter-xl">{children}</Container>
+    </section>
+  )
+}
+
+export function SectionHeading({ title, intro, action }: { title: ReactNode; intro?: ReactNode; action?: ReactNode }) {
+  return (
+    <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+      <div className="flex flex-col gap-gutter-sm max-w-prose">
+        <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">{title}</h2>
+        {intro && (
+          <p className="font-standfirst text-body-md lg:text-standfirst text-text-primary text-pretty">{intro}</p>
+        )}
+      </div>
+      {action}
+    </div>
+  )
+}
+
+export function ArrowLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        'inline-flex items-center gap-gutter-xs min-h-[44px] shrink-0 font-label text-label-md text-deep-navy hover:text-spm-tangerine',
+        className,
+      )}
+    >
+      <span>{children}</span>
+      <Icon name="arrow_forward" className="text-[18px]" />
+    </Link>
+  )
+}
+
+export function ButtonLink({
+  href,
+  children,
+  variant = 'primary',
+  className,
+}: {
+  href: string
+  children: ReactNode
+  variant?: 'primary' | 'light' | 'navy'
+  className?: string
+}) {
+  const styles = {
+    primary: 'bg-spm-tangerine text-on-primary hover:bg-tangerine-ember text-label-lg',
+    light: 'bg-surface text-midnight-navy hover:bg-porcelain-slate text-label-md',
+    navy: 'bg-deep-navy text-on-secondary hover:bg-mid-navy text-label-md',
+  }[variant]
+  return (
+    <Link
+      href={href}
+      className={cn(
+        'inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-gutter-sm rounded-sm font-label transition-colors',
+        styles,
+        className,
+      )}
+    >
+      {children}
+    </Link>
+  )
+}
+
+/** Dashed box used wherever SPM still has to supply content. */
+export function Placeholder({
+  children,
+  className,
+  icon,
+  tall,
+}: {
+  children: ReactNode
+  className?: string
+  icon?: string
+  tall?: boolean
+}) {
+  return (
+    <div
+      className={cn(
+        'bg-placeholder-bg border border-dashed border-placeholder-border rounded-sm p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs',
+        tall && 'min-h-[220px]',
+        className,
+      )}
+    >
+      {icon && <Icon name={icon} className="text-[36px] text-text-secondary" />}
+      <span className="font-mono text-mono-md text-text-secondary">{children}</span>
+    </div>
+  )
+}
+
+export function Chip({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <span
+      className={cn(
+        'self-start px-gutter-sm py-0.5 rounded-sm font-label text-label-sm',
+        className ?? 'bg-porcelain-slate text-deep-navy',
+      )}
+    >
+      {children}
+    </span>
+  )
+}
+
+export function CardLink({
+  href,
+  icon,
+  iconClass,
+  title,
+  body,
+}: {
+  href: string
+  icon?: string
+  iconClass?: string
+  title: string
+  body?: ReactNode
+}) {
+  return (
+    <Link
+      href={href}
+      className="group bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-deep-navy transition-colors"
+    >
+      <div className="flex flex-col gap-gutter-sm">
+        {icon && (
+          <span
+            className={cn(
+              'w-10 h-10 rounded-sm inline-flex items-center justify-center',
+              iconClass ?? 'bg-tangerine-glow text-spm-tangerine',
+            )}
+          >
+            <Icon name={icon} className="text-[22px]" />
+          </span>
+        )}
+        <h3 className="font-label text-label-md text-deep-navy group-hover:text-spm-tangerine">{title}</h3>
+        {body && <p className="font-body text-body-sm text-text-secondary">{body}</p>}
+      </div>
+      <Icon name="arrow_forward" className="text-[18px] text-text-secondary group-hover:text-spm-tangerine self-end" />
+    </Link>
+  )
+}
+
+export function CtaBand({
+  title = 'Have a research, policy or development challenge?',
+  body = "Let us explore how evidence, analysis and practical expertise can help. Contact SPM Professionals to discuss your organisation's needs.",
+  showContacts = false,
+  contacts,
+}: {
+  title?: string
+  body?: string
+  showContacts?: boolean
+  contacts?: { label: string; value: string }[]
+}) {
+  return (
+    <section aria-label="Contact call to action" className="bg-porcelain-slate py-section">
+      <div className="max-w-[1040px] mx-auto px-gutter-md lg:px-gutter-xl">
+        <div className="bg-midnight-navy text-on-midnight-navy rounded-lg p-gutter-xl lg:p-12 flex flex-col gap-gutter-lg shadow-lg">
+          <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-midnight-navy max-w-xl text-balance">
+            {title}
+          </h2>
+          <p className="font-body text-body-md lg:text-body-lg text-on-midnight-navy/85 max-w-prose text-pretty">{body}</p>
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-gutter-md pt-gutter-xs">
+            <ButtonLink href="/contact" className="uppercase tracking-wider !text-label-md">
+              <span>Start a Conversation</span>
+              <Icon name="arrow_forward" className="text-[18px]" />
+            </ButtonLink>
+          </div>
+          {showContacts && contacts && (
+            <div className="pt-gutter-lg mt-gutter-xs border-t border-on-midnight-navy/15 grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+              {contacts.map((c) => (
+                <div key={c.label} className="flex flex-col gap-1">
+                  <span className="font-label text-label-sm uppercase tracking-wider text-on-midnight-navy/60">
+                    {c.label}
+                  </span>
+                  <span className="font-mono text-body-sm text-on-midnight-navy">{c.value}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function EmptyState({ title, body }: { title: string; body: ReactNode }) {
+  return (
+    <div className="bg-soft-tint border border-dashed border-placeholder-border rounded-md p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+      <Icon name="hourglass_empty" className="text-[32px] text-text-secondary" />
+      <h3 className="font-title text-title-lg text-deep-navy">{title}</h3>
+      <p className="font-body text-body-md text-text-secondary max-w-prose">{body}</p>
+    </div>
+  )
+}
