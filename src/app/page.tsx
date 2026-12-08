@@ -237,11 +237,14 @@ export default function HomePage() {
       {/* 8. TRACK RECORD STAT STRIP */}
       <section id="track-record" className="bg-midnight-navy text-on-midnight-navy py-section border-b border-mid-navy">
         <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-xl text-center">
-          {['[Verified client count]', '[Verified number of completed projects]', '[Verified years of operation]'].map((label) => (
+          {[
+            ['1200+', 'Trusted by 1200+ clients'],
+            ['1262', '1262 projects done'],
+            ['15+', '15+ years of experience'],
+          ].map(([figure, label]) => (
             <div key={label} className="flex flex-col items-center gap-gutter-xs">
-              <span className="font-display text-display-lg-mobile lg:text-display-lg text-spm-tangerine">[Figure]</span>
+              <span className="font-display text-display-lg-mobile lg:text-display-lg text-spm-tangerine tabular-nums">{figure}</span>
               <span className="font-title text-title-lg text-on-midnight-navy">{label}</span>
-              <span className="font-mono text-body-sm text-on-midnight-navy/75 max-w-xs">[Reference period and calculation method]</span>
             </div>
           ))}
         </div>
