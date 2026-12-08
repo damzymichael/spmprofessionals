@@ -34,9 +34,8 @@ Please return information grouped by the numbered sections below. Where an item 
 - [ ] Privacy notice, legally reviewed, covering what data the forms collect, why, how long it is kept, which services process it, cookies/analytics, users' rights, and how to complain
 - [ ] Terms of use
 
-### 5. Homepage figures
-The old website states **1,200+ clients, 1,262 projects and 15+ years**. These have been removed until verified.
-- [ ] For each figure SPM wants to show: the verified number, the reference period, and how it was calculated
+### 5. Homepage hero video
+- [ ] Approved background video for the homepage hero section (MP4, landscape, ideally 15–30 seconds, under 10 MB), with confirmation that SPM owns it or holds the licence. The site currently uses a stock placeholder clip.
 
 ---
 
@@ -74,8 +73,6 @@ Services: Economic Research & Analysis · Policy Advisory · Development Consult
 
 ### 9. Photography
 - [ ] Approved photographs of the SPM team, office or work in practice (homepage "Who We Are" section and elsewhere), with photographer credit and permission
-- [ ] Confirmation that the current homepage background video (a licensed stock clip) is acceptable, or a replacement
-
 ---
 
 ## Priority 3 — Research, journal and programmes
@@ -149,14 +146,6 @@ For each report, working paper, policy brief or funded project to be published:
 - [ ] Case studies (challenge, context, SPM's role, approach, activities, deliverables, outcomes and evidence, lessons), anonymised where needed
 - [ ] Impact indicators to report (e.g. people trained, institutions supported, evaluations completed), each with its figure, definition, period, source and method
 - [ ] Verified experience summary: years of operation, number of assignments, geographic reach, sectors served and client categories
-
----
-
-## Decisions needed
-
-- [ ] Who in SPM gives final sign-off on website content
-- [ ] The website's live domain, and who holds the domain and hosting accounts
-- [ ] Target launch date
 
 ---
 
