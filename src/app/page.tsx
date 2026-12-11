@@ -3,6 +3,16 @@ import { ArrowLink, ButtonLink, CardLink, Chip, CtaBand, Icon, Placeholder, Sect
 import { indices, insightCategories, services, site } from '@/content/site'
 import Link from 'next/link'
 
+const partnerLogos = [
+  { file: 'cbn-logo.webp', name: 'Central Bank of Nigeria' },
+  { file: 'ican.webp', name: 'Institute of Chartered Accountants of Nigeria' },
+  { file: 'FrieslandCampina_Logo.webp', name: 'FrieslandCampina' },
+  { file: 'Lagos-Country-Club.webp', name: 'Lagos Country Club' },
+  { file: 'OBAU.webp', name: 'OBAU' },
+  { file: 'plateau-logo.webp', name: 'Plateau State' },
+  ...Array.from({ length: 13 }, (_, i) => ({ file: `${i + 1}.webp`, name: `Partner logo ${i + 1}` })),
+]
+
 export default function HomePage() {
   return (
     <>
@@ -139,7 +149,7 @@ export default function HomePage() {
 
       {/* 5. JOURNAL HIGHLIGHTS */}
       <section id="journal" className="bg-porcelain-slate py-section border-b border-border-subtle">
-        <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
             <SectionHeading
               title="Journal Highlights"
@@ -259,13 +269,19 @@ export default function HomePage() {
           />
           <div className="relative w-full overflow-hidden">
             <div className="animate-partner-marquee gap-gutter-lg">
-              {[...Array(12)].map((_, i) => (
+              {[...partnerLogos, ...partnerLogos].map((logo, i) => (
                 <div
                   key={i}
-                  aria-hidden={i >= 6}
-                  className="w-48 h-20 shrink-0 bg-surface border border-dashed border-placeholder-border rounded-sm flex items-center justify-center"
+                  aria-hidden={i >= partnerLogos.length}
+                  className="w-48 h-20 shrink-0 bg-surface border border-border-subtle rounded-sm flex items-center justify-center p-3"
                 >
-                  <span className="font-mono text-mono-md text-text-secondary">[Partner logo {(i % 6) + 1}]</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/images/partner_logos/${logo.file}`}
+                    alt={i >= partnerLogos.length ? '' : logo.name}
+                    loading="lazy"
+                    className="max-h-full max-w-full object-contain"
+                  />
                 </div>
               ))}
             </div>
