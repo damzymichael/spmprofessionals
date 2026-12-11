@@ -1,7 +1,7 @@
 # SPM Professionals Website — Information Needed from SPM
 
 **Prepared for:** SPM Professionals management
-**Purpose:** The new website is built and ready to deploy. The items below are still missing or need SPM's approval before the site can go live without placeholders.
+**Purpose:** The new website is built and ready to deploy, and the approved Website Content Master copy is now live on every page. The items below are the only information still missing before the site can go live without placeholders.
 **How to read the site:** anything shown on the website in **[square brackets]** (for example *[Confirm official email address]*) is waiting for information from this list.
 
 Please return information grouped by the numbered sections below. Where an item needs approval or consent, written confirmation from the responsible person is enough.
@@ -27,8 +27,6 @@ Please return information grouped by the numbered sections below. Where an item 
 
 ### 3. Organisation identity
 - [ ] Confirmed legal/registered name and preferred public name
-- [ ] Approval of the tagline: *"Research. Intelligence. Policy. Impact."*
-- [ ] Approval of the vision, mission and values wording now on the About page (or the version to use instead)
 - [ ] High-resolution logo files (SVG or large PNG) and approval to use them; the current favicon is a generic placeholder
 
 ### 4. Legal pages
@@ -63,7 +61,7 @@ For each testimonial:
 - [ ] Written consent for the wording, attribution and any photo
 
 ### 8. Services (8 pages)
-For each of the eight services, the service lead should approve the existing text and supply:
+The overview, capabilities and deliverables text for each service is approved and published. For each of the eight services, the service lead should still supply:
 - [ ] Client challenges this service addresses
 - [ ] SPM's approach and methods
 - [ ] Sectors, client groups and geographic scope served
@@ -147,7 +145,8 @@ For each report, working paper, policy brief or funded project to be published:
 - [ ] Case studies (challenge, context, SPM's role, approach, activities, deliverables, outcomes and evidence, lessons), anonymised where needed
 - [ ] Impact indicators to report (e.g. people trained, institutions supported, evaluations completed), each with its figure, definition, period, source and method
 - [ ] Verified experience summary: years of operation, number of assignments, geographic reach, sectors served and client categories
+- [ ] Verification of the figures currently shown on the homepage ("1200+ clients", "1262 projects", "15+ years"), with the calculation method and reference period, or confirmation that they should be removed
 
 ---
 
-*Source basis: SPM Website Content Master, Website Upgrade PRD (both v1.0, 21 November 2026) and Website Remaining Work Checklist (6 December 2026).*
+*Source basis: SPM Website Content Master (v1.0, 21 November 2026, approved and implemented), Website Upgrade PRD (v1.0, 21 November 2026) and Website Remaining Work Checklist (6 December 2026). Updated 9 December 2026.*

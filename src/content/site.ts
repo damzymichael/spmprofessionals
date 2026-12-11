@@ -1,5 +1,5 @@
 /**
- * Static site content. Copy is taken from the SPM Website Content Master,
+ * Static site content. Copy is taken from the approved SPM Website Content Master,
  * Website Upgrade PRD and Remaining Work Checklist. Text in [square brackets]
  * is information SPM still has to supply or verify (see docs/INFORMATION_NEEDED_FROM_SPM.md).
  */
