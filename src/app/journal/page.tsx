@@ -29,7 +29,7 @@ export default function JournalPage() {
       </PageHero>
 
       <section id="about" className="bg-surface py-section-lg border-b border-border-subtle">
-        <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
           <div className="lg:col-span-7 flex flex-col gap-gutter-xl max-w-prose">
             <div className="flex flex-col gap-gutter-sm">
               <h2 className="font-headline text-headline-md text-deep-navy">About SPM-JARD</h2>

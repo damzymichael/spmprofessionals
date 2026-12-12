@@ -210,19 +210,19 @@ export function NewsletterForm({ variant = 'light' }: { variant?: 'light' | 'dar
         <p className="font-body text-body-sm text-on-midnight-navy/75">
           Get research and insights that support better decisions.
         </p>
-        <div className="flex flex-col sm:flex-row gap-gutter-sm">
+        <div className="flex flex-col gap-gutter-sm">
           <input
             id="footer-newsletter-email"
             name="email"
             type="email"
             placeholder="Email address"
             autoComplete="email"
-            className="flex-1 min-h-[44px] px-gutter-md rounded-sm bg-mid-navy border border-on-midnight-navy/25 text-on-midnight-navy placeholder:text-on-midnight-navy/60 focus:border-spm-tangerine focus:outline-none"
+            className="flex-1 min-h-11 px-gutter-md rounded-sm bg-mid-navy border border-on-midnight-navy/25 text-on-midnight-navy placeholder:text-on-midnight-navy/60 focus:border-spm-tangerine focus:outline-none"
           />
           <input type="hidden" name="consent" value="yes" />
           <button
             type="submit"
-            className="min-h-[44px] px-gutter-lg rounded-sm bg-spm-tangerine text-on-primary font-label text-label-lg hover:bg-tangerine-ember"
+            className="min-h-11 px-gutter-lg rounded-sm bg-spm-tangerine text-on-primary font-label text-label-lg hover:bg-tangerine-ember"
           >
             Subscribe
           </button>
