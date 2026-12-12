@@ -3,8 +3,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { Chip, CtaBand, EmptyState, Icon, PageHero, Placeholder, Section } from '@/components/ui'
+import { CtaBand, EmptyState, Icon, PageHero, Placeholder, Section } from '@/components/ui'
 import { IndexCard } from '@/components/IndexViz'
+import { ProjectList } from '@/components/ProjectList'
+import { projectsIntro } from '@/content/projects'
 import { indices, partnerLabels, trackRecordSections } from '@/content/site'
 
 type Props = { params: Promise<{ section: string }> }
@@ -36,31 +38,12 @@ const caseStudySections = [
 function Projects() {
   return (
     <>
-      <div className="flex flex-wrap gap-gutter-sm" aria-label="Project filters">
-        {['Sector', 'Location', 'Status', 'Year'].map((f) => (
-          <span key={f} className="inline-flex items-center gap-1 min-h-[40px] px-gutter-md rounded-sm bg-porcelain-slate border border-border-subtle font-label text-label-sm text-text-secondary">
-            {f}: [All]
-          </span>
-        ))}
+      <div className="flex flex-col gap-gutter-xs max-w-prose">
+        <span className="font-mono text-caption uppercase tracking-widest text-spm-tangerine">{projectsIntro.eyebrow}</span>
+        <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">{projectsIntro.title}</h2>
+        <p className="font-body text-body-md text-text-secondary">{projectsIntro.body}</p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-        {[1, 2, 3, 4].map((n) => (
-          <article key={n} className="bg-soft-tint border border-border-subtle rounded p-gutter-lg flex flex-col gap-gutter-sm">
-            <div className="flex items-center justify-between gap-gutter-sm">
-              <Chip className="bg-status-success-bg text-status-success">[Completed / Ongoing]</Chip>
-              <span className="font-mono text-caption text-text-secondary">[Implementation period]</span>
-            </div>
-            <h2 className="font-headline text-headline-sm text-text-primary">[Project title]</h2>
-            <span className="font-caption text-caption text-text-secondary">
-              [Sector] · [Country/location] · SPM role: [Role]
-            </span>
-            <p className="font-body text-body-sm text-text-secondary">[Short summary]</p>
-            <Link href="/track-record/case-studies" className="inline-flex items-center gap-1 font-label text-label-sm text-deep-navy hover:text-spm-tangerine">
-              Read case study <Icon name="arrow_forward" className="text-[16px]" />
-            </Link>
-          </article>
-        ))}
-      </div>
+      <ProjectList />
     </>
   )
 }
@@ -109,38 +92,124 @@ function Testimonials() {
   )
 }
 
+// Copy from https://spm-insight-hub.base44.app/track-record/impact
+const impactIndicators = [
+  {
+    name: 'Projects delivered',
+    value: '1,262',
+    definition: 'Assignments contracted and closed by SPM since inception.',
+    source: 'SPM delivery records',
+    period: 'Since inception to 2025',
+  },
+  {
+    name: 'Years of practice',
+    value: '15+',
+    definition: 'Continuous years of contracted advisory, research and training delivery.',
+    source: 'SPM corporate record',
+    period: 'To 2025',
+  },
+  {
+    name: 'Clients worldwide',
+    value: '1,200+',
+    definition: 'Distinct client organisations with at least one completed engagement.',
+    source: 'SPM client register',
+    period: 'Since inception to 2025',
+  },
+  {
+    name: 'Specialist practices',
+    value: '8',
+    definition: 'Service lines with a named practice lead and documented methods.',
+    source: 'SPM practice structure',
+    period: 'Current',
+  },
+]
+
+const outcomeAreas = [
+  {
+    area: 'Public finance',
+    evidence: 'Revenue diagnostics adopted into state budget processes; reform sequencing agreed with finance ministries.',
+    limits: 'Adoption is documented; fiscal outcomes are affected by factors outside the assignment.',
+  },
+  {
+    area: 'Enterprise development',
+    evidence: 'Programme designs and results frameworks adopted by development finance institutions.',
+    limits: 'Enterprise growth is measured over multi-year periods and cannot be attributed to design alone.',
+  },
+  {
+    area: 'Health financing',
+    evidence: 'Costing models and financing options used in state health planning cycles.',
+    limits: 'Coverage and health outcomes depend on delivery capacity beyond the analytical work.',
+  },
+  {
+    area: 'Statistical systems',
+    evidence: 'Indicator dictionaries and validation frameworks in use by partner institutions.',
+    limits: 'Data quality improvements require sustained institutional maintenance.',
+  },
+]
+
 function Impact() {
-  const indicators = [
-    'Research outputs completed',
-    'Policy or strategy documents delivered',
-    'People trained',
-    'Institutions supported',
-    'Evaluations completed',
-    'Datasets or dashboards developed',
-    'Geographic coverage',
-    'Recommendations adopted (independently verified)',
-  ]
   return (
     <>
-      <div className="bg-porcelain-slate border border-border-subtle rounded-md p-gutter-xl flex flex-col gap-gutter-sm max-w-3xl">
-        <h2 className="font-headline text-headline-sm text-deep-navy">Impact framework</h2>
+      <div className="flex flex-col gap-gutter-xs max-w-prose">
+        <span className="font-mono text-caption uppercase tracking-widest text-spm-tangerine">Our impact</span>
+        <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">
+          Indicators, with their definitions attached.
+        </h2>
         <p className="font-body text-body-md text-text-secondary">
-          We report inputs, activities, outputs and outcomes separately, with indicator definitions, baseline and endline
-          where available, reporting period, source, methodology and limitations.
+          A number without a definition is decoration. Each indicator below states what it counts, where it comes from
+          and the period it covers.
         </p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-        {indicators.map((i) => (
-          <div key={i} className="bg-soft-tint border border-border-subtle rounded p-gutter-lg flex flex-col gap-gutter-xs">
-            <span className="font-display text-headline-md text-spm-tangerine">[Figure]</span>
-            <span className="font-label text-label-md text-deep-navy">{i}</span>
-            <span className="font-mono text-caption text-text-secondary">[Definition, period, source]</span>
-          </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        {impactIndicators.map((i) => (
+          <article
+            key={i.name}
+            className="group bg-surface border border-border-subtle border-t-4 border-t-spm-tangerine rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:bg-tangerine-glow"
+          >
+            <span className="font-display text-display-lg-mobile lg:text-display-lg text-spm-tangerine tabular-nums">
+              {i.value}
+            </span>
+            <h3 className="font-label text-label-lg text-text-primary">{i.name}</h3>
+            <p className="font-body text-body-sm text-text-secondary flex-1">{i.definition}</p>
+            <dl className="grid grid-cols-1 gap-gutter-xs pt-gutter-sm border-t border-border-subtle">
+              {[
+                ['Source', i.source],
+                ['Period', i.period],
+              ].map(([k, v]) => (
+                <div key={k} className="flex flex-col">
+                  <dt className="font-mono text-caption uppercase tracking-widest text-text-secondary">{k}</dt>
+                  <dd className="font-body text-body-sm text-text-primary">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
         ))}
       </div>
-      <p className="font-body text-body-lg text-text-secondary max-w-prose">
-        Impact is not measured by activity alone. We seek to understand whether the work produced useful outputs,
-        strengthened decisions or contributed to meaningful and sustainable change.
+      <p className="font-body text-body-sm text-text-secondary bg-soft-tint border-l-4 border-spm-tangerine p-gutter-md max-w-3xl">
+        Indicators are reviewed annually. Values are restated if the underlying record is corrected, with the revision
+        noted. No traffic, conversion or outcome target is published as a commitment.
+      </p>
+
+      <h2 className="font-headline text-headline-md text-text-primary pt-gutter-lg">Outcome evidence by area</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        {outcomeAreas.map((o) => (
+          <article
+            key={o.area}
+            className="bg-surface border border-border-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-spm-tangerine"
+          >
+            <h3 className="font-title text-title-lg text-text-primary">{o.area}</h3>
+            <p className="font-body text-body-md text-text-primary">{o.evidence}</p>
+            <p className="mt-auto font-body text-body-sm text-text-secondary bg-porcelain-slate rounded-sm p-gutter-sm">
+              <span className="font-label text-text-primary">What this does not show: </span>
+              {o.limits}
+            </p>
+          </article>
+        ))}
+      </div>
+      <p className="font-body text-body-md text-text-secondary max-w-prose">
+        Institutions considering an engagement can request the relevant project records and references under an
+        appropriate confidentiality arrangement.
       </p>
     </>
   )

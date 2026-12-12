@@ -40,7 +40,7 @@ export default function TrackRecordPage() {
       </Section>
 
       <section id="impact-snapshot" className="bg-midnight-navy text-on-midnight-navy py-section border-b border-mid-navy">
-        <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
+        <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
           <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg">Impact snapshot</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
             {['Research outputs completed', 'People trained', 'Institutions supported', 'Evaluations completed'].map((k) => (
@@ -69,7 +69,7 @@ export default function TrackRecordPage() {
         <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">Explore our track record</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
           {trackRecordSections.map((t) => (
-            <CardLink key={t.slug} href={`/track-record/${t.slug}`} icon={t.icon} iconClass="bg-porcelain-slate text-deep-navy" title={t.title} />
+            <CardLink key={t.slug} href={`/track-record/${t.slug}`} icon={t.icon} title={t.title} />
           ))}
         </div>
       </Section>

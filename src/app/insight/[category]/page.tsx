@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { EmptyState, PageHero, Section, cn } from '@/components/ui'
+import { InsightCard } from '@/components/InsightCard'
+import { insightArticles } from '@/content/insights'
 import { insightCategories } from '@/content/site'
 
 type Props = { params: Promise<{ category: string }> }
@@ -22,6 +24,7 @@ export default async function InsightCategoryPage({ params }: Props) {
   const { category } = await params
   const c = insightCategories.find((x) => x.slug === category)
   if (!c) notFound()
+  const articles = insightArticles.filter((a) => a.category === c.slug)
 
   return (
     <>
@@ -37,8 +40,8 @@ export default async function InsightCategoryPage({ params }: Props) {
                   className={cn(
                     'inline-flex items-center min-h-[40px] px-gutter-md rounded-full border font-label text-label-sm',
                     x.slug === c.slug
-                      ? 'bg-deep-navy text-on-secondary border-deep-navy'
-                      : 'bg-surface text-deep-navy border-border-subtle hover:border-deep-navy',
+                      ? 'bg-black text-white border-black'
+                      : 'bg-surface text-text-primary border-border-subtle hover:border-spm-tangerine hover:text-spm-tangerine',
                   )}
                 >
                   {x.title}
@@ -47,10 +50,18 @@ export default async function InsightCategoryPage({ params }: Props) {
             ))}
           </ul>
         </nav>
-        <EmptyState
-          title={`[${c.title} articles to be supplied]`}
-          body="[Approved articles will appear here with headline, standfirst, author, publication date, category and sources.]"
-        />
+        {articles.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            {articles.map((a) => (
+              <InsightCard key={a.slug} article={a} />
+            ))}
+          </div>
+        ) : (
+          <EmptyState
+            title={`No ${c.title.toLowerCase()} published yet`}
+            body="New articles in this category will appear here. In the meantime, browse all insights."
+          />
+        )}
       </Section>
     </>
   )

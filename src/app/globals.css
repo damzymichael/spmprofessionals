@@ -1,5 +1,12 @@
 @import 'tailwindcss';
 
+/*
+ * Apply hover: utilities on every device. Tailwind v4 wraps them in
+ * @media (hover: hover) by default, which disables all hover states on
+ * machines that report a touch-capable primary pointer (e.g. touchscreen laptops).
+ */
+@custom-variant hover (&:hover);
+
 @theme {
   /* Typography (matches prototype) */
   --font-display: var(--font-crimson-pro), Georgia, serif;
