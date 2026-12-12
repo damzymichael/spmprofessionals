@@ -20,6 +20,12 @@ export const site = {
     hours: '[Confirm days and hours]',
   },
   social: '[Social media links]',
+  /** Real profile URLs to be supplied by SPM. */
+  socialLinks: {
+    facebook: '#',
+    x: '#',
+    instagram: '#',
+  },
 }
 
 export type NavLink = { label: string; href: string }
@@ -218,12 +224,154 @@ export const services: Service[] = [
   },
 ]
 
-export type IndexInfo = { code: string; slug: string; accent: string }
+export type IndexPoint = { period: string; value: number }
+export type IndexInfo = {
+  code: string
+  slug: string
+  accent: string
+  name: string
+  purpose: string
+  coverage: string
+  frequency: string
+  framework: string
+  dimensions: { name: string; body: string }[]
+  latest: { period: string; value: number; change: string }
+  /** Illustrative series from the SPM Insight Hub prototype — not for citation. */
+  series: IndexPoint[]
+}
+
+const q = (values: number[]): IndexPoint[] =>
+  values.map((value, i) => ({ period: `${2022 + Math.floor(i / 4)} Q${(i % 4) + 1}`, value }))
+const yr = (from: number, values: number[]): IndexPoint[] =>
+  values.map((value, i) => ({ period: `${from + i}`, value }))
+
 export const indices: IndexInfo[] = [
-  { code: 'EMI', slug: 'emi', accent: 'border-t-deep-navy' },
-  { code: 'ESI', slug: 'esi', accent: 'border-t-spm-tangerine' },
-  { code: 'IAI', slug: 'iai', accent: 'border-t-data-teal' },
-  { code: 'FSI', slug: 'fsi', accent: 'border-t-data-steel' },
+  {
+    code: 'EMI',
+    slug: 'emi',
+    accent: 'border-t-midnight-navy',
+    name: 'Economic Momentum Index',
+    purpose:
+      'Tracks the pace and direction of macroeconomic activity across the indicators that move first in a cycle.',
+    coverage: 'National, quarterly',
+    frequency: 'Quarterly, with a two-week embargo for review',
+    framework:
+      'Direction and speed of change in output, prices, credit and trade conditions, aggregated into a single comparable series.',
+    dimensions: [
+      { name: 'Output & activity', body: 'Production, trade and services indicators.' },
+      { name: 'Prices & costs', body: 'Consumer and producer price movement.' },
+      { name: 'Credit & liquidity', body: 'Private-sector credit and money-market conditions.' },
+      { name: 'External position', body: 'Trade balance, reserves and exchange-rate pressure.' },
+    ],
+    latest: { period: '2024 Q4', value: 104.6, change: '+0.8' },
+    series: q([98.4, 99.1, 97.8, 98.9, 100.2, 101.6, 100.9, 102.4, 103.1, 102.2, 103.8, 104.6]),
+  },
+  {
+    code: 'ESI',
+    slug: 'esi',
+    accent: 'border-t-spm-tangerine',
+    name: 'Economic Stability Index',
+    purpose:
+      "Measures how resilient an economy's conditions are, rather than how fast they are changing.",
+    coverage: 'National, quarterly',
+    frequency: 'Quarterly',
+    framework:
+      'Volatility and buffer strength across fiscal, monetary, external and real-sector dimensions.',
+    dimensions: [
+      { name: 'Fiscal buffer', body: 'Revenue volatility and debt-service capacity.' },
+      { name: 'Monetary stability', body: 'Inflation persistence and policy credibility signals.' },
+      { name: 'External resilience', body: 'Reserve adequacy and import cover.' },
+      { name: 'Real-sector resilience', body: 'Concentration and shock exposure.' },
+    ],
+    latest: { period: '2024 Q4', value: 56.3, change: '+0.6' },
+    series: q([51.2, 49.8, 48.1, 50.4, 52.6, 51.1, 53.4, 54.2, 52.8, 54.9, 55.7, 56.3]),
+  },
+  {
+    code: 'IAI',
+    slug: 'iai',
+    accent: 'border-t-data-teal',
+    name: 'Inclusion & Access Index',
+    purpose: 'Describes how widely the benefits of growth reach households and enterprises.',
+    coverage: 'National and subnational, annual',
+    frequency: 'Annual',
+    framework:
+      'Access to finance, services and economic opportunity, disaggregated where the data permits.',
+    dimensions: [
+      { name: 'Financial access', body: 'Account ownership, credit and insurance penetration.' },
+      { name: 'Service access', body: 'Reliable power, water, connectivity and transport.' },
+      {
+        name: 'Enterprise opportunity',
+        body: 'Formality, market access and firm growth barriers.',
+      },
+      { name: 'Household resilience', body: 'Income diversity and shock coping capacity.' },
+    ],
+    latest: { period: '2024', value: 49.4, change: '+1.5' },
+    series: yr(2018, [42.1, 43.6, 41.2, 44.8, 46.3, 47.9, 49.4]),
+  },
+  {
+    code: 'FSI',
+    slug: 'fsi',
+    accent: 'border-t-tangerine-ember',
+    name: 'Fiscal Sustainability Index',
+    purpose:
+      "Assesses whether a government's fiscal position can be sustained under stated assumptions.",
+    coverage: 'Federal and state, annual',
+    frequency: 'Annual',
+    framework: 'Debt dynamics, revenue capacity, expenditure rigidity and contingent liabilities.',
+    dimensions: [
+      { name: 'Debt dynamics', body: 'Debt trajectory against growth and interest rates.' },
+      { name: 'Revenue capacity', body: 'Mobilisation, elasticity and volatility.' },
+      { name: 'Expenditure rigidity', body: 'Recurrent commitments and capital space.' },
+      {
+        name: 'Contingent liabilities',
+        body: 'Guarantees, arrears and state-owned enterprise exposure.',
+      },
+    ],
+    latest: { period: '2024', value: 46.8, change: '+1.5' },
+    series: yr(2018, [58.2, 56.4, 51.8, 49.6, 47.1, 45.3, 46.8]),
+  },
+]
+
+export const indexMethod = [
+  'Indicator definitions and sources are documented in the technical note.',
+  'Values are normalised before weighting.',
+  'Weights are stated, with a sensitivity test.',
+  'Missing values are flagged — never silently interpolated.',
+  'Revisions are logged and republished with a version date.',
+]
+
+export const indexLimitations = [
+  'Coverage depends on the frequency and quality of official releases.',
+  'Composite indices compress information; read dimension-level values alongside the headline.',
+  'Comparisons across revisions require the version date to be quoted.',
+  'The index describes conditions, not causes, and is not a forecast.',
+]
+
+export const releaseCalendar = [
+  {
+    quarter: 'Q1',
+    indices: 'Momentum and stability indices',
+    note: 'Quarterly series with two-week review embargo',
+  },
+  {
+    quarter: 'Q2',
+    indices: 'Momentum and stability indices',
+    note: 'Mid-year briefing on fiscal conditions',
+  },
+  { quarter: 'Q3', indices: 'Momentum and stability indices', note: 'Subnational revenue update' },
+  {
+    quarter: 'Q4',
+    indices: 'Momentum, stability, inclusion and fiscal sustainability',
+    note: 'Annual series and technical report',
+  },
+]
+
+export const analyticalApproach = [
+  'Define the construct and the decision it should inform.',
+  'Select indicators.',
+  'Transform, normalise and weight — with documentation.',
+  'Test sensitivity to weighting and missing data.',
+  'Publish level, change and interpretation separately.',
 ]
 
 export type InsightCategory = { slug: string; title: string; description: string; chip: string }
@@ -286,7 +434,13 @@ export const insightCategories: InsightCategory[] = [
   },
 ]
 
-export type TrackSection = { slug: string; title: string; icon: string; intro: string; detail?: string }
+export type TrackSection = {
+  slug: string
+  title: string
+  icon: string
+  intro: string
+  detail?: string
+}
 export const trackRecordSections: TrackSection[] = [
   {
     slug: 'projects',
@@ -367,6 +521,15 @@ export const enquiryTypes = [
   'Other',
 ]
 
+/** Track record pages that stay live but are not listed in the main navigation. */
+const trackRecordNavHidden = [
+  'partnerships',
+  'economic-intelligence',
+  'research-publications',
+  'case-studies',
+  'client-engagements',
+]
+
 export const mainNav: NavItem[] = [
   { label: 'Home', href: '/' },
   {
@@ -377,7 +540,6 @@ export const mainNav: NavItem[] = [
       { label: 'Vision, Mission & Values', href: '/about#vision-mission' },
       { label: 'Leadership Team', href: '/about#leadership-team' },
       { label: 'Institutional Partnerships', href: '/about#institutional-partnerships' },
-      { label: 'Contact', href: '/contact' },
     ],
   },
   {
@@ -390,10 +552,8 @@ export const mainNav: NavItem[] = [
     href: '/research',
     children: [
       { label: 'SPM Economic Intelligence', href: '/research/economic-intelligence' },
-      ...indices.map((i) => ({ label: `${i.code}`, href: `/research/indices/${i.slug}` })),
-      { label: 'Reports', href: '/research/reports' },
+      { label: 'Research Reports', href: '/research/reports' },
       { label: 'Working Papers & Policy Briefs', href: '/research/working-papers' },
-      { label: 'Funded Projects', href: '/research/projects' },
     ],
   },
   {
@@ -417,10 +577,11 @@ export const mainNav: NavItem[] = [
   {
     label: 'Track Record',
     href: '/track-record',
-    alignRight: true,
     children: [
       { label: 'Our Experience', href: '/track-record#our-experience' },
-      ...trackRecordSections.map((t) => ({ label: t.title, href: `/track-record/${t.slug}` })),
+      ...trackRecordSections
+        .filter((t) => !trackRecordNavHidden.includes(t.slug))
+        .map((t) => ({ label: t.title, href: `/track-record/${t.slug}` })),
     ],
   },
 ]

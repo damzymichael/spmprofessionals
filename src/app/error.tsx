@@ -21,7 +21,7 @@ export default function Error({ reset }: { error: Error; reset: () => void }) {
           >
             Try again
           </button>
-          <Link href="/" className="inline-flex items-center min-h-[48px] px-gutter-xl rounded-sm bg-surface text-midnight-navy font-label text-label-md">
+          <Link href="/" className="inline-flex items-center min-h-[48px] px-gutter-xl rounded-sm bg-surface text-midnight-navy font-label text-label-md hover:bg-tangerine-glow hover:text-spm-tangerine">
             Return to homepage
           </Link>
         </div>

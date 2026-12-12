@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { Chip, CtaBand, EmptyState, Icon, PageHero, Placeholder, Section } from '@/components/ui'
+import { IndexCard } from '@/components/IndexViz'
 import { indices, partnerLabels, trackRecordSections } from '@/content/site'
 
 type Props = { params: Promise<{ section: string }> }
@@ -192,14 +193,7 @@ function EconomicIntelligence() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
       {indices.map((i) => (
-        <Link
-          key={i.code}
-          href={`/research/indices/${i.slug}`}
-          className={`bg-soft-tint border border-border-subtle border-t-4 ${i.accent} rounded p-gutter-lg flex flex-col gap-gutter-xs hover:border-deep-navy`}
-        >
-          <span className="font-mono text-mono-lg text-deep-navy">{i.code}</span>
-          <span className="font-mono text-body-sm text-text-secondary">[Full index name]</span>
-        </Link>
+        <IndexCard key={i.code} index={i} compact />
       ))}
     </div>
   )

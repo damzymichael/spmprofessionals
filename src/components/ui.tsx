@@ -1,3 +1,5 @@
+import * as L from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
@@ -5,7 +7,89 @@ export function cn(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
+/** Material Symbol names used across the site, mapped to lucide-react equivalents. */
+const lucideMap: Record<string, LucideIcon> = {
+  arrow_forward: L.ArrowRight,
+  expand_more: L.ChevronDown,
+  chevron_right: L.ChevronRight,
+  search: L.Search,
+  close: L.X,
+  menu: L.Menu,
+  play_arrow: L.Play,
+  pause: L.Pause,
+  format_quote: L.Quote,
+  email: L.Mail,
+  mail: L.Mail,
+  contact_mail: L.Contact,
+  school: L.GraduationCap,
+  person: L.User,
+  menu_book: L.BookOpen,
+  auto_stories: L.BookOpenText,
+  info: L.Info,
+  handshake: L.Handshake,
+  error: L.CircleAlert,
+  description: L.FileText,
+  check_circle: L.CircleCheck,
+  workspace_premium: L.Award,
+  work_history: L.History,
+  verified: L.BadgeCheck,
+  upload_file: L.Upload,
+  trending_up: L.TrendingUp,
+  target: L.Target,
+  subject: L.AlignLeft,
+  show_chart: L.ChartLine,
+  send: L.Send,
+  schedule: L.Clock,
+  record_voice_over: L.Mic,
+  rate_review: L.MessageSquareText,
+  balance: L.Scale,
+  policy: L.Scale,
+  photo_library: L.Images,
+  photo_camera: L.Camera,
+  image: L.Image,
+  person_add: L.UserPlus,
+  map: L.Map,
+  location_on: L.MapPin,
+  library_books: L.Library,
+  insights: L.Lightbulb,
+  interests: L.Sparkles,
+  how_to_reg: L.UserCheck,
+  hourglass_empty: L.Hourglass,
+  home: L.House,
+  health_and_safety: L.HeartPulse,
+  groups: L.Users,
+  gavel: L.Gavel,
+  fact_check: L.ListChecks,
+  event: L.Calendar,
+  edit_document: L.FilePen,
+  eco: L.Leaf,
+  check_box: L.SquareCheck,
+  check: L.Check,
+  cases: L.Briefcase,
+  campaign: L.Megaphone,
+  call: L.Phone,
+  analytics: L.ChartColumn,
+  monitoring: L.Activity,
+  account_balance: L.Landmark,
+  visibility: L.Eye,
+  rocket: L.Rocket,
+}
+
+/**
+ * Renders a lucide-react icon for a known name; falls back to Material Symbols only
+ * when no lucide/react-icons equivalent exists. Size follows the text-[Npx] class.
+ */
 export function Icon({ name, className }: { name: string; className?: string }) {
+  const Lucide = lucideMap[name]
+  if (Lucide) {
+    return (
+      <Lucide
+        aria-hidden="true"
+        strokeWidth={1.75}
+        className={cn('inline-block shrink-0 w-[1em] h-[1em] align-middle', className)}
+      />
+    )
+  }
   return (
     <span className={cn('material-symbols-outlined', className)} aria-hidden="true">
       {name}
@@ -14,7 +98,11 @@ export function Icon({ name, className }: { name: string; className?: string }) 
 }
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl', className)}>{children}</div>
+  return (
+    <div className={cn('max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl', className)}>
+      {children}
+    </div>
+  )
 }
 
 type Crumb = { label: string; href?: string }
@@ -35,7 +123,7 @@ export function PageHero({
   return (
     <section
       aria-label="Page title"
-      className="bg-gradient-to-br from-midnight-navy via-deep-navy to-mid-navy text-on-midnight-navy pt-28 lg:pt-36 pb-section border-b border-mid-navy"
+      className="bg-black text-on-midnight-navy pt-28 lg:pt-36 pb-section border-b border-white/10"
     >
       <Container className="flex flex-col gap-gutter-md">
         {crumbs && crumbs.length > 0 && (
@@ -64,7 +152,9 @@ export function PageHero({
           </nav>
         )}
         {eyebrow && (
-          <span className="font-label text-label-sm uppercase tracking-wider text-spm-tangerine">{eyebrow}</span>
+          <span className="font-label text-label-sm uppercase tracking-wider text-spm-tangerine">
+            {eyebrow}
+          </span>
         )}
         <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-midnight-navy text-balance">
           {title}
@@ -108,13 +198,25 @@ export function Section({
   )
 }
 
-export function SectionHeading({ title, intro, action }: { title: ReactNode; intro?: ReactNode; action?: ReactNode }) {
+export function SectionHeading({
+  title,
+  intro,
+  action,
+}: {
+  title: ReactNode
+  intro?: ReactNode
+  action?: ReactNode
+}) {
   return (
     <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
       <div className="flex flex-col gap-gutter-sm max-w-prose">
-        <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">{title}</h2>
+        <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">
+          {title}
+        </h2>
         {intro && (
-          <p className="font-standfirst text-body-md lg:text-standfirst text-text-primary text-pretty">{intro}</p>
+          <p className="font-standfirst text-body-md lg:text-standfirst text-text-primary text-pretty">
+            {intro}
+          </p>
         )}
       </div>
       {action}
@@ -122,17 +224,28 @@ export function SectionHeading({ title, intro, action }: { title: ReactNode; int
   )
 }
 
-export function ArrowLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+export function ArrowLink({
+  href,
+  children,
+  className,
+}: {
+  href: string
+  children: ReactNode
+  className?: string
+}) {
   return (
     <Link
       href={href}
       className={cn(
-        'inline-flex items-center gap-gutter-xs min-h-[44px] shrink-0 font-label text-label-md text-deep-navy hover:text-spm-tangerine',
+        'group/arrow inline-flex items-center gap-gutter-xs min-h-11 shrink-0 font-label text-label-md text-deep-navy hover:text-spm-tangerine transition-[color,transform] duration-200 active:scale-95',
         className,
       )}
     >
       <span>{children}</span>
-      <Icon name="arrow_forward" className="text-[18px]" />
+      <Icon
+        name="arrow_forward"
+        className="text-[18px] transition-transform duration-200 group-hover/arrow:translate-x-1"
+      />
     </Link>
   )
 }
@@ -150,14 +263,15 @@ export function ButtonLink({
 }) {
   const styles = {
     primary: 'bg-spm-tangerine text-on-primary hover:bg-tangerine-ember text-label-lg',
-    light: 'bg-surface text-midnight-navy hover:bg-porcelain-slate text-label-md',
-    navy: 'bg-deep-navy text-on-secondary hover:bg-mid-navy text-label-md',
+    light:
+      'bg-surface text-midnight-navy hover:bg-tangerine-glow hover:text-spm-tangerine text-label-md',
+    navy: 'bg-midnight-navy text-on-secondary hover:bg-mid-navy text-label-md',
   }[variant]
   return (
     <Link
       href={href}
       className={cn(
-        'inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-gutter-sm rounded-sm font-label transition-colors',
+        'group/btn inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-sm rounded-sm font-label transition-[color,background-color,transform,scale] duration-200 hover:scale-[1.03] active:scale-95',
         styles,
         className,
       )}
@@ -183,7 +297,7 @@ export function Placeholder({
     <div
       className={cn(
         'bg-placeholder-bg border border-dashed border-placeholder-border rounded-sm p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs',
-        tall && 'min-h-[220px]',
+        tall && 'min-h-55',
         className,
       )}
     >
@@ -222,7 +336,7 @@ export function CardLink({
   return (
     <Link
       href={href}
-      className="group bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-deep-navy transition-colors"
+      className="group bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md transition-all duration-300 hover:-translate-y-1 hover:border-spm-tangerine hover:shadow-lg active:scale-[0.98]"
     >
       <div className="flex flex-col gap-gutter-sm">
         {icon && (
@@ -230,15 +344,21 @@ export function CardLink({
             className={cn(
               'w-10 h-10 rounded-sm inline-flex items-center justify-center',
               iconClass ?? 'bg-tangerine-glow text-spm-tangerine',
+              'transition-transform duration-300 group-hover:scale-110',
             )}
           >
             <Icon name={icon} className="text-[22px]" />
           </span>
         )}
-        <h3 className="font-label text-label-md text-deep-navy group-hover:text-spm-tangerine">{title}</h3>
+        <h3 className="font-label text-label-md text-deep-navy group-hover:text-spm-tangerine">
+          {title}
+        </h3>
         {body && <p className="font-body text-body-sm text-text-secondary">{body}</p>}
       </div>
-      <Icon name="arrow_forward" className="text-[18px] text-text-secondary group-hover:text-spm-tangerine self-end" />
+      <Icon
+        name="arrow_forward"
+        className="text-[18px] text-text-secondary group-hover:text-spm-tangerine self-end transition-transform duration-300 group-hover:translate-x-1.5"
+      />
     </Link>
   )
 }
@@ -256,19 +376,24 @@ export function CtaBand({
 }) {
   return (
     <section aria-label="Contact call to action" className="bg-porcelain-slate py-section">
-      <div className="max-w-[1040px] mx-auto px-gutter-md lg:px-gutter-xl">
+      <div className="max-w-260 mx-auto px-gutter-md lg:px-gutter-xl">
         <div className="bg-midnight-navy text-on-midnight-navy rounded-lg p-gutter-xl lg:p-12 flex flex-col gap-gutter-lg shadow-lg">
           <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-midnight-navy max-w-xl text-balance">
             {title}
           </h2>
-          <p className="font-body text-body-md lg:text-body-lg text-on-midnight-navy/85 max-w-prose text-pretty">{body}</p>
+          <p className="font-body text-body-md lg:text-body-lg text-on-midnight-navy/85 max-w-prose text-pretty">
+            {body}
+          </p>
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-gutter-md pt-gutter-xs">
-            <ButtonLink href="/contact" className="uppercase tracking-wider !text-label-md">
+            <ButtonLink href="/contact" className="uppercase tracking-wider text-label-md!">
               <span>Start a Conversation</span>
-              <Icon name="arrow_forward" className="text-[18px]" />
+              <Icon
+                name="arrow_forward"
+                className="text-[18px] transition-transform duration-200 group-hover/btn:translate-x-1"
+              />
             </ButtonLink>
           </div>
-          {showContacts && contacts && (
+          {/* {showContacts && contacts && (
             <div className="pt-gutter-lg mt-gutter-xs border-t border-on-midnight-navy/15 grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
               {contacts.map((c) => (
                 <div key={c.label} className="flex flex-col gap-1">
@@ -279,7 +404,7 @@ export function CtaBand({
                 </div>
               ))}
             </div>
-          )}
+          )} */}
         </div>
       </div>
     </section>

@@ -17,19 +17,11 @@ function isActive(pathname: string, href: string) {
 export function Header() {
   const pathname = usePathname()
   const router = useRouter()
-  const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [openMenu, setOpenMenu] = useState<string | null>(null)
   const [mobileSection, setMobileSection] = useState<string | null>(null)
   const navRef = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   // Close menus on navigation (state adjusted during render, not in an effect)
   const [lastPath, setLastPath] = useState(pathname)
@@ -59,25 +51,33 @@ export function Header() {
     }
   }, [])
 
-  const solid = scrolled || mobileOpen || searchOpen
-
   return (
     <header
       className={cn(
-        'fixed top-0 inset-x-0 z-50 transition-colors duration-300 border-b',
-        solid
-          ? 'bg-surface text-deep-navy border-border-subtle shadow-sm'
-          : 'bg-midnight-navy/85 text-on-midnight-navy border-on-midnight-navy/10',
+        'fixed top-0 inset-x-0 z-50 bg-black text-on-midnight-navy border-b border-white',
       )}
     >
       <div className="w-full px-gutter-md lg:px-gutter-xl h-16 lg:h-20 flex items-center justify-between gap-gutter-md lg:gap-gutter-lg">
-        <Link href="/" className="flex items-center shrink-0 rounded-sm" aria-label="SPM Professionals home">
-          <span className="bg-midnight-navy px-gutter-sm py-gutter-xs rounded-sm inline-flex items-center">
-            <Image src="/spm_logo.png" alt="SPM Professionals" width={120} height={36} className="h-8 lg:h-9 w-auto" priority />
-          </span>
+        <Link
+          href="/"
+          className="flex items-center shrink-0 rounded-sm"
+          aria-label="SPM Professionals home"
+        >
+          <Image
+            src="/spm_logo.png"
+            alt="SPM Professionals"
+            width={120}
+            height={36}
+            className="h-8 lg:h-9 w-auto"
+            priority
+          />
         </Link>
 
-        <nav ref={navRef} aria-label="Primary navigation" className="hidden xl:flex items-center gap-gutter-lg">
+        <nav
+          ref={navRef}
+          aria-label="Primary navigation"
+          className="hidden xl:flex items-center gap-gutter-lg"
+        >
           {mainNav.map((item) => {
             const active = isActive(pathname, item.href)
             if (!item.children) {
@@ -87,7 +87,7 @@ export function Header() {
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'font-label text-label-sm uppercase tracking-wider py-gutter-xs border-b-2 hover:text-tangerine-ember',
+                    'inline-block font-label text-label-sm uppercase tracking-wider py-gutter-xs border-b-2 transition-colors hover:text-spm-tangerine active:scale-95',
                     active ? 'border-spm-tangerine' : 'border-transparent',
                   )}
                 >
@@ -107,8 +107,12 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
+                    onClick={(e) => {
+                      setOpenMenu(null)
+                      e.currentTarget.blur()
+                    }}
                     className={cn(
-                      'font-label text-label-sm uppercase tracking-wider py-gutter-xs border-b-2 hover:text-tangerine-ember',
+                      'inline-block font-label text-label-sm uppercase tracking-wider py-gutter-xs border-b-2 transition-colors hover:text-spm-tangerine active:scale-95',
                       active ? 'border-spm-tangerine' : 'border-transparent',
                     )}
                   >
@@ -122,15 +126,18 @@ export function Header() {
                       e.stopPropagation()
                       setOpenMenu(open ? null : item.label)
                     }}
-                    className="inline-flex items-center hover:text-tangerine-ember"
+                    className="inline-flex items-center hover:text-spm-tangerine"
                   >
-                    <Icon name="expand_more" className={cn('text-[16px] transition-transform', open && 'rotate-180')} />
+                    <Icon
+                      name="expand_more"
+                      className={cn('text-[16px] transition-transform', open && 'rotate-180')}
+                    />
                   </button>
                 </div>
                 <div
                   className={cn(
-                    'absolute top-full pt-2 w-72',
-                    item.alignRight ? 'right-0' : 'left-0',
+                    'absolute top-full pt-3 w-80',
+                    item.alignRight ? 'right-0' : 'left-1/2 -translate-x-1/2',
                     open ? 'block' : 'hidden group-focus-within:block',
                   )}
                 >
@@ -145,7 +152,7 @@ export function Header() {
                             setOpenMenu(null)
                             e.currentTarget.blur()
                           }}
-                          className="block px-3.5 py-2.5 rounded-sm text-body-sm hover:bg-porcelain-slate hover:text-deep-navy transition-colors"
+                          className="block px-4 py-2.5 rounded-sm text-body-md text-center hover:bg-tangerine-glow hover:text-spm-tangerine transition-colors"
                         >
                           {child.label}
                         </Link>
@@ -171,7 +178,7 @@ export function Header() {
           </button>
           <Link
             href="/contact"
-            className="hidden sm:inline-flex items-center justify-center min-h-11 px-gutter-md lg:px-gutter-lg py-gutter-xs rounded-sm bg-spm-tangerine text-on-primary font-label text-label-lg hover:bg-tangerine-ember transition-colors"
+            className="hidden sm:inline-flex items-center justify-center min-h-11 px-gutter-md lg:px-gutter-lg py-gutter-xs rounded-sm bg-spm-tangerine text-on-primary font-label text-label-lg hover:bg-tangerine-ember transition-[background-color,transform] duration-200 hover:scale-[1.03] active:scale-95"
           >
             Contact
           </Link>
@@ -203,7 +210,10 @@ export function Header() {
                   <div className="flex items-center justify-between">
                     <Link
                       href={item.href}
-                      className={cn('flex-1 flex items-center min-h-[44px] uppercase', active && 'text-spm-tangerine')}
+                      className={cn(
+                        'flex-1 flex items-center min-h-[44px] uppercase',
+                        active && 'text-spm-tangerine',
+                      )}
                     >
                       {item.label}
                     </Link>
@@ -215,7 +225,13 @@ export function Header() {
                         onClick={() => setMobileSection(expanded ? null : item.label)}
                         className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center"
                       >
-                        <Icon name="expand_more" className={cn('text-[20px] transition-transform', expanded && 'rotate-180')} />
+                        <Icon
+                          name="expand_more"
+                          className={cn(
+                            'text-[20px] transition-transform',
+                            expanded && 'rotate-180',
+                          )}
+                        />
                       </button>
                     )}
                   </div>
@@ -249,7 +265,10 @@ export function Header() {
       )}
 
       {searchOpen && (
-        <div id="header-search-panel" className="bg-surface text-text-primary border-t border-border-subtle">
+        <div
+          id="header-search-panel"
+          className="bg-surface text-text-primary border-t border-border-subtle"
+        >
           <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl py-gutter-md">
             <form
               role="search"
@@ -264,7 +283,10 @@ export function Header() {
                 Search
               </label>
               <div className="relative flex-1 flex items-center">
-                <Icon name="search" className="text-[20px] text-text-secondary absolute left-3 pointer-events-none" />
+                <Icon
+                  name="search"
+                  className="text-[20px] text-text-secondary absolute left-3 pointer-events-none"
+                />
                 <input
                   id="global-search-input"
                   name="q"
@@ -276,7 +298,7 @@ export function Header() {
               </div>
               <button
                 type="submit"
-                className="min-h-[44px] px-gutter-lg rounded-sm bg-deep-navy text-on-secondary font-label text-label-md hover:bg-mid-navy"
+                className="min-h-[44px] px-gutter-lg rounded-sm bg-midnight-navy text-on-secondary font-label text-label-md hover:bg-mid-navy"
               >
                 Search
               </button>
