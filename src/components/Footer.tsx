@@ -25,7 +25,7 @@ export function Footer() {
   const year = new Date().getFullYear()
   return (
     <footer className="bg-black text-on-midnight-navy">
-      <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl pt-section pb-gutter-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl">
+      <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl pt-section pb-gutter-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl">
         <div className="lg:col-span-4 flex flex-col gap-gutter-md">
           <Image
             src="/spm_logo.png"
@@ -71,7 +71,7 @@ export function Footer() {
       </div>
 
       <div className="bg-[#1b1b1b]">
-        <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md font-body text-body-md">
+        <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md font-body text-body-md">
           <div className="flex flex-col sm:flex-row sm:items-center gap-gutter-xs sm:gap-gutter-lg">
             <span>© 2010 - {year} SPM-Professionals</span>
             <span className="flex items-center gap-gutter-md text-body-sm text-on-midnight-navy/70">
