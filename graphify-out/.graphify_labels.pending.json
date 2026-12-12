@@ -2,11 +2,11 @@
   "0": "Icon",
   "1": "site.ts",
   "2": "Priority 3 — Research, journal and programmes",
-  "3": "journal/[slug]/page.tsx",
-  "4": "EngagementPage.tsx",
-  "5": "SPM Economic Intelligence",
+  "3": "[section]/page.tsx",
+  "4": "[category]/[slug]/page.tsx",
+  "5": "EngagementPage.tsx",
   "7": "Forms.tsx",
   "8": "next.config.ts",
-  "10": "CollectionPage.tsx",
+  "9": "CollectionPage",
   "14": "package.json"
 }

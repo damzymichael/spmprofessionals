@@ -1,17 +1,17 @@
 # Graph Report - spm_professionals  (2026-12-12)
 
 ## Corpus Check
-- 67 files · ~125,280 words
+- 73 files · ~129,771 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 4, .example 1, .csv 1)
 
 ## Summary
-- 497 nodes · 945 edges · 29 communities (26 shown, 3 thin omitted)
-- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 65 edges (avg confidence: 0.88)
+- 527 nodes · 1042 edges · 29 communities (26 shown, 3 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 65 edges (avg confidence: 0.88)
 - Token cost: 433,794 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1bab1c21`
+- Built from commit: `bae7e305`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,13 +19,13 @@
 - Icon
 - site.ts
 - Priority 3 — Research, journal and programmes
-- journal/[slug]/page.tsx
+- [section]/page.tsx
+- [category]/[slug]/page.tsx
 - EngagementPage.tsx
-- SPM Economic Intelligence
 - Page Content Map & Prototype Core
 - Forms.tsx
 - next.config.ts
-- CollectionPage.tsx
+- CollectionPage
 - package.json
 - Insights & Research Prototypes
 - TypeScript Config
@@ -46,28 +46,28 @@
 - PostCSS Config
 
 ## God Nodes (most connected - your core abstractions)
-1. `Icon()` - 40 edges
-2. `PageHero()` - 39 edges
-3. `Section()` - 35 edges
-4. `Antigravity Master Build Prompt` - 34 edges
-5. `next` - 33 edges
-6. `Placeholder()` - 25 edges
+1. `Icon()` - 43 edges
+2. `PageHero()` - 41 edges
+3. `Section()` - 37 edges
+4. `next` - 35 edges
+5. `Antigravity Master Build Prompt` - 34 edges
+6. `cn()` - 27 edges
 7. `CtaBand()` - 21 edges
-8. `cn()` - 20 edges
+8. `Placeholder()` - 19 edges
 9. `compilerOptions` - 17 edges
-10. `ContactForm()` - 14 edges
+10. `InsightCard()` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Product principles (evidence before claims, maintainable publishing)` --semantically_similar_to--> `Governing Principle: everything visible is editable in Payload admin`  [INFERRED] [semantically similar]
   docs/SPM_Professionals_Website_Upgrade_PRD.md → README.md
 - `Antigravity Master Build Prompt` --references--> `pnpm seed:spm idempotent seed script`  [EXTRACTED]
   docs/ANTIGRAVITY_BUILD_PROMPT.md → README.md
-- `Featured Research and Indices cards (EMI/ESI/IAI/FSI)` --implements--> `SPM Economic Intelligence`  [INFERRED]
-  prototype/index.html → docs/SPM_Professionals_Page_Content_Map.md
 - `404 Page Prototype` --implements--> `404 Page Copy`  [INFERRED]
   prototype/404.html → docs/SPM_Professionals_Page_Content_Map.md
 - `Contact Page Prototype` --implements--> `Contact Page Spec (form fields, enquiry types)`  [INFERRED]
   prototype/contact.html → docs/SPM_Professionals_Page_Content_Map.md
+- `Featured Research and Indices cards (EMI/ESI/IAI/FSI)` --implements--> `SPM Economic Intelligence`  [INFERRED]
+  prototype/index.html → docs/SPM_Professionals_Page_Content_Map.md
 
 ## Import Cycles
 - None detected.
@@ -85,44 +85,44 @@
 ## Communities (29 total, 3 thin omitted)
 
 ### Community 0 - "Icon"
-Cohesion: 0.07
-Nodes (64): next, AboutPage(), metadata, valueIcons, values, ContactPage(), InsightCategoryPage(), Props (+56 more)
+Cohesion: 0.08
+Nodes (58): lucide-react, next, react, AboutPage(), leadership, metadata, valueIcons, values (+50 more)
 
 ### Community 1 - "site.ts"
-Cohesion: 0.06
-Nodes (35): details, metadata, crimsonPro, lato, metadata, RootLayout(), splineSansMono, Props (+27 more)
+Cohesion: 0.05
+Nodes (37): crimsonPro, lato, metadata, RootLayout(), splineSansMono, Props, Footer(), socials (+29 more)
 
 ### Community 2 - "Priority 3 — Research, journal and programmes"
 Cohesion: 0.10
 Nodes (20): 10. SPM Economic Intelligence: EMI, ESI, IAI and FSI, 11. Research publications, 12. SPM Journal (SPM-JARD), 13. Paul Alaje Colloquium, 14. SPM-Academy, 15. Insights (articles), 16. Track record, 1. Contact details (+12 more)
 
-### Community 3 - "journal/[slug]/page.tsx"
-Cohesion: 0.21
-Nodes (9): anchor(), Block(), JournalSubPage(), Props, JournalBlock, JournalPage, journalPages, journalTitle (+1 more)
+### Community 3 - "[section]/page.tsx"
+Cohesion: 0.10
+Nodes (22): bodies, CaseStudies(), caseStudySections, EconomicIntelligence(), impactIndicators, outcomeAreas, Partnerships(), Projects() (+14 more)
 
-### Community 4 - "EngagementPage.tsx"
+### Community 4 - "[category]/[slug]/page.tsx"
+Cohesion: 0.19
+Nodes (15): Props, findArticle(), generateMetadata(), InsightArticlePage(), Props, metadata, categoryOf(), InsightCard() (+7 more)
+
+### Community 5 - "EngagementPage.tsx"
 Cohesion: 0.33
 Nodes (6): AcademyPage(), metadata, ColloquiumPage(), metadata, EngagementPage(), Module
 
-### Community 5 - "SPM Economic Intelligence"
-Cohesion: 0.43
-Nodes (7): EMI Index, ESI Index, FSI Index, IAI Index, Index Profile Template (PRD 8.2), SPM Economic Intelligence, Featured Research and Indices cards (EMI/ESI/IAI/FSI)
-
 ### Community 6 - "Page Content Map & Prototype Core"
-Cohesion: 0.07
-Nodes (38): Contact Page Spec (form fields, enquiry types), Eight Core Services, Footer Copy, Functional Requirements FR-01..FR-14, Gaps and Mismatches (Part 4), Homepage Module Map (PRD 6.1), Insight Section, Main Navigation (+30 more)
+Cohesion: 0.06
+Nodes (45): Contact Page Spec (form fields, enquiry types), Eight Core Services, EMI Index, ESI Index, Footer Copy, FSI Index, Functional Requirements FR-01..FR-14, Gaps and Mismatches (Part 4) (+37 more)
 
 ### Community 7 - "Forms.tsx"
-Cohesion: 0.17
-Nodes (13): H2(), Props, sections, ServicePage(), ContactForm(), ENDPOINTS, Field(), Honeypot() (+5 more)
+Cohesion: 0.15
+Nodes (15): InsightPage(), H2(), Props, sections, ServicePage(), ContactForm(), ENDPOINTS, Field() (+7 more)
 
-### Community 10 - "CollectionPage.tsx"
-Cohesion: 0.26
-Nodes (8): FundedProjectsPage(), metadata, metadata, ReportsPage(), metadata, WorkingPapersPage(), CollectionPage(), Crumb
+### Community 9 - "CollectionPage"
+Cohesion: 0.27
+Nodes (7): FundedProjectsPage(), metadata, metadata, ReportsPage(), metadata, WorkingPapersPage(), CollectionPage()
 
 ### Community 14 - "package.json"
 Cohesion: 0.05
-Nodes (48): eslintConfig, dependencies, lucide-react@^1.90.0, next@16.4.6, next-sitemap@^4.2.3, react@19.2.9, react-dom@19.2.9, react-icons@^5.7.0 (+40 more)
+Nodes (46): eslintConfig, dependencies, lucide-react@^1.90.0, next@16.4.6, next-sitemap@^4.2.3, react@19.2.9, react-dom@19.2.9, react-icons@^5.7.0 (+38 more)
 
 ### Community 16 - "Insights & Research Prototypes"
 Cohesion: 0.09
@@ -196,22 +196,22 @@ Nodes (3): Payload globals (site-settings, header, footer, homepage, enquiry-rou
 
 ## Knowledge Gaps
 - **85 isolated node(s):** `Author byline section`, `Related content section`, `Sources & references section`, `Featured article section`, `Latest articles section` (+80 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 221 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 227 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `Icon` to `site.ts`, `journal/[slug]/page.tsx`, `EngagementPage.tsx`, `Forms.tsx`, `next.config.ts`, `CollectionPage.tsx`, `package.json`?**
-  _High betweenness centrality (0.083) - this node is a cross-community bridge._
+- **Why does `next` connect `Icon` to `site.ts`, `[section]/page.tsx`, `[category]/[slug]/page.tsx`, `EngagementPage.tsx`, `Forms.tsx`, `next.config.ts`, `CollectionPage`, `package.json`?**
+  _High betweenness centrality (0.085) - this node is a cross-community bridge._
 - **What connects `Author byline section`, `Related content section`, `Sources & references section` to the rest of the system?**
   _85 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Icon` be split into smaller, more focused modules?**
-  _Cohesion score 0.07150153217568948 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0819620253164557 - nodes in this community are weakly interconnected._
 - **Why does `Antigravity Master Build Prompt` connect `Build Prompt & Plan` to `Content Rules & Placeholders`, `Infrastructure Assumptions`, `Design Brief & Palette`, `Operations & Handover`, `PRD & Economic Intelligence`, `Checklists & Open Content`, `Knowledge & Engagement Nav`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **Should `site.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.05714285714285714 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.054901960784313725 - nodes in this community are weakly interconnected._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

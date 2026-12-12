@@ -152,7 +152,7 @@ export function Header() {
                             setOpenMenu(null)
                             e.currentTarget.blur()
                           }}
-                          className="block px-4 py-2.5 rounded-sm text-body-md text-center hover:bg-tangerine-glow hover:text-spm-tangerine transition-colors"
+                          className="block px-4 py-2.5 rounded-sm text-body-md text-center text-text-primary hover:bg-spm-tangerine hover:text-white focus-visible:bg-spm-tangerine focus-visible:text-white transition-colors"
                         >
                           {child.label}
                         </Link>
@@ -188,7 +188,7 @@ export function Header() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             onClick={() => setMobileOpen((v) => !v)}
-            className="xl:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-sm border border-current/25"
+            className="xl:hidden inline-flex items-center justify-center min-w-11 min-h-11 rounded-sm border border-current/25"
           >
             <Icon name={mobileOpen ? 'close' : 'menu'} className="text-[24px]" />
           </button>
@@ -211,7 +211,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       className={cn(
-                        'flex-1 flex items-center min-h-[44px] uppercase',
+                        'flex-1 flex items-center min-h-11 uppercase',
                         active && 'text-spm-tangerine',
                       )}
                     >
@@ -223,7 +223,7 @@ export function Header() {
                         aria-expanded={expanded}
                         aria-label={`Show ${item.label} links`}
                         onClick={() => setMobileSection(expanded ? null : item.label)}
-                        className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center"
+                        className="min-w-11 min-h-11 inline-flex items-center justify-center"
                       >
                         <Icon
                           name="expand_more"
@@ -241,7 +241,7 @@ export function Header() {
                         <li key={child.href + child.label}>
                           <Link
                             href={child.href}
-                            className="flex items-center min-h-[40px] font-body text-body-sm text-text-secondary hover:text-spm-tangerine"
+                            className="flex items-center min-h-10 font-body text-body-sm text-text-secondary hover:text-spm-tangerine, hover:underline"
                           >
                             {child.label}
                           </Link>
@@ -255,7 +255,7 @@ export function Header() {
             <li className="sm:hidden pt-gutter-sm">
               <Link
                 href="/contact"
-                className="flex items-center justify-center min-h-[44px] rounded-sm bg-spm-tangerine text-on-primary"
+                className="flex items-center justify-center min-h-11 rounded-sm bg-spm-tangerine text-on-primary"
               >
                 Contact
               </Link>
@@ -269,7 +269,7 @@ export function Header() {
           id="header-search-panel"
           className="bg-surface text-text-primary border-t border-border-subtle"
         >
-          <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl py-gutter-md">
+          <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-md">
             <form
               role="search"
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md"
@@ -293,12 +293,12 @@ export function Header() {
                   type="search"
                   autoFocus
                   placeholder="Search research, reports, insights, projects and pages…"
-                  className="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded-sm bg-soft-tint border border-border-subtle text-body-md text-text-primary placeholder:text-text-secondary focus:border-deep-navy focus:outline-none"
+                  className="w-full min-h-11 pl-10 pr-gutter-md py-gutter-sm rounded-sm bg-soft-tint border border-border-subtle text-body-md text-text-primary placeholder:text-text-secondary focus:border-deep-navy focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="min-h-[44px] px-gutter-lg rounded-sm bg-midnight-navy text-on-secondary font-label text-label-md hover:bg-mid-navy"
+                className="min-h-11 px-gutter-lg rounded-sm bg-midnight-navy text-on-secondary font-label text-label-md hover:bg-mid-navy"
               >
                 Search
               </button>

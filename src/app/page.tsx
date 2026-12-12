@@ -1,16 +1,18 @@
 import { HeroVideo, HeroVideoToggle } from '@/components/HeroVideo'
 import { IndexCard } from '@/components/IndexViz'
+import { InsightCard } from '@/components/InsightCard'
+import { ProjectCard } from '@/components/ProjectCard'
+import { featuredProjects } from '@/content/projects'
+import { insightArticles } from '@/content/insights'
 import {
   ArrowLink,
   ButtonLink,
   CardLink,
-  Chip,
   CtaBand,
-  Placeholder,
   Section,
   SectionHeading,
 } from '@/components/ui'
-import { indices, insightCategories, services, site } from '@/content/site'
+import { indices, services, site } from '@/content/site'
 import Image from 'next/image'
 import { FaStar } from 'react-icons/fa6'
 
@@ -115,9 +117,14 @@ export default function HomePage() {
             </div>
           </div>
           <div className="lg:col-span-5">
-            <Placeholder icon="photo_camera" className="aspect-4/3">
-              [Approved photograph of SPM team or office]
-            </Placeholder>
+            <Image
+              src="/images/workspace_about_us_homepage.jpg"
+              alt="SPM Professionals workspace"
+              width={1200}
+              height={900}
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="w-full aspect-4/3 object-cover rounded-md shadow-lg"
+            />
           </div>
         </div>
       </section>
@@ -169,7 +176,7 @@ export default function HomePage() {
               intro="SPM Journal of Applied Research and Development (SPM-JARD) provides a platform for scholarly and applied research addressing contemporary economic, social, institutional, scientific and development challenges. Explore the journal's aims and scope, read published articles and access information for authors and reviewers."
             />
             <div className="flex flex-wrap gap-gutter-md">
-              <ButtonLink href="/journal/submit">Submit to SPM-JARD</ButtonLink>
+              <ButtonLink href="/journal/submit">Submit a manuscript</ButtonLink>
               <ButtonLink href="/journal" variant="navy">
                 About the journal
               </ButtonLink>
@@ -213,39 +220,12 @@ export default function HomePage() {
       <Section id="projects">
         <SectionHeading
           title="Projects"
-          intro="Our projects bring research and professional expertise into practical settings. Explore selected assignments, research initiatives and development engagements that demonstrate the range of issues we work on, the methods we apply and the outputs we deliver."
+          intro="Project records state the sector, the period, the SPM role and the status. Where a client has not approved disclosure, identifying details are withheld."
           action={<ArrowLink href="/track-record/projects">View all projects</ArrowLink>}
         />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          {[1, 2, 3].map((n) => (
-            <article
-              key={n}
-              className="bg-soft-tint border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md"
-            >
-              <div className="flex flex-col gap-gutter-sm">
-                <div className="flex items-center justify-between gap-gutter-sm">
-                  <Chip className="bg-status-success-bg text-status-success border border-border-subtle">
-                    [Status]
-                  </Chip>
-                  <span className="font-mono text-caption text-text-secondary">[Period]</span>
-                </div>
-                <h3 className="font-headline text-headline-sm text-text-primary">
-                  [Project title to be supplied]
-                </h3>
-                <div className="flex flex-wrap gap-gutter-sm font-caption text-caption text-text-secondary">
-                  <span>
-                    Sector: <strong className="font-normal text-text-primary">[Sector]</strong>
-                  </span>
-                  <span>·</span>
-                  <span>
-                    Location: <strong className="font-normal text-text-primary">[Location]</strong>
-                  </span>
-                </div>
-              </div>
-              <p className="font-body text-body-sm text-text-secondary pt-gutter-sm border-t border-border-subtle">
-                [Outcome summary to be supplied]
-              </p>
-            </article>
+          {featuredProjects.map((p) => (
+            <ProjectCard key={p.title} project={p} />
           ))}
         </div>
       </Section>
@@ -258,24 +238,8 @@ export default function HomePage() {
           action={<ArrowLink href="/insight">Read the latest insights</ArrowLink>}
         />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          {insightCategories.slice(0, 3).map((c) => (
-            <article
-              key={c.slug}
-              className="bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md"
-            >
-              <div className="flex flex-col gap-gutter-sm">
-                <Chip className={c.chip}>{c.title}</Chip>
-                <h3 className="font-headline text-headline-sm text-text-primary">
-                  [Article title to be supplied]
-                </h3>
-                <p className="font-body text-body-sm text-text-secondary">
-                  [Standfirst summary to be supplied]
-                </p>
-              </div>
-              <span className="font-caption text-caption text-text-secondary pt-gutter-sm border-t border-border-subtle">
-                [Author] · [Date]
-              </span>
-            </article>
+          {insightArticles.slice(0, 3).map((a) => (
+            <InsightCard key={a.slug} article={a} />
           ))}
         </div>
       </Section>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 
 import type { LucideIcon } from 'lucide-react'
 import {
@@ -31,6 +32,57 @@ const valueIcons: Record<string, LucideIcon> = {
   Respect: HeartHandshake,
   Stewardship: Sprout,
 }
+
+const leadership = [
+  {
+    name: 'Dr. Paul Alaje',
+    title: 'Chief Economist and Partner',
+    image: '/images/leadership/dr_paul_alaje.png',
+    expertise: ['Macroeconomics', 'Fiscal & monetary policy', 'Public finance', 'Investment & taxation'],
+    bio: [
+      'Dr. Paul Alaje is Chief Economist & Partner at SPM Professionals, where he leads economic research, policy analysis and strategic advisory for governments, institutions, and businesses.',
+      "A leading Nigerian economist, policy strategist, researcher and public intellectual with over 15 years' experience, he specialises in macroeconomic analysis, fiscal and monetary policy, financial economics, development, structural transformation, productivity, industrialisation, investment and taxation, translating economic dynamics into actionable policy and strategy.",
+      'He holds a PhD in Economics from Nile University of Nigeria, a PhD in Financial Management from Rushford Business School, an MPhil from Nile University, an MSc in Accounting and Finance with Merit from the University of Chichester, and a BSc in Economics from Obafemi Awolowo University.',
+      "He advises public and private sector stakeholders on policy, investment, public finance and competitiveness, and is a commentator on BBC, Al Jazeera, CNBC Africa, CGTN and Channels Television on Nigeria's outlook, reforms and Africa's transformation.",
+    ],
+  },
+  {
+    name: 'Olayinka Abimbola',
+    title: 'Data Analyst | Research Associate',
+    image: '/images/leadership/olayinka_abimbola.png',
+    expertise: ['Power BI', 'SQL', 'Python', 'GIS', 'Reporting'],
+    bio: [
+      'Olayinka Abimbola is a Data Analyst and Research Associate at SPM Professionals, Abuja, Nigeria, with experience in data analysis, research, reporting, and information management.',
+      'Olayinka specialises in collecting, cleaning, analysing, and visualising operational data using Power BI, SQL, Excel, and Python to generate accurate, actionable insights that support evidence-based management decisions. Skilled in preparing daily, weekly, and monthly reports, maintaining reliable, audit-ready records, and translating complex findings into clear insights for technical and nontechnical audiences.',
+      "Olayinka holds a Master's degree in Environmental Planning and Protection from the University of Abuja and a B.Tech in Geography (Meteorology) from the Federal University of Technology, Minna. Previous research experience at the Institute for Peace and Conflict Resolution strengthened Olayinka's analytical, research, GIS, and report-writing capabilities.",
+      'Olayinka also holds HSE Levels 1, 2 and 3 certifications, complementing a strong commitment to accuracy, structured analysis and professional excellence.',
+    ],
+  },
+  {
+    name: 'Babatunde Olamide Olaoluwa',
+    title: 'Economist | Applied Researcher | Econometrician',
+    image: '/images/leadership/babatunde_olamide.jpeg',
+    expertise: ['Applied econometrics', 'Macroeconomic analysis', 'Development economics', 'Forecasting'],
+    bio: [
+      'Babatunde Olamide OLAOLUWA is an economist, researcher, and academic with a professional focus on macroeconomic analysis, applied econometrics, development economics, and economic policy.',
+      'He is an Economic Researcher at SPM Professionals Limited, where he contributes to economic research, macroeconomic monitoring, policy analysis, and the development of economic intelligence to support evidence-based decision-making. He employs STATA, EViews, R, SPSS, and Microsoft Excel in empirical research and data analysis.',
+      'He holds a Master of Science (M.Sc.) in Economics with Distinction and a Bachelor of Science (B.Sc.) in Economics with First Class Honours from the Federal University Lokoja. He also holds an Ordinary National Diploma (OND) in Accountancy from the Federal Polytechnic, Ado-Ekiti.',
+      'His research interests span monetary and fiscal economics, public finance, financial development, international economics and economic growth. He is particularly interested in inflation dynamics, exchange-rate movements, investment, financial innovation and the application of quantitative methods to economic modelling, policy evaluation and forecasting.',
+    ],
+  },
+  {
+    name: 'Daniel Osaze',
+    title: 'Economist | Applied Econometrician | Researcher',
+    image: '/images/leadership/daniel_osaze.jpeg',
+    expertise: ['Health economics', 'Applied econometrics', 'Panel & time-series analysis', 'Public policy'],
+    bio: [
+      'Daniel Osaze is an Economist, Applied Econometrician and Researcher, currently serving as an Economic Research Officer at SPM Professionals.',
+      'He holds a BSc in Economics and Statistics and an MSc in Economics, specialising in Health Economics and Health Finance, from the University of Benin, Nigeria. He is scheduled to commence a PhD in Economics, specialising in Health Economics, in 2027.',
+      'His research expertise spans applied econometrics, macroeconomic research, health economics, development economics, health financing, socioeconomic inequality, labour productivity and public policy. He specialises in quantitative research, panel-data analysis, time-series modelling and advanced econometric techniques, including System GMM, ARDL, PCA and decomposition analysis. He has contributed to peer-reviewed academic publications, including Scopus-indexed journals.',
+      'Proficient in Stata, R, SPSS, EViews, Power BI, Tableau, SQL and NVivo, Daniel is passionate about rigorous research, economic policy analysis and generating evidence-based insights to support institutional decision-making and sustainable development in Nigeria and Sub-Saharan Africa.',
+    ],
+  },
+]
 
 const values = [
   [
@@ -175,31 +227,53 @@ export default function AboutPage() {
           title="Leadership team"
           intro="Our leadership team brings together professional experience and specialist perspectives across research, economics, finance, policy, data and organisational development. The team provides strategic direction, technical oversight and leadership for the delivery of SPM's programmes and assignments."
         />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          {[1, 2, 3].map((n) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-start">
+          {leadership.map((m) => (
             <article
-              key={n}
-              className="bg-surface border border-border-subtle rounded-md overflow-hidden flex flex-col"
+              key={m.name}
+              className="group bg-surface border border-border-subtle rounded-md overflow-hidden flex flex-col sm:flex-row transition-all duration-300 hover:shadow-lg hover:border-spm-tangerine"
             >
-              <div className="bg-placeholder-bg border-b border-placeholder-border min-h-[220px] flex flex-col items-center justify-center gap-gutter-xs">
-                <Icon name="person" className="text-[40px] text-text-secondary" />
-                <span className="font-mono text-label-sm text-text-secondary">[Headshot]</span>
+              <div className="relative sm:w-48 shrink-0 aspect-4/5 sm:aspect-auto sm:self-stretch overflow-hidden bg-porcelain-slate">
+                <Image
+                  src={m.image}
+                  alt={m.name}
+                  fill
+                  sizes="(min-width: 640px) 192px, 100vw"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
               </div>
-              <div className="p-gutter-xl flex-1 flex flex-col justify-between gap-gutter-md">
-                <div className="flex flex-col gap-gutter-xs">
-                  <h3 className="font-title text-title-lg text-deep-navy">[Full name]</h3>
-                  <span className="font-label text-label-sm text-text-secondary">
-                    [Official title]
+              <div className="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+                <div className="flex flex-col gap-1">
+                  <h3 className="font-title text-title-lg text-text-primary">{m.name}</h3>
+                  <span className="font-label text-label-sm uppercase tracking-wider text-spm-tangerine">
+                    {m.title}
                   </span>
-                  <p className="font-body text-body-sm text-text-secondary pt-gutter-sm text-pretty">
-                    [100–150-word approved biography covering professional focus, relevant
-                    qualifications, experience, selected assignments or publications, and role at
-                    SPM]
-                  </p>
                 </div>
-                <div className="pt-gutter-sm border-t border-border-subtle">
-                  <span className="font-caption text-caption text-deep-navy">[Expertise]</span>
-                </div>
+                <p className="font-body text-body-sm text-text-secondary text-pretty">{m.bio[0]}</p>
+                <details className="group/bio">
+                  <summary className="list-none cursor-pointer inline-flex items-center gap-1 font-label text-label-sm text-text-primary hover:text-spm-tangerine [&::-webkit-details-marker]:hidden">
+                    <span className="group-open/bio:hidden">Read full bio</span>
+                    <span className="hidden group-open/bio:inline">Show less</span>
+                    <Icon name="expand_more" className="text-[16px] transition-transform group-open/bio:rotate-180" />
+                  </summary>
+                  <div className="flex flex-col gap-gutter-sm pt-gutter-sm">
+                    {m.bio.slice(1).map((para) => (
+                      <p key={para.slice(0, 24)} className="font-body text-body-sm text-text-secondary text-pretty">
+                        {para}
+                      </p>
+                    ))}
+                  </div>
+                </details>
+                <ul className="flex flex-wrap gap-gutter-xs pt-gutter-sm mt-auto border-t border-border-subtle">
+                  {m.expertise.map((e) => (
+                    <li
+                      key={e}
+                      className="px-gutter-sm py-0.5 rounded-sm bg-tangerine-glow text-spm-tangerine font-label text-label-sm"
+                    >
+                      {e}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </article>
           ))}

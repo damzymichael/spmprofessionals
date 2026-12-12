@@ -36,7 +36,7 @@ export default function EconomicIntelligencePage() {
               Four constructs, four pages of method.
             </h2>
           </div>
-          <p className="lg:col-span-7 font-body text-body-lg text-text-secondary text-pretty">
+          <p className="lg:col-span-12 font-body text-body-lg text-text-secondary text-pretty max-w-175">
             Each index has a profile page carrying its dimensions, indicator definitions, coverage,
             release schedule and citation instructions.
           </p>

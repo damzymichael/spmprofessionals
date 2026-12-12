@@ -386,7 +386,7 @@ export const insightCategories: InsightCategory[] = [
   {
     slug: 'policy-perspectives',
     title: 'Policy Perspectives',
-    chip: 'bg-status-info-bg text-status-info',
+    chip: 'bg-black text-white',
     description:
       'Policy Perspectives examines public-policy choices, institutional reforms and implementation challenges. Contributions clarify the policy problem, assess available evidence, explain trade-offs and identify practical options. Where appropriate, articles link to longer SPM reports or working papers.',
   },
@@ -421,7 +421,7 @@ export const insightCategories: InsightCategory[] = [
   {
     slug: 'news',
     title: 'News & Updates',
-    chip: 'bg-status-info-bg text-status-info',
+    chip: 'bg-black text-white',
     description:
       'News & Updates communicates SPM announcements, research releases, events, project milestones, calls for papers, training opportunities and institutional developments.',
   },

@@ -336,7 +336,7 @@ export function CardLink({
   return (
     <Link
       href={href}
-      className="group bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md transition-all duration-300 hover:-translate-y-1 hover:border-spm-tangerine hover:shadow-lg active:scale-[0.98]"
+      className="group bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md transition-all duration-300 hover:-translate-y-1 hover:border-spm-tangerine hover:bg-tangerine-glow hover:shadow-lg active:scale-[0.98]"
     >
       <div className="flex flex-col gap-gutter-sm">
         {icon && (
@@ -344,7 +344,7 @@ export function CardLink({
             className={cn(
               'w-10 h-10 rounded-sm inline-flex items-center justify-center',
               iconClass ?? 'bg-tangerine-glow text-spm-tangerine',
-              'transition-transform duration-300 group-hover:scale-110',
+              'transition-all duration-300 group-hover:scale-110 group-hover:bg-spm-tangerine! group-hover:text-white!',
             )}
           >
             <Icon name={icon} className="text-[22px]" />
