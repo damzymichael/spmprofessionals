@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
-import { CtaBand, Icon, PageHero, Placeholder, Section } from '@/components/ui'
-import { indices } from '@/content/site'
+import { IndexCard } from '@/components/IndexViz'
+import { CtaBand, PageHero, Section } from '@/components/ui'
+import { analyticalApproach, indices, releaseCalendar } from '@/content/site'
 
 export const metadata: Metadata = {
   title: 'SPM Economic Intelligence │ Research, Indices & Data',
@@ -19,53 +19,110 @@ export default function EconomicIntelligencePage() {
         standfirst="SPM Economic Intelligence is the research and analytical platform through which SPM develops and communicates structured evidence on economic, institutional and development issues. It brings together index development, quantitative analysis, research publications and data-led communication."
       >
         <p className="font-body text-body-md text-on-midnight-navy/80 max-w-prose">
-          Our objective is to make important trends and performance measures easier to understand and use. Each published
-          index or analytical product is supported by a clearly documented conceptual framework, transparent methodology,
-          credible data sources and an explanation of its limitations.
+          Our objective is to make important trends and performance measures easier to understand
+          and use. Each published index or analytical product is supported by a clearly documented
+          conceptual framework, transparent methodology, credible data sources and an explanation of
+          its limitations.
         </p>
       </PageHero>
 
       <Section id="indices" label="Indices">
-        <div className="flex flex-col gap-gutter-sm max-w-prose">
-          <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">Index family</h2>
-          <p className="font-body text-body-lg text-text-secondary">
-            SPM Economic Intelligence includes the EMI, ESI, IAI and FSI index projects. Each index has its own page
-            containing its purpose, coverage, methodology, latest release, historical results and downloadable materials
-            where approved.
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+          <div className="lg:col-span-5 flex flex-col gap-gutter-xs">
+            <span className="font-mono text-caption uppercase tracking-widest text-text-secondary">
+              <span className="text-spm-tangerine">02</span> Index family
+            </span>
+            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">
+              Four constructs, four pages of method.
+            </h2>
+          </div>
+          <p className="lg:col-span-7 font-body text-body-lg text-text-secondary text-pretty">
+            Each index has a profile page carrying its dimensions, indicator definitions, coverage,
+            release schedule and citation instructions.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
           {indices.map((i) => (
-            <Link
-              key={i.code}
-              href={`/research/indices/${i.slug}`}
-              className={`group bg-soft-tint border border-border-subtle border-t-4 ${i.accent} rounded p-gutter-xl flex flex-col gap-gutter-md hover:border-deep-navy`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-mono-lg text-deep-navy">{i.code}</span>
-                <span className="px-gutter-xs py-0.5 rounded-sm bg-surface border border-border-subtle font-label text-label-sm text-text-secondary">
-                  [Latest release]
-                </span>
-              </div>
-              <span className="font-title text-title-lg text-text-primary">[Full approved index name]</span>
-              <p className="font-mono text-body-sm text-text-secondary">[One-line purpose of the index]</p>
-              <span className="inline-flex items-center gap-1 font-label text-label-md text-deep-navy group-hover:text-spm-tangerine">
-                View index profile <Icon name="arrow_forward" className="text-[18px]" />
-              </span>
-            </Link>
+            <IndexCard key={i.code} index={i} />
           ))}
         </div>
       </Section>
 
-      <Section tone="slate" label="Schedule and methodology">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+      <Section tone="slate" label="Analytical approach">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
           <div className="flex flex-col gap-gutter-md">
-            <h2 className="font-headline text-headline-md text-deep-navy">Publication schedule</h2>
-            <Placeholder tall>[Release frequency and upcoming release dates for each index]</Placeholder>
+            <h2 className="font-headline text-headline-md text-text-primary">Purpose</h2>
+            <p className="font-body text-body-md text-text-secondary text-pretty">
+              A shared reference point for public economic argument: defined, documented series that
+              can be compared across periods and places. Revisions are restated and logged, gaps are
+              flagged rather than silently interpolated, and index releases are not forecasts.
+            </p>
+            <dl className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm">
+              {[
+                ['Products', 'Indices · Briefings · Data notes'],
+                ['Frequency', 'Quarterly and annual'],
+                ['Coverage', 'National and subnational'],
+              ].map(([k, v]) => (
+                <div key={k} className="flex flex-col gap-1">
+                  <dt className="font-mono text-caption uppercase tracking-widest text-text-secondary">
+                    {k}
+                  </dt>
+                  <dd className="font-label text-label-md text-text-primary">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
           <div className="flex flex-col gap-gutter-md">
-            <h2 className="font-headline text-headline-md text-deep-navy">Methodology and data sources</h2>
-            <Placeholder tall>[Shared methodology principles and documented data sources]</Placeholder>
+            <h2 className="font-headline text-headline-md text-text-primary">
+              Analytical approach
+            </h2>
+            <ol className="flex flex-col gap-gutter-sm">
+              {analyticalApproach.map((step, n) => (
+                <li key={step} className="flex gap-gutter-sm items-start">
+                  <span className="w-7 h-7 shrink-0 rounded-full bg-spm-tangerine text-on-primary inline-flex items-center justify-center font-mono text-label-sm">
+                    {n + 1}
+                  </span>
+                  <span className="font-body text-body-md text-text-primary pt-0.5">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </Section>
+
+      <Section label="Release calendar and data sources">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div className="lg:col-span-8 flex flex-col gap-gutter-md">
+            <h2 className="font-headline text-headline-md text-text-primary">
+              Indicative release calendar
+            </h2>
+            <div className="overflow-x-auto border border-border-subtle rounded">
+              <table className="w-full text-left font-body text-body-sm">
+                <thead className="bg-soft-tint font-mono text-caption uppercase tracking-widest text-text-secondary">
+                  <tr>
+                    <th className="p-gutter-md">Quarter</th>
+                    <th className="p-gutter-md">Indices</th>
+                    <th className="p-gutter-md">Note</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border-subtle">
+                  {releaseCalendar.map((r) => (
+                    <tr key={r.quarter}>
+                      <td className="p-gutter-md font-mono text-text-primary">{r.quarter}</td>
+                      <td className="p-gutter-md text-text-primary">{r.indices}</td>
+                      <td className="p-gutter-md text-text-secondary">{r.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className="lg:col-span-4 flex flex-col gap-gutter-md">
+            <h2 className="font-headline text-headline-md text-text-primary">Data sources</h2>
+            <p className="font-body text-body-md text-text-secondary text-pretty">
+              National statistical releases, central bank and fiscal data, and SPM survey work. Each
+              release lists its exact sources and data vintage.
+            </p>
           </div>
         </div>
       </Section>

@@ -53,7 +53,7 @@ export function SearchResults() {
             className="w-full min-h-[48px] pl-10 pr-gutter-md rounded-sm bg-soft-tint border border-border-subtle text-body-md focus:border-deep-navy focus:outline-none"
           />
         </div>
-        <button type="submit" className="min-h-[48px] px-gutter-xl rounded-sm bg-deep-navy text-on-secondary font-label text-label-md hover:bg-mid-navy">
+        <button type="submit" className="min-h-[48px] px-gutter-xl rounded-sm bg-midnight-navy text-on-secondary font-label text-label-md hover:bg-mid-navy">
           Search
         </button>
       </form>

@@ -83,18 +83,18 @@
   --color-secondary: #0f2036;
   --color-on-secondary: #ffffff;
   --color-deep-navy: #0f2036;
-  --color-mid-navy: #132742;
-  --color-midnight-navy: #0b1524;
+  --color-mid-navy: #1f1f1f;
+  --color-midnight-navy: #000000;
   --color-on-midnight-navy: #ffffff;
   --color-surface: #ffffff;
   --color-on-surface: #111317;
-  --color-porcelain-slate: #f0f4f9;
-  --color-soft-tint: #f8fafc;
+  --color-porcelain-slate: #fff5ee;
+  --color-soft-tint: #fffaf6;
   --color-text-primary: #111317;
   --color-text-secondary: #5a6578;
   --color-border-subtle: #e2e8f0;
-  --color-placeholder-bg: #e6ecf5;
-  --color-placeholder-border: #cbd5e1;
+  --color-placeholder-bg: #fdece0;
+  --color-placeholder-border: #f3c9ad;
 
   /* Data palette */
   --color-data-navy: #0f2036;
@@ -144,6 +144,38 @@
   summary:focus-visible {
     outline: 2px solid #ff5500;
     outline-offset: 2px;
+  }
+  /*
+   * Site-wide interaction states. These use the individual `scale`/`translate`
+   * properties in the base layer, so any Tailwind utility on an element wins.
+   */
+  a,
+  button {
+    transition-property: color, background-color, border-color, box-shadow, scale, translate;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+  }
+  /* Buttons and button-styled links: slight scale-up on hover */
+  button:not(:disabled):hover,
+  a[class*='min-h-[48px]']:hover,
+  a[class*='bg-spm-tangerine']:hover,
+  a[class*='bg-midnight-navy']:hover {
+    scale: 1.03;
+  }
+  /* Every link and button: subtle scale-down while pressed */
+  a:active,
+  button:not(:disabled):active,
+  button[type='submit']:not(:disabled):active {
+    scale: 0.96;
+  }
+  /* Links with an arrow: arrow slides forward, text turns orange (unless it is a filled button/card) */
+  a:hover svg.lucide-arrow-right,
+  button:hover svg.lucide-arrow-right {
+    translate: 4px 0;
+    transition: translate 200ms ease-out;
+  }
+  a:not([class*='bg-']):has(svg.lucide-arrow-right):hover {
+    color: var(--color-spm-tangerine);
   }
 }
 
