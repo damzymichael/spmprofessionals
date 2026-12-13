@@ -1,11 +1,16 @@
 {
   "0": "Icon",
-  "1": "site.ts",
+  "1": "Forms.tsx",
   "2": "Priority 3 — Research, journal and programmes",
-  "3": "cn",
+  "3": "[section]/page.tsx",
   "4": "[category]/[slug]/page.tsx",
-  "7": "Forms.tsx",
-  "8": "next.config.ts",
+  "5": "site.ts",
+  "7": "react",
+  "8": "layout.tsx",
   "9": "CollectionPage",
+  "10": "EngagementPage.tsx",
+  "11": "indices/[slug]/page.tsx",
+  "12": "contact/page.tsx",
+  "13": "services/[slug]/page.tsx",
   "14": "package.json"
 }

@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 
 import { ArrowLink, CtaBand, PageHero, Section, SectionHeading } from '@/components/ui'
 import { IndexCard } from '@/components/IndexViz'
+import { ResearchGrid } from '@/components/ResearchCard'
+import { reports, workingPapers } from '@/content/research'
 import { indices } from '@/content/site'
 
 export const metadata: Metadata = {
@@ -16,6 +18,7 @@ const collections = [
     title: 'Reports',
     href: '/research/reports',
     tone: 'slate' as const,
+    records: reports,
     intro:
       "Our reports present detailed research, analysis and recommendations on issues relevant to economic performance, public policy, institutional development and sustainable growth. Reports may be produced through commissioned assignments, collaborative research or SPM's independent research programme.",
   },
@@ -24,17 +27,18 @@ const collections = [
     title: 'Working Papers & Policy Briefs',
     href: '/research/working-papers',
     tone: 'white' as const,
+    records: workingPapers,
     intro:
       'Working papers and policy briefs communicate emerging analysis, research findings and policy implications. Working papers may present ongoing or preliminary research and are identified as such. Policy briefs translate evidence into concise findings and options for decision-makers.',
   },
-  {
-    id: 'funded-projects',
-    title: 'Funded Projects',
-    href: '/research/projects',
-    tone: 'slate' as const,
-    intro:
-      'SPM undertakes and collaborates on research and development projects supported by institutional, public, private or development-sector partners. This section presents projects for which public disclosure has been authorised.',
-  },
+  // {
+  //   id: 'funded-projects',
+  //   title: 'Funded Projects',
+  //   href: '/research/projects',
+  //   tone: 'slate' as const,
+  //   intro:
+  //     'SPM undertakes and collaborates on research and development projects supported by institutional, public, private or development-sector partners. This section presents projects for which public disclosure has been authorised.',
+  // },
 ]
 
 export default function ResearchPage() {
@@ -75,23 +79,7 @@ export default function ResearchPage() {
             intro={c.intro}
             action={<ArrowLink href={c.href}>Browse {c.title.toLowerCase()}</ArrowLink>}
           />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-            {[1, 2, 3].map((n) => (
-              <article
-                key={n}
-                className={`${c.tone === 'slate' ? 'bg-surface' : 'bg-soft-tint'} border border-border-subtle rounded p-gutter-lg flex flex-col gap-gutter-sm`}
-              >
-                <span className="font-label text-label-sm text-text-secondary">
-                  [Type] · [Date]
-                </span>
-                <h3 className="font-headline text-headline-sm text-text-primary">[Title]</h3>
-                <p className="font-body text-body-sm text-text-secondary">[Summary]</p>
-                <span className="font-caption text-caption text-text-secondary pt-gutter-sm border-t border-border-subtle">
-                  [Author(s)]
-                </span>
-              </article>
-            ))}
-          </div>
+          <ResearchGrid records={c.records} tint={c.tone !== 'slate'} />
         </Section>
       ))}
 

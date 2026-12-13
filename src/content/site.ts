@@ -289,7 +289,7 @@ export const indices: IndexInfo[] = [
   {
     code: 'IAI',
     slug: 'iai',
-    accent: 'border-t-data-teal',
+    accent: 'border-t-midnight-navy',
     name: 'Inclusion & Access Index',
     purpose: 'Describes how widely the benefits of growth reach households and enterprises.',
     coverage: 'National and subnational, annual',

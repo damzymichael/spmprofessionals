@@ -282,9 +282,9 @@
     "semantic_hash": ""
   },
   "src/app/research/page.tsx": {
-    "mtime": 1797051926.5284,
-    "seen": 1797068254.8845496,
-    "ast_hash": "de987d9abd41cfe8f916d7ea0e4526a1",
+    "mtime": 1797130098.6638057,
+    "seen": 1797130122.7779925,
+    "ast_hash": "a8b7036f68d28e9cd051f461985d8f47",
     "semantic_hash": ""
   },
   "src/app/research/projects/page.tsx": {
@@ -294,15 +294,15 @@
     "semantic_hash": ""
   },
   "src/app/research/reports/page.tsx": {
-    "mtime": 1796736242.7304552,
-    "seen": 1796794457.9391737,
-    "ast_hash": "8a0f3b7d978bef0b12eeeda2a3880290",
+    "mtime": 1797130098.670816,
+    "seen": 1797130122.778006,
+    "ast_hash": "6b2336096ab2e0cde3fd30ecb8a1320c",
     "semantic_hash": ""
   },
   "src/app/research/working-papers/page.tsx": {
-    "mtime": 1797051193.9232736,
-    "seen": 1797051906.8604815,
-    "ast_hash": "0a506465c7841f528db1bd7de29f3936",
+    "mtime": 1797130098.6738145,
+    "seen": 1797130122.7780108,
+    "ast_hash": "5d41b41057775d0705d9bc0b3b17642b",
     "semantic_hash": ""
   },
   "src/app/search/SearchResults.tsx": {
@@ -348,9 +348,9 @@
     "semantic_hash": ""
   },
   "src/components/CollectionPage.tsx": {
-    "mtime": 1797051193.9252622,
-    "seen": 1797051906.860584,
-    "ast_hash": "d10d403fdbea3db97ae65e31dcb941d9",
+    "mtime": 1797130098.6658158,
+    "seen": 1797130122.77808,
+    "ast_hash": "e929417b3ced12fffb7de3e4e37b1f49",
     "semantic_hash": ""
   },
   "src/components/EngagementPage.tsx": {
@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "src/content/site.ts": {
-    "mtime": 1797082328.632572,
-    "seen": 1797082481.523295,
-    "ast_hash": "7acec9f3db80865bb4b20fefc3340753",
+    "mtime": 1797126383.3995483,
+    "seen": 1797126388.1818259,
+    "ast_hash": "cbbf84e119d7ca6331574dc02f522713",
     "semantic_hash": ""
   },
   "docs/INFORMATION_NEEDED_FROM_SPM.md": {
@@ -765,6 +765,36 @@
     "mtime": 1797125308.3782842,
     "seen": 1797125602.7843437,
     "ast_hash": "2406ee79027f16683a4c1ef889d3bdfb",
+    "semantic_hash": ""
+  },
+  "src/components/ResearchCard.tsx": {
+    "mtime": 1797131158.9594178,
+    "seen": 1797131179.0523407,
+    "ast_hash": "12197ac3173b364eece5450fba2f4bcd",
+    "semantic_hash": ""
+  },
+  "src/content/research.ts": {
+    "mtime": 1797131148.4876797,
+    "seen": 1797131179.052353,
+    "ast_hash": "2e2053b0ab514d902d635d543c09c40c",
+    "semantic_hash": ""
+  },
+  "src/app/research/reports/[slug]/page.tsx": {
+    "mtime": 1797131158.5809152,
+    "seen": 1797131179.0522952,
+    "ast_hash": "8a1231b6e54ba65d0d3e1730959e3139",
+    "semantic_hash": ""
+  },
+  "src/app/research/working-papers/[slug]/page.tsx": {
+    "mtime": 1797131158.7746384,
+    "seen": 1797131179.0523002,
+    "ast_hash": "a707ca2b3259ce0176956224ec2437a4",
+    "semantic_hash": ""
+  },
+  "src/components/ResearchDetail.tsx": {
+    "mtime": 1797131184.4052863,
+    "seen": 1797131194.3691115,
+    "ast_hash": "82b9681a763b7aebb2c825a439721f5d",
     "semantic_hash": ""
   },
   "package-lock.json": {
