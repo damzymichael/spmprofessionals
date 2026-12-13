@@ -378,9 +378,9 @@
     "semantic_hash": ""
   },
   "src/components/HeroVideo.tsx": {
-    "mtime": 1796736069.173801,
-    "seen": 1796794457.93926,
-    "ast_hash": "8e91a641466507475dab349ababf9afb",
+    "mtime": 1797125569.7644475,
+    "seen": 1797125602.7838435,
+    "ast_hash": "bdbbecf9e23c13c8e22a4b7a252922aa",
     "semantic_hash": ""
   },
   "src/components/ui.tsx": {
@@ -741,6 +741,30 @@
     "mtime": 1797083489.9550245,
     "seen": 1797083874.2491925,
     "ast_hash": "0598e26c7fe9dd27dbf97b625fed0b93",
+    "semantic_hash": ""
+  },
+  "public/images/hero_1.jpeg": {
+    "mtime": 1797125263.111658,
+    "seen": 1797125602.7843251,
+    "ast_hash": "efa51d1b236c0d870dd2b3663e547c7b",
+    "semantic_hash": ""
+  },
+  "public/images/hero_section/hero_2.png": {
+    "mtime": 1797125272.6225698,
+    "seen": 1797125602.7843325,
+    "ast_hash": "5e7a40462e9ae803761229fd47dc4f5b",
+    "semantic_hash": ""
+  },
+  "public/images/hero_section/hero_3.png": {
+    "mtime": 1797125296.3694458,
+    "seen": 1797125602.7843385,
+    "ast_hash": "620a35239ba4144da100e4d652830dfa",
+    "semantic_hash": ""
+  },
+  "public/images/hero_section/hero_4.png": {
+    "mtime": 1797125308.3782842,
+    "seen": 1797125602.7843437,
+    "ast_hash": "2406ee79027f16683a4c1ef889d3bdfb",
     "semantic_hash": ""
   },
   "package-lock.json": {

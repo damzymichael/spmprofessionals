@@ -1,24 +1,46 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import Image from 'next/image'
+import { useEffect, useState } from 'react'
 
 import { Icon } from './ui'
 
+const slides = ['/images/hero_section/hero_2.png', '/images/hero_section/hero_3.png', '/images/hero_section/hero_4.png']
+
+const INTERVAL_MS = 6000
+const TOGGLE_EVENT = 'hero-slider-toggle'
+
+/** Background slider for the home hero. Kept under the old name so page imports stay unchanged. */
 export function HeroVideo() {
-  const ref = useRef<HTMLVideoElement>(null)
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    const onToggle = (e: Event) => setPaused((e as CustomEvent<boolean>).detail)
+    window.addEventListener(TOGGLE_EVENT, onToggle)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true)
+    return () => window.removeEventListener(TOGGLE_EVENT, onToggle)
+  }, [])
+
+  useEffect(() => {
+    if (paused) return
+    const id = setInterval(() => setIndex((i) => (i + 1) % slides.length), INTERVAL_MS)
+    return () => clearInterval(id)
+  }, [paused])
+
   return (
-    <video
-      ref={ref}
-      id="hero-video"
-      className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-      autoPlay
-      muted
-      loop
-      playsInline
-      aria-hidden="true"
-    >
-      <source src="/video/hero.mp4" type="video/mp4" />
-    </video>
+    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <div
+        className="flex h-full transition-transform duration-1000 ease-in-out"
+        style={{ width: `${slides.length * 100}%`, transform: `translateX(-${(index * 100) / slides.length}%)` }}
+      >
+        {slides.map((src, i) => (
+          <div key={src} className="relative h-full" style={{ width: `${100 / slides.length}%` }}>
+            <Image src={src} alt="" fill priority={i === 0} sizes="100vw" className="object-cover" />
+          </div>
+        ))}
+      </div>
+    </div>
   )
 }
 
@@ -28,13 +50,11 @@ export function HeroVideoToggle() {
     <button
       type="button"
       aria-pressed={paused}
-      aria-label={paused ? 'Play background video' : 'Pause background video'}
+      aria-label={paused ? 'Play background slideshow' : 'Pause background slideshow'}
       onClick={() => {
-        const v = document.getElementById('hero-video') as HTMLVideoElement | null
-        if (!v) return
-        if (paused) void v.play()
-        else v.pause()
-        setPaused(!paused)
+        const next = !paused
+        window.dispatchEvent(new CustomEvent(TOGGLE_EVENT, { detail: next }))
+        setPaused(next)
       }}
       className="pointer-events-auto inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-xs rounded-sm bg-midnight-navy/90 border border-on-midnight-navy/40 text-on-midnight-navy font-label text-label-sm hover:bg-surface hover:text-midnight-navy transition-colors"
     >

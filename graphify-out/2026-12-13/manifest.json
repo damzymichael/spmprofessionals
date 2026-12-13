@@ -186,9 +186,9 @@
     "semantic_hash": "8ced4309ca78d5aebb7c51282fc8d91f"
   },
   "src/app/about/page.tsx": {
-    "mtime": 1797081429.4972994,
-    "seen": 1797081538.332623,
-    "ast_hash": "94309881efef180c04dc85b16a2ae25f",
+    "mtime": 1797125066.3434937,
+    "seen": 1797125082.0507882,
+    "ast_hash": "fe1ec2bb71400be57a1aa43b44bea174",
     "semantic_hash": ""
   },
   "src/app/academy/page.tsx": {
@@ -372,9 +372,9 @@
     "semantic_hash": ""
   },
   "src/components/Header.tsx": {
-    "mtime": 1797067436.779532,
-    "seen": 1797068254.8846397,
-    "ast_hash": "3beef8ba96a1ff3a2c233edbc26e2454",
+    "mtime": 1797125066.3414855,
+    "seen": 1797125082.0510197,
+    "ast_hash": "fa3e6e17ed151d2c8efbb79afff91860",
     "semantic_hash": ""
   },
   "src/components/HeroVideo.tsx": {

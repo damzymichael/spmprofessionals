@@ -1,7 +1,7 @@
 # Graph Report - spm_professionals  (2026-12-13)
 
 ## Corpus Check
-- 73 files · ~129,873 words
+- 73 files · ~129,843 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 4, .example 1, .csv 1)
 
