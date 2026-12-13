@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { CollectionPage } from '@/components/CollectionPage'
+import { reports } from '@/content/research'
 
 export const metadata: Metadata = {
   title: 'Reports │ Research',
@@ -24,6 +25,7 @@ export default function ReportsPage() {
         'Source notes',
         'Full report download',
       ]}
+      records={reports}
       emptyTitle="[Published reports to be supplied]"
       emptyBody="[Approved reports will be listed here with title, summary, authors, publication date and download.]"
     />

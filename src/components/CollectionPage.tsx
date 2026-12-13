@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react'
 
+import type { ResearchRecord } from '@/content/research'
+
+import { ResearchGrid } from './ResearchCard'
 import { CtaBand, EmptyState, Icon, PageHero, Section } from './ui'
 
 type Crumb = { label: string; href?: string }
 
-/** Listing page for a content collection that has no approved records yet. */
+/** Listing page for a content collection that has optional records; shows an empty state until records exist. */
 export function CollectionPage({
   title,
   crumbs,
@@ -13,6 +16,7 @@ export function CollectionPage({
   recordFields,
   emptyTitle,
   emptyBody,
+  records,
   children,
 }: {
   title: string
@@ -22,6 +26,7 @@ export function CollectionPage({
   recordFields?: string[]
   emptyTitle: string
   emptyBody: ReactNode
+  records?: ResearchRecord[]
   children?: ReactNode
 }) {
   return (
@@ -30,8 +35,12 @@ export function CollectionPage({
         {extra && <p className="font-body text-body-md text-on-midnight-navy/80 max-w-prose">{extra}</p>}
       </PageHero>
       <Section>
-        <EmptyState title={emptyTitle} body={emptyBody} />
-        {recordFields && (
+        {records?.length ? (
+          <ResearchGrid records={records} />
+        ) : (
+          <EmptyState title={emptyTitle} body={emptyBody} />
+        )}
+        {recordFields && !records?.length && (
           <div className="flex flex-col gap-gutter-sm">
             <h2 className="font-headline text-headline-sm text-deep-navy">Each record includes</h2>
             <ul className="flex flex-wrap gap-gutter-xs">
