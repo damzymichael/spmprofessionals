@@ -70,7 +70,7 @@ export default function JournalPage() {
                 {publicationInfo.map((p) => (
                   <div key={p.label} className="py-gutter-sm flex flex-col gap-1">
                     <dt className="font-label text-label-sm uppercase tracking-wider text-text-secondary">{p.label}</dt>
-                    <dd className="font-mono text-body-sm text-text-primary">{p.value}</dd>
+                    <dd className="font-body text-body-sm text-text-primary whitespace-pre-line">{p.value}</dd>
                   </div>
                 ))}
               </dl>

@@ -1,7 +1,7 @@
-# Graph Report - spm_professionals  (2026-12-12)
+# Graph Report - spm_professionals  (2026-12-13)
 
 ## Corpus Check
-- 73 files · ~129,771 words
+- 73 files · ~129,843 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 4, .example 1, .csv 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 433,794 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bae7e305`
+- Built from commit: `49266aae`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
