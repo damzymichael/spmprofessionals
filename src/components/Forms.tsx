@@ -167,7 +167,7 @@ export function ContactForm({ compact = false, defaultType }: { compact?: boolea
         )}
       </div>
       <Field id="c-message" label="Message" error={err('message')}>
-        <textarea id="c-message" name="message" rows={5} className={cn(inputCls, 'min-h-[120px]')} {...aria('message')} />
+        <textarea id="c-message" name="message" rows={5} className={cn(inputCls, 'min-h-30')} {...aria('message')} />
       </Field>
       <div className="flex flex-col gap-gutter-xs">
         <label className="flex items-start gap-gutter-sm font-body text-body-sm text-text-secondary">
@@ -187,7 +187,7 @@ export function ContactForm({ compact = false, defaultType }: { compact?: boolea
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="self-start inline-flex items-center gap-gutter-sm min-h-[48px] px-gutter-xl rounded-sm bg-spm-tangerine text-on-primary font-label text-label-lg hover:bg-tangerine-ember disabled:opacity-60"
+        className="self-start inline-flex items-center gap-gutter-sm min-h-12 px-gutter-xl rounded-sm bg-spm-tangerine text-on-primary font-label text-label-lg hover:bg-tangerine-ember disabled:opacity-60"
       >
         {status === 'sending' ? 'Sending…' : 'Send enquiry'}
         <Icon name="send" className="text-[18px]" />
@@ -280,7 +280,7 @@ export function NewsletterForm({ variant = 'light' }: { variant?: 'light' | 'dar
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="self-start min-h-[48px] px-gutter-xl rounded-sm bg-spm-tangerine text-on-primary font-label text-label-lg hover:bg-tangerine-ember disabled:opacity-60"
+        className="self-start min-h-12 px-gutter-xl rounded-sm bg-spm-tangerine text-on-primary font-label text-label-lg hover:bg-tangerine-ember disabled:opacity-60"
       >
         {status === 'sending' ? 'Subscribing…' : 'Subscribe'}
       </button>

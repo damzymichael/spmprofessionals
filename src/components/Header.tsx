@@ -103,7 +103,7 @@ export function Header() {
                 onMouseEnter={() => setOpenMenu(item.label)}
                 onMouseLeave={() => setOpenMenu(null)}
               >
-                <div className="flex items-center">
+                <div className="group/nav flex items-center">
                   <Link
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
@@ -130,7 +130,10 @@ export function Header() {
                   >
                     <Icon
                       name="expand_more"
-                      className={cn('text-[16px] transition-transform', open && 'rotate-180')}
+                      className={cn(
+                        'text-[16px] transition-[transform,color] group-hover/nav:text-spm-tangerine',
+                        open && 'rotate-180 text-spm-tangerine',
+                      )}
                     />
                   </button>
                 </div>

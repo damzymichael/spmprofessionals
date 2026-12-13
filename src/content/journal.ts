@@ -15,12 +15,27 @@ export type JournalPage = {
 export const journalTitle = 'SPM Journal of Applied Research and Development (SPM-JARD)'
 
 export const publicationInfo = [
-  { label: 'Publisher', value: '[Confirm legal/publishing entity]' },
-  { label: 'ISSN / eISSN', value: '[Insert only after verification]' },
-  { label: 'Publication frequency', value: '[Confirm]' },
-  { label: 'Language(s)', value: '[Confirm]' },
-  { label: 'Access model', value: '[Confirm open access or subscription arrangements]' },
-  { label: 'Journal website / contact', value: '[Confirm]' },
+  { label: 'Publisher', value: 'SPM Professionals, Abuja, Nigeria.' },
+  {
+    label: 'ISSN / eISSN',
+    value: 'To be obtained and verified through the International ISSN Centre. No ISSN or eISSN will be displayed until formally assigned.',
+  },
+  { label: 'Publication frequency', value: 'Biannual (two issues per year).' },
+  { label: 'Language(s)', value: 'English.' },
+  {
+    label: 'Access model',
+    value:
+      "Open Access. Published articles are available online to researchers, academics, policymakers and other readers. Publication charges, licensing and copyright arrangements are governed by the journal's official policies.",
+  },
+  {
+    label: 'Journal website / contact',
+    value: [
+      "Publisher's website: https://spmjard.com",
+      'Journal platform: Open Journal Systems (OJS) – portal to be established.',
+      'Email: spmprofessionals.abj@gmail.com',
+      'Institutional contact: Hello@spmproffessionals.org',
+    ].join('\n'),
+  },
 ]
 
 export const journalPages: JournalPage[] = [
