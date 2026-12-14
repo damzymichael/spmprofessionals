@@ -63,15 +63,15 @@ export default function HomePage() {
       >
         <HeroVideo />
         <div
-          className="absolute inset-0 bg-linear-to-b from-black/70 via-black/55 to-black/80 pointer-events-none"
+          className="absolute inset-0 bg-linear-to-b from-black/80 via-black/65 to-black/85 pointer-events-none"
           aria-hidden="true"
         />
         <div className="relative z-10 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-section flex-1 flex items-center justify-center">
-          <div className="w-full max-w-3xl mx-auto flex flex-col items-center text-center gap-gutter-md lg:gap-gutter-lg">
-            <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-midnight-navy text-balance">
+          <div className="w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-gutter-md lg:gap-gutter-lg">
+            <h1 className="font-display font-bold text-[36px] leading-[42px] sm:text-[46px] sm:leading-[52px] lg:text-[56px] lg:leading-[62px] tracking-[-0.5px] text-on-midnight-navy text-balance">
               {site.tagline}
             </h1>
-            <p className="font-standfirst text-body-md lg:text-standfirst text-on-midnight-navy/90 max-w-2xl text-pretty">
+            <p className="font-standfirst text-[17px] leading-[26px] lg:text-[22px] lg:leading-[33px] text-on-midnight-navy/90 max-w-3xl text-pretty">
               SPM Professionals delivers evidence-based economic research, policy advisory and
               development solutions to support better decisions, stronger institutions and
               sustainable outcomes. We combine analytical expertise, practical experience and
