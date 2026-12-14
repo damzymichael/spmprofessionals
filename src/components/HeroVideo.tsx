@@ -5,7 +5,12 @@ import { useEffect, useState } from 'react'
 
 import { Icon } from './ui'
 
-const slides = ['/images/hero_section/hero_2.png', '/images/hero_section/hero_3.png', '/images/hero_section/hero_4.png']
+const slides = [
+  '/images/hero_section/spm_professionals_leadership.jpeg',
+  '/images/hero_section/hero_2.png',
+  '/images/hero_section/hero_3.png',
+  '/images/hero_section/hero_4.png',
+]
 
 const INTERVAL_MS = 6000
 const TOGGLE_EVENT = 'hero-slider-toggle'
