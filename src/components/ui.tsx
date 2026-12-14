@@ -411,9 +411,9 @@ export function CtaBand({
   )
 }
 
-export function EmptyState({ title, body }: { title: string; body: ReactNode }) {
+export function EmptyState({ title, body, className }: { title: string; body: ReactNode; className?: string }) {
   return (
-    <div className="bg-soft-tint border border-dashed border-placeholder-border rounded-md p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+    <div className={cn('bg-soft-tint border border-dashed border-placeholder-border rounded-md p-gutter-xl flex flex-col items-center text-center gap-gutter-sm', className)}>
       <Icon name="hourglass_empty" className="text-[32px] text-text-secondary" />
       <h3 className="font-title text-title-lg text-deep-navy">{title}</h3>
       <p className="font-body text-body-md text-text-secondary max-w-prose">{body}</p>

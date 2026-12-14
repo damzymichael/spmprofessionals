@@ -13,6 +13,7 @@ import { Icon, cn } from './ui'
 const ENDPOINTS = {
   contact: process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT,
   newsletter: process.env.NEXT_PUBLIC_NEWSLETTER_FORM_ENDPOINT,
+  careers: process.env.NEXT_PUBLIC_CAREERS_FORM_ENDPOINT,
 }
 
 type Status = 'idle' | 'sending' | 'success' | 'error' | 'unconfigured'
@@ -190,6 +191,79 @@ export function ContactForm({ compact = false, defaultType }: { compact?: boolea
         className="self-start inline-flex items-center gap-gutter-sm min-h-12 px-gutter-xl rounded-sm bg-spm-tangerine text-on-primary font-label text-label-lg hover:bg-tangerine-ember disabled:opacity-60"
       >
         {status === 'sending' ? 'Sending…' : 'Send enquiry'}
+        <Icon name="send" className="text-[18px]" />
+      </button>
+    </form>
+  )
+}
+
+const GENERAL_APPLICATION = 'General application (no specific vacancy)'
+
+export function CareerApplicationForm({ position }: { position?: string }) {
+  const { status, errors, submit } = useFormSubmit(ENDPOINTS.careers)
+  const fields = ['name', 'email', 'telephone', 'cv', 'consent']
+  const err = (f: string) => errors[f]
+  const aria = (f: string) => (errors[f] ? { 'aria-invalid': true, 'aria-describedby': `k-${f}-error` } : {})
+
+  const validate = (d: FormData) => {
+    const errs = required(d, fields)
+    const cv = d.get('cv')
+    if (cv instanceof File && cv.size === 0) errs.cv = 'Please attach your CV.'
+    else if (cv instanceof File && cv.size > 5 * 1024 * 1024) errs.cv = 'Files must be 5 MB or smaller.'
+    return errs
+  }
+
+  return (
+    <form noValidate onSubmit={(e) => submit(e, validate)} className="flex flex-col gap-gutter-md" encType="multipart/form-data">
+      <Honeypot />
+      <input type="hidden" name="position" value={position ?? GENERAL_APPLICATION} />
+      <div className="grid gap-gutter-md sm:grid-cols-2">
+        <Field id="k-name" label="Full name" error={err('name')}>
+          <input id="k-name" name="name" type="text" autoComplete="name" className={inputCls} {...aria('name')} />
+        </Field>
+        <Field id="k-email" label="Email" error={err('email')}>
+          <input id="k-email" name="email" type="email" autoComplete="email" className={inputCls} {...aria('email')} />
+        </Field>
+        <Field id="k-telephone" label="Telephone" error={err('telephone')}>
+          <input id="k-telephone" name="telephone" type="tel" autoComplete="tel" className={inputCls} {...aria('telephone')} />
+        </Field>
+        <Field id="k-linkedin" label="LinkedIn or portfolio URL" optional>
+          <input id="k-linkedin" name="linkedin" type="url" className={inputCls} />
+        </Field>
+        <Field id="k-area" label="Area of interest" optional>
+          <input id="k-area" name="area_of_interest" type="text" placeholder="e.g. Health economics" className={inputCls} />
+        </Field>
+        <Field id="k-cv" label="CV (PDF or Word, max 5 MB)" error={err('cv')}>
+          <input id="k-cv" name="cv" type="file" accept=".pdf,.doc,.docx" className={cn(inputCls, 'py-2.5 file:mr-3 file:border-0 file:bg-porcelain-slate file:px-3 file:py-1 file:rounded-sm file:font-label')} {...aria('cv')} />
+        </Field>
+        <Field id="k-docs" label="Cover letter or other documents" optional>
+          <input id="k-docs" name="documents" type="file" accept=".pdf,.doc,.docx" className={cn(inputCls, 'py-2.5 file:mr-3 file:border-0 file:bg-porcelain-slate file:px-3 file:py-1 file:rounded-sm file:font-label')} />
+        </Field>
+      </div>
+      <Field id="k-message" label="Tell us about yourself" optional>
+        <textarea id="k-message" name="message" rows={4} className={cn(inputCls, 'min-h-30')} />
+      </Field>
+      <div className="flex flex-col gap-gutter-xs">
+        <label className="flex items-start gap-gutter-sm font-body text-body-sm text-text-secondary">
+          <input name="consent" type="checkbox" value="yes" className="mt-1 w-4 h-4 accent-spm-tangerine" {...aria('consent')} />
+          <span>I consent to SPM Professionals storing my details and documents for recruitment purposes.</span>
+        </label>
+        {err('consent') && (
+          <span id="k-consent-error" className="font-caption text-caption text-status-error">
+            Please confirm consent so we can process your application.
+          </span>
+        )}
+      </div>
+      <StatusMessage
+        status={status}
+        success="Thank you for applying to SPM Professionals. Your application has been received and our recruitment team will be in touch if you are shortlisted."
+      />
+      <button
+        type="submit"
+        disabled={status === 'sending'}
+        className="self-start inline-flex items-center gap-gutter-sm min-h-12 px-gutter-xl rounded-sm bg-spm-tangerine text-on-primary font-label text-label-lg hover:bg-tangerine-ember disabled:opacity-60"
+      >
+        {status === 'sending' ? 'Submitting…' : 'Submit application'}
         <Icon name="send" className="text-[18px]" />
       </button>
     </form>

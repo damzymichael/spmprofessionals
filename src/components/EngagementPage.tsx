@@ -21,9 +21,9 @@ export function EngagementPage({
   return (
     <>
       <PageHero
-        eyebrow="Knowledge & Engagement"
+        eyebrow="Journal"
         title={title}
-        crumbs={[{ label: 'Knowledge & Engagement' }, { label: title }]}
+        crumbs={[{ label: 'Journal', href: '/journal' }, { label: title }]}
         standfirst={standfirst}
       />
       <Section>

@@ -40,7 +40,7 @@ export default async function InsightCategoryPage({ params }: Props) {
                   className={cn(
                     'inline-flex items-center min-h-[40px] px-gutter-md rounded-full border font-label text-label-sm',
                     x.slug === c.slug
-                      ? 'bg-black text-white border-black'
+                      ? 'bg-spm-tangerine text-white border-spm-tangerine'
                       : 'bg-surface text-text-primary border-border-subtle hover:border-spm-tangerine hover:text-spm-tangerine',
                   )}
                 >
@@ -58,6 +58,7 @@ export default async function InsightCategoryPage({ params }: Props) {
           </div>
         ) : (
           <EmptyState
+            className="py-16 lg:py-24"
             title={`No ${c.title.toLowerCase()} published yet`}
             body="New articles in this category will appear here. In the meantime, browse all insights."
           />

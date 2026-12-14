@@ -2,10 +2,11 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
 import { mainNav } from '@/content/site'
+import { SearchDialog } from './SearchDialog'
 import { Icon, cn } from './ui'
 
 function isActive(pathname: string, href: string) {
@@ -16,7 +17,6 @@ function isActive(pathname: string, href: string) {
 
 export function Header() {
   const pathname = usePathname()
-  const router = useRouter()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [openMenu, setOpenMenu] = useState<string | null>(null)
@@ -267,48 +267,7 @@ export function Header() {
         </nav>
       )}
 
-      {searchOpen && (
-        <div
-          id="header-search-panel"
-          className="bg-surface text-text-primary border-t border-border-subtle"
-        >
-          <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-md">
-            <form
-              role="search"
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md"
-              onSubmit={(e) => {
-                e.preventDefault()
-                const q = new FormData(e.currentTarget).get('q')?.toString() ?? ''
-                router.push(`/search?q=${encodeURIComponent(q)}`)
-              }}
-            >
-              <label htmlFor="global-search-input" className="sr-only">
-                Search
-              </label>
-              <div className="relative flex-1 flex items-center">
-                <Icon
-                  name="search"
-                  className="text-[20px] text-text-secondary absolute left-3 pointer-events-none"
-                />
-                <input
-                  id="global-search-input"
-                  name="q"
-                  type="search"
-                  autoFocus
-                  placeholder="Search research, reports, insights, projects and pages…"
-                  className="w-full min-h-11 pl-10 pr-gutter-md py-gutter-sm rounded-sm bg-soft-tint border border-border-subtle text-body-md text-text-primary placeholder:text-text-secondary focus:border-deep-navy focus:outline-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="min-h-11 px-gutter-lg rounded-sm bg-midnight-navy text-on-secondary font-label text-label-md hover:bg-mid-navy"
-              >
-                Search
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
+      {searchOpen && <SearchDialog onClose={() => setSearchOpen(false)} />}
     </header>
   )
 }

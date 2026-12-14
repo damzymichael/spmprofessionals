@@ -40,7 +40,7 @@ export default function InsightPage() {
             <li>
               <span
                 aria-current="page"
-                className="inline-flex items-center min-h-10 px-gutter-md rounded-full bg-black text-white border border-black font-label text-label-sm"
+                className="inline-flex items-center min-h-10 px-gutter-md rounded-full bg-spm-tangerine text-white border border-spm-tangerine font-label text-label-sm"
               >
                 All
               </span>

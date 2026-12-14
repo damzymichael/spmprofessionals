@@ -11,6 +11,12 @@ export const searchIndex: SearchEntry[] = [
     type: 'Page',
     excerpt: 'Who we are, vision, mission and values, leadership team and institutional partnerships.',
   },
+  {
+    title: 'Careers',
+    href: '/about/careers',
+    type: 'Page',
+    excerpt: 'Jobs, internships, fellowships, consultancy and volunteer opportunities at SPM Professionals.',
+  },
   { title: 'Contact', href: '/contact', type: 'Page', excerpt: 'Contact SPM Professionals to discuss a project or enquiry.' },
   { title: 'Services', href: '/services', type: 'Page', excerpt: 'Research, advisory and development services.' },
   ...services.map((s) => ({
@@ -47,8 +53,8 @@ export const searchIndex: SearchEntry[] = [
     excerpt: 'SPM Journal of Applied Research and Development — aims, scope and publication information.',
   },
   ...journalPages.map((p) => ({ title: `${p.title} — SPM-JARD`, href: `/journal/${p.slug}`, type: 'Journal', excerpt: p.standfirst })),
-  { title: 'Paul Alaje Colloquium', href: '/colloquium', type: 'Knowledge & Engagement', excerpt: 'Colloquium editions, programmes and proceedings.' },
-  { title: 'SPM-Academy', href: '/academy', type: 'Knowledge & Engagement', excerpt: 'Learning programmes, trainers and registration.' },
+  { title: 'Paul Alaje Colloquium', href: '/colloquium', type: 'Journal', excerpt: 'Colloquium editions, programmes and proceedings.' },
+  { title: 'SPM-Academy', href: '/academy', type: 'Journal', excerpt: 'Learning programmes, trainers and registration.' },
   { title: 'Insights', href: '/insight', type: 'Insight', excerpt: 'Analysis, commentary and the SPM newsletter.' },
   ...insightCategories.map((c) => ({ title: c.title, href: `/insight/${c.slug}`, type: 'Insight', excerpt: c.description })),
   { title: 'Track Record', href: '/track-record', type: 'Page', excerpt: 'Experience, projects, case studies and impact.' },
