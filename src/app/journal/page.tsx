@@ -15,9 +15,9 @@ export default function JournalPage() {
   return (
     <>
       <PageHero
-        eyebrow="Knowledge & Engagement · SPM Journal"
+        eyebrow="Journal"
         title="SPM Journal of Applied Research and Development (SPM-JARD)"
-        crumbs={[{ label: 'Knowledge & Engagement' }, { label: 'SPM Journal' }]}
+        crumbs={[{ label: 'Journal', href: '/journal' }, { label: 'SPM Journal' }]}
         standfirst="The SPM Journal of Applied Research and Development (SPM-JARD) is intended as a scholarly platform for research that addresses practical and theoretical questions across relevant fields of applied research and development. The journal seeks to encourage rigorous scholarship, interdisciplinary exchange and the dissemination of research that can inform professional practice, policy and development."
       >
         <div className="flex flex-wrap gap-gutter-md pt-gutter-sm">

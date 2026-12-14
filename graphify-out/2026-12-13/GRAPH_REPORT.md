@@ -1,12 +1,12 @@
 # Graph Report - spm_professionals  (2026-12-13)
 
 ## Corpus Check
-- 78 files · ~131,774 words
+- 78 files · ~131,768 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 4, .example 1, .csv 1)
 
 ## Summary
-- 549 nodes · 1121 edges · 33 communities (31 shown, 2 thin omitted)
+- 549 nodes · 1119 edges · 33 communities (31 shown, 2 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 65 edges (avg confidence: 0.88)
 - Token cost: 433,794 input · 0 output
 
@@ -227,11 +227,11 @@ Nodes (3): Payload globals (site-settings, header, footer, homepage, enquiry-rou
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `CollectionPage` to `Icon`, `[section]/page.tsx`, `[category]/[slug]/page.tsx`, `react`, `layout.tsx`, `EngagementPage.tsx`, `indices/[slug]/page.tsx`, `contact/page.tsx`, `services/[slug]/page.tsx`, `package.json`?**
-  _High betweenness centrality (0.099) - this node is a cross-community bridge._
+  _High betweenness centrality (0.100) - this node is a cross-community bridge._
 - **What connects `Author byline section`, `Related content section`, `Sources & references section` to the rest of the system?**
   _85 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Icon` be split into smaller, more focused modules?**
-  _Cohesion score 0.08778467908902692 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08853118712273642 - nodes in this community are weakly interconnected._
 - **Why does `Icon()` connect `Icon` to `Forms.tsx`, `[section]/page.tsx`, `[category]/[slug]/page.tsx`, `react`, `layout.tsx`, `CollectionPage`, `indices/[slug]/page.tsx`, `contact/page.tsx`, `services/[slug]/page.tsx`?**
   _High betweenness centrality (0.024) - this node is a cross-community bridge._
 - **Should `Priority 3 — Research, journal and programmes` be split into smaller, more focused modules?**

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { ContactForm } from '@/components/Forms'
-import { Icon, PageHero, Placeholder } from '@/components/ui'
+import { Icon, PageHero } from '@/components/ui'
 import { site } from '@/content/site'
 
 export const metadata: Metadata = {
@@ -10,9 +10,35 @@ export const metadata: Metadata = {
     'Contact SPM Professionals to discuss a project, request information about our research or learn more about working with SPM.',
 }
 
-const details = [
-  { icon: 'mail', label: 'Email', value: site.contact.email },
-  { icon: 'call', label: 'Telephone', value: site.contact.telephone },
+const linkClass = 'hover:text-spm-tangerine underline-offset-2 hover:underline'
+
+const toTel = (n: string) => `tel:+234${n.replace(/^0/, '')}`
+
+const mapQuery = encodeURIComponent(site.contact.address + ', Nigeria')
+
+const details: { icon: string; label: string; value: React.ReactNode }[] = [
+  {
+    icon: 'mail',
+    label: 'Email',
+    value: (
+      <a href={`mailto:${site.contact.email}`} className={linkClass}>
+        {site.contact.email}
+      </a>
+    ),
+  },
+  {
+    icon: 'call',
+    label: 'Telephone',
+    value: (
+      <span className="flex flex-col">
+        {site.contact.phones.map((n) => (
+          <a key={n} href={toTel(n)} className={linkClass}>
+            {n}
+          </a>
+        ))}
+      </span>
+    ),
+  },
   { icon: 'location_on', label: 'Office', value: site.contact.address },
   { icon: 'schedule', label: 'Business hours', value: site.contact.hours },
 ]
@@ -46,9 +72,16 @@ export default function ContactPage() {
                 ))}
               </dl>
             </div>
-            <Placeholder icon="map" tall>
-              [Map embed of the verified office location]
-            </Placeholder>
+            <div className="border border-border-subtle rounded-md overflow-hidden aspect-[4/3]">
+              <iframe
+                title="SPM Professionals office location"
+                src={`https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`}
+                className="w-full h-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
           </aside>
         </div>
       </section>

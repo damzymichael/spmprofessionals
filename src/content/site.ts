@@ -13,11 +13,12 @@ export const site = {
   footerCopy:
     'SPM Professionals is a multidisciplinary research, advisory and development organisation providing economic intelligence, applied research, policy advisory and capacity-development solutions. We work to support informed decisions, stronger institutions and sustainable outcomes.',
   contact: {
-    email: '[Confirm official email address]',
+    email: 'hello@spmprofessionals.org',
     advisoryEmail: '[Confirm advisory & policy email address]',
-    telephone: '[Confirm official telephone number]',
-    address: '[Confirm complete office address]',
-    hours: '[Confirm days and hours]',
+    telephone: '07079296729, 09167823338',
+    phones: ['07079296729', '09167823338'],
+    address: '11B, Biskra Street, Abacha Estate, Wuse Zone 4, Abuja',
+    hours: '9am – 5:30pm, Mondays – Fridays',
   },
   social: '[Social media links]',
   /** Real profile URLs to be supplied by SPM. */
@@ -444,7 +445,7 @@ export type TrackSection = {
 export const trackRecordSections: TrackSection[] = [
   {
     slug: 'projects',
-    title: 'Completed & Ongoing Projects',
+    title: 'Projects',
     icon: 'work_history',
     intro:
       "Explore selected completed and ongoing assignments across research, advisory and development practice. Each profile explains the context, objectives, SPM's role and the outputs or outcomes that can be publicly shared.",
@@ -540,6 +541,7 @@ export const mainNav: NavItem[] = [
       { label: 'Vision, Mission & Values', href: '/about#vision-mission' },
       { label: 'Leadership Team', href: '/about#leadership-team' },
       { label: 'Institutional Partnerships', href: '/about#institutional-partnerships' },
+      { label: 'Careers', href: '/about/careers' },
     ],
   },
   {
@@ -557,7 +559,7 @@ export const mainNav: NavItem[] = [
     ],
   },
   {
-    label: 'Knowledge & Engagement',
+    label: 'Journal',
     href: '/journal',
     children: [
       { label: 'SPM Journal', href: '/journal' },
@@ -595,5 +597,6 @@ export const footerLinks: NavLink[] = [
   { label: 'SPM-Academy', href: '/academy' },
   { label: 'Insights', href: '/insight' },
   { label: 'Track Record', href: '/track-record' },
+  { label: 'Careers', href: '/about/careers' },
   { label: 'Contact', href: '/contact' },
 ]
