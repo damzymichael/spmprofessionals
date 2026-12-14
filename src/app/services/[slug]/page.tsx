@@ -100,12 +100,12 @@ export default async function ServicePage({ params }: Props) {
               <span className="font-label text-label-sm uppercase tracking-wider text-text-secondary">
                 On this page
               </span>
-              <ul className="flex flex-wrap lg:flex-col gap-gutter-xs lg:border-l lg:border-border-subtle">
+              <ul className="flex flex-wrap lg:flex-col gap-gutter-sm lg:gap-gutter-xs lg:border-l lg:border-border-subtle">
                 {sections.map((s) => (
                   <li key={s.id}>
                     <a
                       href={`#${s.id}`}
-                      className="block px-gutter-sm lg:px-gutter-md py-gutter-xs rounded-sm lg:rounded-none bg-porcelain-slate lg:bg-transparent font-body text-body-sm text-text-secondary hover:text-spm-tangerine"
+                      className="block px-gutter-md py-gutter-xs rounded-full lg:rounded-none border lg:border-0 lg:-ml-px lg:border-l-2 border-border-subtle lg:border-transparent bg-porcelain-slate lg:bg-transparent font-body text-body-md text-deep-navy lg:text-text-secondary transition-colors hover:text-spm-tangerine hover:border-spm-tangerine"
                     >
                       {s.label}
                     </a>
