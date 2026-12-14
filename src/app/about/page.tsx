@@ -14,6 +14,8 @@ import {
   Trophy,
 } from 'lucide-react'
 
+import { FaLinkedin } from 'react-icons/fa6'
+
 import { CtaBand, Icon, PageHero, Placeholder, Section, SectionHeading } from '@/components/ui'
 import { partnerLabels } from '@/content/site'
 
@@ -36,6 +38,7 @@ const valueIcons: Record<string, LucideIcon> = {
 const leadership = [
   {
     name: 'Dr. Paul Alaje',
+    linkedin: 'https://www.linkedin.com/in/paulalaje',
     title: 'Chief Economist and Partner',
     image: '/images/leadership/dr_paul_alaje.png',
     expertise: ['Macroeconomics', 'Fiscal & monetary policy', 'Public finance', 'Investment & taxation'],
@@ -48,6 +51,7 @@ const leadership = [
   },
   {
     name: 'Daniel Osaze',
+    linkedin: 'https://www.linkedin.com/in/daniel-osaze-757903120',
     title: 'Head of Research',
     image: '/images/leadership/daniel_osaze.jpeg',
     expertise: ['Health economics', 'Macroeconomic research', 'Applied econometrics', 'Data analysis'],
@@ -59,6 +63,7 @@ const leadership = [
   },
   {
     name: 'Babatunde Olamide Olaoluwa',
+    linkedin: 'https://www.linkedin.com/in/babatunde-olamide-olaoluwa-924285267/',
     title: 'Head of Development',
     image: '/images/leadership/babatunde_olamide.jpeg',
     expertise: ['Development economics', 'Applied econometrics', 'Policy analysis', 'Forecasting'],
@@ -70,6 +75,7 @@ const leadership = [
   },
   {
     name: 'Olayinka Abimbola',
+    linkedin: 'https://www.linkedin.com/in/abimbola-olayinka-6aa4a637b',
     title: 'Data Analyst | Research Associate',
     image: '/images/leadership/olayinka_abimbola.png',
     expertise: ['Power BI', 'SQL', 'Python', 'GIS', 'Reporting'],
@@ -225,7 +231,7 @@ export default function AboutPage() {
           title="Leadership team"
           intro="Our leadership team brings together professional experience and specialist perspectives across research, economics, finance, policy, data and organisational development. The team provides strategic direction, technical oversight and leadership for the delivery of SPM's programmes and assignments."
         />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
           {leadership.map((m) => (
             <article
               key={m.name}
@@ -242,7 +248,18 @@ export default function AboutPage() {
               </div>
               <div className="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
                 <div className="flex flex-col gap-1">
-                  <h3 className="font-title text-title-lg text-text-primary">{m.name}</h3>
+                  <div className="flex items-start justify-between gap-gutter-sm">
+                    <h3 className="font-title text-title-lg text-text-primary">{m.name}</h3>
+                    <a
+                      href={m.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${m.name} on LinkedIn (opens in a new tab)`}
+                      className="shrink-0 inline-flex items-center justify-center w-9 h-9 -mt-1 rounded-sm text-[#0A66C2] hover:bg-tangerine-glow transition-colors"
+                    >
+                      <FaLinkedin className="w-5 h-5" aria-hidden="true" />
+                    </a>
+                  </div>
                   <span className="font-label text-label-sm uppercase tracking-wider text-spm-tangerine">
                     {m.title}
                   </span>

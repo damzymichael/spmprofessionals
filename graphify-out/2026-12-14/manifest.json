@@ -240,9 +240,9 @@
     "semantic_hash": ""
   },
   "src/app/journal/page.tsx": {
-    "mtime": 1797124435.0085697,
-    "seen": 1797124444.3755698,
-    "ast_hash": "d7716aadc6811e13240565cbafdb7782",
+    "mtime": 1797232083.0745556,
+    "seen": 1797232102.3424406,
+    "ast_hash": "6a0ad9842b74d168e0b5484341867b51",
     "semantic_hash": ""
   },
   "src/app/layout.tsx": {
@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "src/app/services/[slug]/page.tsx": {
-    "mtime": 1796736184.9905658,
-    "seen": 1796794457.939198,
-    "ast_hash": "b86ade096f18c36310e7ba773458bb1f",
+    "mtime": 1797230642.6993437,
+    "seen": 1797230676.424122,
+    "ast_hash": "ba5a5c34690edbc8d117c73bc6191f3d",
     "semantic_hash": ""
   },
   "src/app/services/page.tsx": {
@@ -354,9 +354,9 @@
     "semantic_hash": ""
   },
   "src/components/EngagementPage.tsx": {
-    "mtime": 1797051193.9262662,
-    "seen": 1797051906.860597,
-    "ast_hash": "d73e0979c7ef44a77224c1b8edaed49f",
+    "mtime": 1797232083.2692187,
+    "seen": 1797232102.342504,
+    "ast_hash": "de1c843f4938f687fab25442e321988c",
     "semantic_hash": ""
   },
   "src/components/Footer.tsx": {
@@ -396,15 +396,15 @@
     "semantic_hash": ""
   },
   "src/content/searchIndex.ts": {
-    "mtime": 1797229203.9525628,
-    "seen": 1797229254.4895186,
-    "ast_hash": "fdfac1fe005bc3e6f9452b26c03289e0",
+    "mtime": 1797232083.5276031,
+    "seen": 1797232102.342569,
+    "ast_hash": "365e05e9f555011a5473c5bb3c653928",
     "semantic_hash": ""
   },
   "src/content/site.ts": {
-    "mtime": 1797227002.4592495,
-    "seen": 1797227233.5254073,
-    "ast_hash": "e9daa0df3980a12f17a7c9b29a8247f9",
+    "mtime": 1797232082.9350307,
+    "seen": 1797232102.3425784,
+    "ast_hash": "57e7aa1c0d80e4694353e94f3c959a79",
     "semantic_hash": ""
   },
   "docs/INFORMATION_NEEDED_FROM_SPM.md": {
@@ -828,9 +828,15 @@
     "semantic_hash": ""
   },
   "src/components/SearchDialog.tsx": {
-    "mtime": 1797229150.3957193,
-    "seen": 1797229254.4894278,
-    "ast_hash": "baebb7aae077534953c3a25dd9efaf56",
+    "mtime": 1797229909.4342282,
+    "seen": 1797230676.4248192,
+    "ast_hash": "efea3f09c0f8d9d9a6321029d8eea348",
+    "semantic_hash": ""
+  },
+  "src/content/serviceDetails.ts": {
+    "mtime": 1797230610.237388,
+    "seen": 1797230676.4248967,
+    "ast_hash": "08abe6dae690a3e8e35aa018aa5823f7",
     "semantic_hash": ""
   },
   "package-lock.json": {

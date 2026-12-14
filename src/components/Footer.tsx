@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { FaFacebook, FaInstagram, FaXTwitter } from 'react-icons/fa6'
+import { FaFacebook, FaInstagram, FaLinkedin, FaXTwitter } from 'react-icons/fa6'
 
 import { services, site } from '@/content/site'
 import { NewsletterForm } from './Forms'
@@ -14,6 +14,7 @@ const usefulLinks = [
 
 const socials = [
   { label: 'Facebook', href: site.socialLinks.facebook, Icon: FaFacebook },
+  { label: 'LinkedIn', href: site.socialLinks.linkedin, Icon: FaLinkedin },
   { label: 'X', href: site.socialLinks.x, Icon: FaXTwitter },
   { label: 'Instagram', href: site.socialLinks.instagram, Icon: FaInstagram },
 ]

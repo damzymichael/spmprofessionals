@@ -99,9 +99,9 @@ export default async function JournalSubPage({ params }: Props) {
           <nav aria-label="Journal sections" className="lg:col-span-3">
             <div className="lg:sticky lg:top-28 flex flex-col gap-gutter-sm">
               <span className="font-label text-label-sm uppercase tracking-wider text-text-secondary">SPM-JARD</span>
-              <ul className="flex flex-wrap lg:flex-col gap-gutter-xs lg:border-l lg:border-border-subtle">
+              <ul className="flex flex-wrap lg:flex-col gap-gutter-sm lg:gap-gutter-xs lg:border-l lg:border-border-subtle">
                 <li>
-                  <Link href="/journal" className="block px-gutter-sm lg:px-gutter-md py-gutter-xs font-body text-body-sm text-text-secondary hover:text-spm-tangerine">
+                  <Link href="/journal" className="block px-gutter-md py-gutter-xs rounded-full lg:rounded-none border lg:border-0 border-border-subtle bg-porcelain-slate lg:bg-transparent font-body text-body-md text-deep-navy lg:text-text-secondary hover:text-spm-tangerine hover:border-spm-tangerine">
                     About SPM-JARD
                   </Link>
                 </li>
@@ -111,8 +111,10 @@ export default async function JournalSubPage({ params }: Props) {
                       href={`/journal/${p.slug}`}
                       aria-current={p.slug === slug ? 'page' : undefined}
                       className={cn(
-                        'block px-gutter-sm lg:px-gutter-md py-gutter-xs font-body text-body-sm hover:text-spm-tangerine lg:-ml-px lg:border-l-2',
-                        p.slug === slug ? 'text-deep-navy font-bold lg:border-spm-tangerine' : 'text-text-secondary lg:border-transparent',
+                        'block px-gutter-md py-gutter-xs rounded-full lg:rounded-none border lg:border-0 lg:-ml-px lg:border-l-2 font-body text-body-md transition-colors',
+                        p.slug === slug
+                          ? 'bg-spm-tangerine text-white border-spm-tangerine lg:bg-transparent lg:text-deep-navy lg:font-bold'
+                          : 'bg-porcelain-slate border-border-subtle text-deep-navy lg:bg-transparent lg:text-text-secondary lg:border-transparent hover:text-spm-tangerine hover:border-spm-tangerine',
                       )}
                     >
                       {p.title}

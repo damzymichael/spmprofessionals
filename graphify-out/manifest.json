@@ -83,42 +83,6 @@
     "ast_hash": "24cb58804e629908a5c784f1e1f574e1",
     "semantic_hash": ""
   },
-  "docs/ANTIGRAVITY_BUILD_PROMPT.md": {
-    "mtime": 1796735387.5957348,
-    "seen": 1796794457.9415317,
-    "ast_hash": "6f8f41ed6fcf1b698819c2436fefab9c",
-    "semantic_hash": "6f8f41ed6fcf1b698819c2436fefab9c"
-  },
-  "docs/ASSUMPTIONS.md": {
-    "mtime": 1796735387.366066,
-    "seen": 1796794457.941548,
-    "ast_hash": "35060661c8727c8f3ce33ce54a08d26f",
-    "semantic_hash": "35060661c8727c8f3ce33ce54a08d26f"
-  },
-  "docs/BUILD_PLAN.md": {
-    "mtime": 1796735387.1190276,
-    "seen": 1796794457.9416811,
-    "ast_hash": "72eb0bc8bf2b6d1b5abd257a6d12a88e",
-    "semantic_hash": "72eb0bc8bf2b6d1b5abd257a6d12a88e"
-  },
-  "docs/BUILD_PROGRESS.md": {
-    "mtime": 1796614479.9520526,
-    "seen": 1796734679.898598,
-    "ast_hash": "e3dc4871d39f84029423ef18b1a557a2",
-    "semantic_hash": "e3dc4871d39f84029423ef18b1a557a2"
-  },
-  "docs/CHECKLIST_TRACKER.md": {
-    "mtime": 1796614479.9020581,
-    "seen": 1796734679.898598,
-    "ast_hash": "decbdee9a2ff6d3c5dfbb9ef810c726e",
-    "semantic_hash": "decbdee9a2ff6d3c5dfbb9ef810c726e"
-  },
-  "docs/CONTENT_NEEDED_FROM_SPM.md": {
-    "mtime": 1796625477.4288387,
-    "seen": 1796734679.898598,
-    "ast_hash": "dfe44aaaf6055e76d9bb1dff768c7b49",
-    "semantic_hash": "dfe44aaaf6055e76d9bb1dff768c7b49"
-  },
   "docs/OPERATIONS.md": {
     "mtime": 1796625476.9442937,
     "seen": 1796734679.898598,
@@ -148,12 +112,6 @@
     "seen": 1796734679.898598,
     "ast_hash": "a170d943ca1e52e2e3d8082e9c2daee0",
     "semantic_hash": "a170d943ca1e52e2e3d8082e9c2daee0"
-  },
-  "docs/SPM_Website_Admin_Guide.md": {
-    "mtime": 1796613535.6286104,
-    "seen": 1796734679.898598,
-    "ast_hash": "888baf38c5b4f87d51fe424e3eaafcb6",
-    "semantic_hash": "888baf38c5b4f87d51fe424e3eaafcb6"
   },
   "docs/SPM_Website_Remaining_Work_Checklist.md": {
     "mtime": 1796613522.8245554,
@@ -186,9 +144,9 @@
     "semantic_hash": "8ced4309ca78d5aebb7c51282fc8d91f"
   },
   "src/app/about/page.tsx": {
-    "mtime": 1797125066.3434937,
-    "seen": 1797125082.0507882,
-    "ast_hash": "fe1ec2bb71400be57a1aa43b44bea174",
+    "mtime": 1797259787.2445703,
+    "seen": 1797259825.6881979,
+    "ast_hash": "68a47d806f4959cbaeb19a586b0efcee",
     "semantic_hash": ""
   },
   "src/app/academy/page.tsx": {
@@ -234,15 +192,15 @@
     "semantic_hash": ""
   },
   "src/app/journal/[slug]/page.tsx": {
-    "mtime": 1796736273.7782629,
-    "seen": 1796794457.9391077,
-    "ast_hash": "52caad4054ded3d9fc05a60eadf9f525",
+    "mtime": 1797259787.2575905,
+    "seen": 1797259825.688252,
+    "ast_hash": "62defeb30ce200d4790554f48abb1ea0",
     "semantic_hash": ""
   },
   "src/app/journal/page.tsx": {
-    "mtime": 1797232083.0745556,
-    "seen": 1797232102.3424406,
-    "ast_hash": "6a0ad9842b74d168e0b5484341867b51",
+    "mtime": 1797259787.2555914,
+    "seen": 1797259825.6882577,
+    "ast_hash": "f3942e3ee1ce59a517847399226c72b7",
     "semantic_hash": ""
   },
   "src/app/layout.tsx": {
@@ -258,9 +216,9 @@
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1797083538.691852,
-    "seen": 1797083874.24886,
-    "ast_hash": "6919c065afaf20196c46f464879d0bd7",
+    "mtime": 1797234172.925689,
+    "seen": 1797259825.6882763,
+    "ast_hash": "1ff291c13f7e6240915d530de32846fc",
     "semantic_hash": ""
   },
   "src/app/privacy/page.tsx": {
@@ -360,9 +318,9 @@
     "semantic_hash": ""
   },
   "src/components/Footer.tsx": {
-    "mtime": 1797084779.2505765,
-    "seen": 1797124444.375624,
-    "ast_hash": "481055d94b29829e1a44eb3dd7decfdc",
+    "mtime": 1797259787.2515895,
+    "seen": 1797259825.688398,
+    "ast_hash": "3b9dd843a099aa3bccc422cad8472cd7",
     "semantic_hash": ""
   },
   "src/components/Forms.tsx": {
@@ -372,15 +330,15 @@
     "semantic_hash": ""
   },
   "src/components/Header.tsx": {
-    "mtime": 1797229203.9455492,
-    "seen": 1797229254.489321,
-    "ast_hash": "c36c60a6b4fc86a344b180de7d9837a7",
+    "mtime": 1797259787.2535937,
+    "seen": 1797259825.6884072,
+    "ast_hash": "cea9f256981c088e303b64646cec27a6",
     "semantic_hash": ""
   },
   "src/components/HeroVideo.tsx": {
-    "mtime": 1797125569.7644475,
-    "seen": 1797125602.7838435,
-    "ast_hash": "bdbbecf9e23c13c8e22a4b7a252922aa",
+    "mtime": 1797234017.54637,
+    "seen": 1797259825.688411,
+    "ast_hash": "9bf34961ed9030fd27e3e6ce3947b09c",
     "semantic_hash": ""
   },
   "src/components/ui.tsx": {
@@ -402,15 +360,9 @@
     "semantic_hash": ""
   },
   "src/content/site.ts": {
-    "mtime": 1797232082.9350307,
-    "seen": 1797232102.3425784,
-    "ast_hash": "57e7aa1c0d80e4694353e94f3c959a79",
-    "semantic_hash": ""
-  },
-  "docs/INFORMATION_NEEDED_FROM_SPM.md": {
-    "mtime": 1796794448.8719773,
-    "seen": 1796794457.941727,
-    "ast_hash": "90494346f2c43b68788a4a9112220d87",
+    "mtime": 1797259787.2465708,
+    "seen": 1797259825.6885035,
+    "ast_hash": "68117a46a58c8f493895ccc8efeaa8a1",
     "semantic_hash": ""
   },
   "prototype/404.html": {
@@ -797,18 +749,6 @@
     "ast_hash": "82b9681a763b7aebb2c825a439721f5d",
     "semantic_hash": ""
   },
-  "public/images/hero_section/christmas_carol.jpeg": {
-    "mtime": 1797153800.2377508,
-    "seen": 1797198683.8840623,
-    "ast_hash": "8ff6d2d1a39dfa53c04fe610a6584dd1",
-    "semantic_hash": ""
-  },
-  "public/images/hero_section/youth_variety_sunday.jpeg": {
-    "mtime": 1797153771.6119304,
-    "seen": 1797198683.8840806,
-    "ast_hash": "b44cb99d0d1366b26ad76448db9b245e",
-    "semantic_hash": ""
-  },
   "src/app/about/careers/page.tsx": {
     "mtime": 1797227757.498317,
     "seen": 1797227816.0920448,
@@ -837,6 +777,12 @@
     "mtime": 1797230610.237388,
     "seen": 1797230676.4248967,
     "ast_hash": "08abe6dae690a3e8e35aa018aa5823f7",
+    "semantic_hash": ""
+  },
+  "public/images/hero_section/spm_professionals_leadership.jpeg": {
+    "mtime": 1797233881.175053,
+    "seen": 1797259825.6887105,
+    "ast_hash": "efa51d1b236c0d870dd2b3663e547c7b",
     "semantic_hash": ""
   },
   "package-lock.json": {
