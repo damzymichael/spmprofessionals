@@ -32,6 +32,16 @@ export function Header() {
     setSearchOpen(false)
   }
 
+  // Lock page scroll while the mobile menu is open.
+  useEffect(() => {
+    if (!mobileOpen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [mobileOpen])
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -199,6 +209,13 @@ export function Header() {
       </div>
 
       {mobileOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setMobileOpen(false)}
+          className="xl:hidden fixed inset-0 -z-10 bg-black/50"
+        />
+      )}
+      {mobileOpen && (
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
@@ -213,6 +230,7 @@ export function Header() {
                   <div className="flex items-center justify-between">
                     <Link
                       href={item.href}
+                      onClick={() => setMobileOpen(false)}
                       className={cn(
                         'flex-1 flex items-center min-h-11 uppercase',
                         active && 'text-spm-tangerine',
@@ -244,7 +262,8 @@ export function Header() {
                         <li key={child.href + child.label}>
                           <Link
                             href={child.href}
-                            className="flex items-center min-h-10 font-body text-body-sm text-text-secondary hover:text-spm-tangerine, hover:underline"
+                            onClick={() => setMobileOpen(false)}
+                            className="flex items-center min-h-10 font-body text-body-sm text-text-secondary hover:text-spm-tangerine hover:underline"
                           >
                             {child.label}
                           </Link>
@@ -258,6 +277,7 @@ export function Header() {
             <li className="sm:hidden pt-gutter-sm">
               <Link
                 href="/contact"
+                onClick={() => setMobileOpen(false)}
                 className="flex items-center justify-center min-h-11 rounded-sm bg-spm-tangerine text-on-primary"
               >
                 Contact

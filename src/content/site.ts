@@ -23,7 +23,8 @@ export const site = {
   social: '[Social media links]',
   /** Real profile URLs to be supplied by SPM. */
   socialLinks: {
-    facebook: '#',
+    facebook: 'https://www.facebook.com/share/1BBPiowsx5/',
+    linkedin: 'https://www.linkedin.com/company/spmprofessionals/',
     x: '#',
     instagram: '#',
   },

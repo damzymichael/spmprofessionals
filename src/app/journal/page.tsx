@@ -68,9 +68,9 @@ export default function JournalPage() {
               <h2 className="font-headline text-headline-sm text-deep-navy">Publication information</h2>
               <dl className="flex flex-col divide-y divide-border-subtle">
                 {publicationInfo.map((p) => (
-                  <div key={p.label} className="py-gutter-sm flex flex-col gap-1">
-                    <dt className="font-label text-label-sm uppercase tracking-wider text-text-secondary">{p.label}</dt>
-                    <dd className="font-body text-body-sm text-text-primary whitespace-pre-line">{p.value}</dd>
+                  <div key={p.label} className="py-gutter-md flex flex-col gap-gutter-xs">
+                    <dt className="font-label text-label-sm font-bold uppercase tracking-wider text-spm-tangerine">{p.label}</dt>
+                    <dd className="font-body text-body-md text-text-secondary whitespace-pre-line break-words">{p.value}</dd>
                   </div>
                 ))}
               </dl>
