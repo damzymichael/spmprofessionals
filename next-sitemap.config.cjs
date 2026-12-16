@@ -8,5 +8,5 @@ const SITE_URL =
 module.exports = {
   siteUrl: SITE_URL,
   generateRobotsTxt: true,
-  exclude: ['/search', '/icon.svg'],
+  exclude: ['/search', '/icon.svg', '/admin', '/admin/*', '/api/*'],
 }
