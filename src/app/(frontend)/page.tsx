@@ -4,14 +4,7 @@ import { InsightCard } from '@/components/InsightCard'
 import { ProjectCard } from '@/components/ProjectCard'
 import { featuredProjects } from '@/content/projects'
 import { insightArticles } from '@/content/insights'
-import {
-  ArrowLink,
-  ButtonLink,
-  CardLink,
-  CtaBand,
-  Section,
-  SectionHeading,
-} from '@/components/ui'
+import { ArrowLink, ButtonLink, CardLink, CtaBand, Section, SectionHeading } from '@/components/ui'
 import { indices, services, site } from '@/content/site'
 import Image from 'next/image'
 import { FaStar } from 'react-icons/fa6'
@@ -68,10 +61,10 @@ export default function HomePage() {
         />
         <div className="relative z-10 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-section flex-1 flex items-center justify-center">
           <div className="w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-gutter-md lg:gap-gutter-lg">
-            <h1 className="font-display font-bold text-[36px] leading-[42px] sm:text-[46px] sm:leading-[52px] lg:text-[56px] lg:leading-[62px] tracking-[-0.5px] text-on-midnight-navy text-balance">
+            <h1 className="font-display font-bold text-[36px] leading-10.5 sm:text-[46px] sm:leading-13 lg:text-[56px] lg:leading-15.5 tracking-[-0.5px] text-on-midnight-navy text-balance">
               {site.tagline}
             </h1>
-            <p className="font-standfirst text-[17px] leading-[26px] lg:text-[22px] lg:leading-[33px] text-on-midnight-navy/90 max-w-3xl text-pretty">
+            <p className="font-standfirst text-[17px] leading-6.5 lg:text-[22px] lg:leading-8.25 text-on-midnight-navy/90 max-w-3xl text-pretty">
               SPM Professionals delivers evidence-based economic research, policy advisory and
               development solutions to support better decisions, stronger institutions and
               sustainable outcomes. We combine analytical expertise, practical experience and
@@ -100,11 +93,12 @@ export default function HomePage() {
             </h2>
             <p className="font-body text-body-md lg:text-body-lg text-text-primary text-pretty">
               We are a multidisciplinary professional organisation working at the intersection of
-              research, economic intelligence, policy and development. SPM Professionals supports
-              governments, institutions, businesses and development organisations with analytical
-              insight, strategic advice and practical solutions. Our work is grounded in
-              understanding the context of each assignment, applying appropriate methods and
-              translating evidence into recommendations that can inform action.
+              research, economic intelligence, policy and development.
+              <br /> SPM Professionals supports governments, institutions, businesses and
+              development organisations with analytical insight, strategic advice and practical
+              solutions. Our work is grounded in understanding the context of each assignment,
+              applying appropriate methods and translating evidence into recommendations that can
+              inform action.
             </p>
             <p className="font-body text-body-md lg:text-body-lg text-text-secondary text-pretty">
               Our approach brings together research, data, professional expertise and capacity
@@ -144,6 +138,7 @@ export default function HomePage() {
               iconClass={s.iconClass}
               title={s.title}
               body={s.summary}
+              hover="dark"
             />
           ))}
         </div>
@@ -234,7 +229,7 @@ export default function HomePage() {
       <Section id="insights" tone="slate">
         <SectionHeading
           title="Latest Insights"
-          intro="Our Insights section presents accessible analysis of economic developments, public policy, industry trends and emerging development issues. Read perspectives from SPM professionals and invited contributors, supported by evidence, data and relevant research."
+          intro="Our Insights section presents accessible analysis of economic developments, public policy, industry trends and emerging development issues. Read perspectives from SPM Professionals and invited contributors, supported by evidence, data and relevant research."
           action={<ArrowLink href="/insight">Read the latest insights</ArrowLink>}
         />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">

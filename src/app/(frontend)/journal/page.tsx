@@ -70,7 +70,7 @@ export default function JournalPage() {
                 {publicationInfo.map((p) => (
                   <div key={p.label} className="py-gutter-md flex flex-col gap-gutter-xs">
                     <dt className="font-label text-label-sm font-bold uppercase tracking-wider text-spm-tangerine">{p.label}</dt>
-                    <dd className="font-body text-body-md text-text-secondary whitespace-pre-line break-words">{p.value}</dd>
+                    <dd className="font-body text-body-md text-text-secondary whitespace-pre-line wrap-break-word">{p.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -80,7 +80,7 @@ export default function JournalPage() {
       </section>
 
       <Section id="quick-links" tone="slate" label="Journal sections">
-        <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">Journal sections</h2>
+        <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">Journal Sections</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
           {journalPages.map((p) => (
             <CardLink key={p.slug} href={`/journal/${p.slug}`} icon={p.icon} title={p.title} />

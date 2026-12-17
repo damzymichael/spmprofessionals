@@ -65,7 +65,8 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
 
   const go = (href: string) => {
     onClose()
-    router.push(href)
+    if (/^https?:\/\//.test(href)) window.open(href, '_blank', 'noopener,noreferrer')
+    else router.push(href)
   }
 
   const onKeyDown = (e: React.KeyboardEvent) => {

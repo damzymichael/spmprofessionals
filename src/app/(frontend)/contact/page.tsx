@@ -52,7 +52,7 @@ export default function ContactPage() {
         standfirst="We welcome enquiries from institutions, businesses, development organisations, researchers, prospective authors, reviewers and members of the media. Contact us to discuss a project, request information about our research or learn more about working with SPM."
       />
       <section id="contact-form" className="bg-surface py-section-lg border-b border-border-subtle">
-        <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
           <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
             <h2 className="font-headline text-headline-md text-deep-navy">Send us an enquiry</h2>
             <ContactForm />
@@ -72,7 +72,7 @@ export default function ContactPage() {
                 ))}
               </dl>
             </div>
-            <div className="border border-border-subtle rounded-md overflow-hidden aspect-[4/3]">
+            <div className="border border-border-subtle rounded-md overflow-hidden aspect-4/3">
               <iframe
                 title="SPM Professionals office location"
                 src={`https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`}

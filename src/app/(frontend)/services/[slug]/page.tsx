@@ -255,14 +255,13 @@ export default async function ServicePage({ params }: Props) {
         aria-label="Service enquiry"
         className="bg-porcelain-slate py-section border-b border-border-subtle"
       >
-        <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
           <div className="lg:col-span-5 flex flex-col gap-gutter-md">
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-navy">
               Discuss your needs
             </h2>
             <p className="font-body text-body-lg text-text-secondary">
-              Tell us about your organisation and the challenge you are working on. A member of the
-              relevant team will respond using the contact details you provide.
+              Tell us about your organisation and the challenge you are working on. A member of the team will respond using the contact details you provide.
             </p>
             <div className="flex flex-col gap-gutter-xs pt-gutter-md">
               <span className="font-label text-label-sm uppercase tracking-wider text-text-secondary">

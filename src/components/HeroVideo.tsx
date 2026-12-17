@@ -5,11 +5,12 @@ import { useEffect, useState } from 'react'
 
 import { Icon } from './ui'
 
+// position: object-position for the cover crop (keeps faces in frame).
 const slides = [
-  '/images/hero_section/spm_professionals_leadership.jpeg',
-  '/images/hero_section/hero_2.png',
-  '/images/hero_section/hero_3.png',
-  '/images/hero_section/hero_4.png',
+  { src: '/images/hero_section/hero_4.png', position: 'center' },
+  { src: '/images/hero_section/hero_3.png', position: 'center top' },
+  { src: '/images/hero_section/hero_2.png', position: 'center' },
+  { src: '/images/hero_section/spm_professionals_leadership.jpeg', position: 'center' },
 ]
 
 const INTERVAL_MS = 6000
@@ -37,11 +38,22 @@ export function HeroVideo() {
     <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
       <div
         className="flex h-full transition-transform duration-1000 ease-in-out"
-        style={{ width: `${slides.length * 100}%`, transform: `translateX(-${(index * 100) / slides.length}%)` }}
+        style={{
+          width: `${slides.length * 100}%`,
+          transform: `translateX(-${(index * 100) / slides.length}%)`,
+        }}
       >
-        {slides.map((src, i) => (
+        {slides.map(({ src, position }, i) => (
           <div key={src} className="relative h-full" style={{ width: `${100 / slides.length}%` }}>
-            <Image src={src} alt="" fill priority={i === 0} sizes="100vw" className="object-cover" />
+            <Image
+              src={src}
+              alt=""
+              fill
+              priority={i === 0}
+              sizes="100vw"
+              className="object-cover"
+              style={{ objectPosition: position }}
+            />
           </div>
         ))}
       </div>
@@ -61,7 +73,7 @@ export function HeroVideoToggle() {
         window.dispatchEvent(new CustomEvent(TOGGLE_EVENT, { detail: next }))
         setPaused(next)
       }}
-      className="pointer-events-auto inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-xs rounded-sm bg-midnight-navy/90 border border-on-midnight-navy/40 text-on-midnight-navy font-label text-label-sm hover:bg-surface hover:text-midnight-navy transition-colors"
+      className="pointer-events-auto inline-flex items-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-xs rounded-sm bg-midnight-navy/90 border border-on-midnight-navy/40 text-on-midnight-navy font-label text-label-sm hover:bg-surface hover:text-midnight-navy transition-colors"
     >
       <Icon name={paused ? 'play_arrow' : 'pause'} className="text-[18px]" />
       <span>{paused ? 'Play' : 'Pause'}</span>
