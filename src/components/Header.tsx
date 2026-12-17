@@ -76,9 +76,9 @@ export function Header() {
           <Image
             src="/spm_logo.png"
             alt="SPM Professionals"
-            width={120}
-            height={36}
-            className="h-8 lg:h-9 w-auto"
+            width={180}
+            height={54}
+            className="h-11 lg:h-14 w-auto"
             priority
           />
         </Link>
@@ -159,6 +159,7 @@ export function Header() {
                       <li key={child.href + child.label}>
                         <Link
                           href={child.href}
+                          {...(child.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                           onClick={(e) => {
                             // Close the dropdown: clear hover/click state and drop focus so
                             // group-focus-within no longer keeps it visible.
@@ -262,6 +263,7 @@ export function Header() {
                         <li key={child.href + child.label}>
                           <Link
                             href={child.href}
+                            {...(child.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                             onClick={() => setMobileOpen(false)}
                             className="flex items-center min-h-10 font-body text-body-sm text-text-secondary hover:text-spm-tangerine hover:underline"
                           >

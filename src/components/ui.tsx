@@ -326,17 +326,24 @@ export function CardLink({
   iconClass,
   title,
   body,
+  hover = 'tint',
 }: {
   href: string
   icon?: string
   iconClass?: string
   title: string
   body?: ReactNode
+  /** 'tint': tangerine-tinted hover (default). 'dark': black card with white text on hover. */
+  hover?: 'tint' | 'dark'
 }) {
+  const dark = hover === 'dark'
   return (
     <Link
       href={href}
-      className="group bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md transition-all duration-300 hover:-translate-y-1 hover:border-spm-tangerine hover:bg-tangerine-glow hover:shadow-lg active:scale-[0.98]"
+      className={cn(
+        'group bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg active:scale-[0.98]',
+        dark ? 'hover:bg-black hover:border-black' : 'hover:border-spm-tangerine hover:bg-tangerine-glow',
+      )}
     >
       <div className="flex flex-col gap-gutter-sm">
         {icon && (
@@ -350,14 +357,31 @@ export function CardLink({
             <Icon name={icon} className="text-[22px]" />
           </span>
         )}
-        <h3 className="font-label text-label-md text-deep-navy group-hover:text-spm-tangerine">
+        <h3
+          className={cn(
+            'font-label text-label-md text-deep-navy transition-colors',
+            dark ? 'group-hover:text-white' : 'group-hover:text-spm-tangerine',
+          )}
+        >
           {title}
         </h3>
-        {body && <p className="font-body text-body-sm text-text-secondary">{body}</p>}
+        {body && (
+          <p
+            className={cn(
+              'font-body text-body-sm text-text-secondary transition-colors',
+              dark && 'group-hover:text-white',
+            )}
+          >
+            {body}
+          </p>
+        )}
       </div>
       <Icon
         name="arrow_forward"
-        className="text-[18px] text-text-secondary group-hover:text-spm-tangerine self-end transition-transform duration-300 group-hover:translate-x-1.5"
+        className={cn(
+          'text-[18px] text-text-secondary self-end transition-transform duration-300 group-hover:translate-x-1.5',
+          dark ? 'group-hover:text-white' : 'group-hover:text-spm-tangerine',
+        )}
       />
     </Link>
   )

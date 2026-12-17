@@ -31,9 +31,9 @@ export function Footer() {
           <Image
             src="/spm_logo.png"
             alt="SPM Professionals"
-            width={140}
-            height={40}
-            className="h-10 w-auto self-start"
+            width={210}
+            height={60}
+            className="h-14 lg:h-16 w-auto self-start"
           />
           <p className="font-body text-body-md text-on-midnight-navy/85 max-w-prose">
             {site.footerCopy}
@@ -74,7 +74,7 @@ export function Footer() {
       <div className="bg-[#1b1b1b]">
         <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md font-body text-body-md">
           <div className="flex flex-col sm:flex-row sm:items-center gap-gutter-xs sm:gap-gutter-lg">
-            <span>© 2010 - {year} SPM-Professionals</span>
+            <span>© 2011 - {year} SPM Professionals</span>
             <span className="flex items-center gap-gutter-md text-body-sm text-on-midnight-navy/70">
               <Link href="/privacy" className="transition-colors hover:text-spm-tangerine">
                 Privacy Policy

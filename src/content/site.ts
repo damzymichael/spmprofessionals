@@ -17,8 +17,8 @@ export const site = {
     advisoryEmail: '[Confirm advisory & policy email address]',
     telephone: '07079296729, 09167823338',
     phones: ['07079296729', '09167823338'],
-    address: '11B, Biskra Street, Abacha Estate, Wuse Zone 4, Abuja',
-    hours: '9am – 5:30pm, Mondays – Fridays',
+    address: '11A, Biskra Street, Abacha Estate, Wuse Zone 4, Abuja',
+    hours: '8:30am – 5:30pm, Mondays – Fridays',
   },
   social: '[Social media links]',
   /** Real profile URLs to be supplied by SPM. */
@@ -30,7 +30,7 @@ export const site = {
   },
 }
 
-export type NavLink = { label: string; href: string }
+export type NavLink = { label: string; href: string; external?: boolean }
 export type NavItem = { label: string; href: string; children?: NavLink[]; alignRight?: boolean }
 
 export type Service = {
@@ -562,11 +562,6 @@ export const mainNav: NavItem[] = [
   {
     label: 'Journal',
     href: '/journal',
-    children: [
-      { label: 'SPM Journal', href: '/journal' },
-      { label: 'Paul Alaje Colloquium', href: '/colloquium' },
-      { label: 'SPM-Academy', href: '/academy' },
-    ],
   },
   {
     label: 'Insight',
@@ -587,6 +582,15 @@ export const mainNav: NavItem[] = [
         .map((t) => ({ label: t.title, href: `/track-record/${t.slug}` })),
     ],
   },
+  {
+    label: 'Knowledge & Engagement',
+    href: '/knowledge-engagement',
+    alignRight: true,
+    children: [
+      { label: 'Paul Alaje Colloquium', href: 'https://tpacolloquium.org', external: true },
+      { label: 'SPM-Academy', href: '/academy' },
+    ],
+  },
 ]
 
 export const footerLinks: NavLink[] = [
@@ -594,7 +598,7 @@ export const footerLinks: NavLink[] = [
   { label: 'Services', href: '/services' },
   { label: 'Research', href: '/research' },
   { label: 'SPM-JARD', href: '/journal' },
-  { label: 'Colloquium', href: '/colloquium' },
+  { label: 'Colloquium', href: 'https://tpacolloquium.org', external: true },
   { label: 'SPM-Academy', href: '/academy' },
   { label: 'Insights', href: '/insight' },
   { label: 'Track Record', href: '/track-record' },

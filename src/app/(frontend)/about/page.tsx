@@ -78,7 +78,7 @@ const leadership = [
     linkedin: 'https://www.linkedin.com/in/abimbola-olayinka-6aa4a637b',
     title: 'Data Analyst | Research Associate',
     image: '/images/leadership/olayinka_abimbola.png',
-    expertise: ['Power BI', 'SQL', 'Python', 'GIS', 'Reporting'],
+    expertise: ['Data analysis', 'Research & reporting', 'GIS & spatial analysis', 'Environmental planning'],
     bio: [
       'Olayinka Abimbola is a Data Analyst and Research Associate at SPM Professionals, Abuja, Nigeria, with experience in data analysis, research, reporting, and information management.',
       'Olayinka specialises in collecting, cleaning, analysing, and visualising operational data using Power BI, SQL, Excel, and Python to generate accurate, actionable insights that support evidence-based management decisions. Skilled in preparing daily, weekly, and monthly reports, maintaining reliable, audit-ready records, and translating complex findings into clear insights for technical and nontechnical audiences.',
@@ -126,7 +126,7 @@ export default function AboutPage() {
       />
 
       <section id="who-we-are" className="bg-surface py-section-lg border-b border-border-subtle">
-        <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
           <div className="lg:col-span-7 flex flex-col gap-gutter-xl max-w-prose">
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-navy">
               Who we are
@@ -170,7 +170,7 @@ export default function AboutPage() {
         aria-label="Vision and mission"
         className="bg-porcelain-slate py-section-lg border-b border-border-subtle"
       >
-        <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+        <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
           <div className="group bg-surface border border-border-subtle rounded-md p-gutter-xl flex flex-col gap-gutter-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-spm-tangerine">
             <span className="w-14 h-14 rounded-md bg-tangerine-glow text-spm-tangerine inline-flex items-center justify-center transition-colors duration-300 group-hover:bg-spm-tangerine group-hover:text-white">
               <Eye className="w-7 h-7" aria-hidden="true" />
