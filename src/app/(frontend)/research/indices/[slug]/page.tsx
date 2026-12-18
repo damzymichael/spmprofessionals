@@ -1,19 +1,29 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { IndexChart } from '@/components/IndexViz'
-import { ArrowLink, Icon, PageHero, Section } from '@/components/ui'
-import { indexLimitations, indexMethod, indices, site } from '@/content/site'
+import { CopyButton } from '@/components/CopyButton'
+import { IndexChart, IndexDownloads } from '@/components/IndexViz'
+import { Icon, PageHero, Section } from '@/components/ui'
+import { indexLimitations, indexMethod, site } from '@/content/site'
+import { getIndex } from '@/lib/indices'
 
 type Props = { params: Promise<{ slug: string }> }
 
+// Content comes from Payload; edits revalidate these pages immediately (see
+// collections/Indices.ts), this is a fallback refresh interval.
+export const revalidate = 300
+export const dynamicParams = true
 export function generateStaticParams() {
-  return indices.map((i) => ({ slug: i.slug }))
+  return []
 }
+
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const index = indices.find((i) => i.slug === slug)
+  const index = await getIndex(slug)
   if (!index) return {}
   return {
     title: `${index.code} — ${index.name} │ SPM Economic Intelligence`,
@@ -23,8 +33,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function IndexPage({ params }: Props) {
   const { slug } = await params
-  const index = indices.find((i) => i.slug === slug)
+  const index = await getIndex(slug)
   if (!index) notFound()
+
+  const year = index.releaseDate ? new Date(index.releaseDate).getFullYear() : 'year'
+  const citation = [
+    `SPM Professionals (${year}). ${index.code} — ${index.name}`,
+    index.version ? `, ${index.version}` : '',
+    '. SPM Economic Intelligence, Abuja.',
+    index.releaseDate ? ` Released ${formatDate(index.releaseDate)}.` : '',
+  ].join('')
+  const facts: [string, string][] = [
+    ['Coverage', index.coverage],
+    ['Frequency', index.frequency],
+  ]
+  if (index.latest) {
+    facts.push(['Latest', `${index.latest.period} · ${index.latest.value}`])
+    if (index.latest.change) facts.push(['Change', `${index.latest.change} on previous release`])
+  }
 
   return (
     <>
@@ -58,12 +84,7 @@ export default async function IndexPage({ params }: Props) {
             </p>
           </div>
           <dl className="lg:col-span-5 grid grid-cols-2 gap-gutter-md bg-soft-tint border border-border-subtle rounded p-gutter-lg self-start">
-            {[
-              ['Coverage', index.coverage],
-              ['Frequency', index.frequency],
-              ['Latest (illustrative)', `${index.latest.period} · ${index.latest.value}`],
-              ['Change', `${index.latest.change} on previous release`],
-            ].map(([k, v]) => (
+            {facts.map(([k, v]) => (
               <div key={k} className="flex flex-col gap-1">
                 <dt className="font-mono text-caption uppercase tracking-widest text-text-secondary">
                   {k}
@@ -78,9 +99,11 @@ export default async function IndexPage({ params }: Props) {
       <Section id="latest-release" tone="slate" label="Latest release">
         <h2 className="font-headline text-headline-md text-text-primary">Series</h2>
         <IndexChart index={index} />
-        <p className="font-mono text-caption text-text-secondary">
-          Values are illustrative and shown for layout only. Unit: index points.
-        </p>
+        {index.series.length > 1 && (
+          <p className="font-mono text-caption text-text-secondary">
+            Unit: index points.{index.seriesNote ? ` ${index.seriesNote}.` : ''}
+          </p>
+        )}
       </Section>
 
       <Section id="framework">
@@ -127,44 +150,66 @@ export default async function IndexPage({ params }: Props) {
         </div>
       </Section>
 
-      <Section>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
-          <div className="flex flex-col gap-gutter-md">
-            <h2 className="font-headline text-headline-md text-text-primary">Downloads</h2>
-            {['Methodology document', 'Technical data file', 'Release briefing'].map((d) => (
-              <div
-                key={d}
-                className="flex items-center justify-between gap-gutter-md bg-surface border border-border-subtle rounded-sm p-gutter-md"
-              >
-                <div className="flex items-center gap-gutter-sm">
-                  <Icon name="description" className="text-[22px] text-text-primary" />
-                  <span className="font-label text-label-md text-text-primary">{d}</span>
-                </div>
-                <span className="font-mono text-caption text-text-secondary">Pending release</span>
-              </div>
-            ))}
-          </div>
-          <div className="flex flex-col gap-gutter-lg">
-            <div className="flex flex-col gap-gutter-sm">
-              <h2 className="font-headline text-headline-sm text-text-primary">How to cite</h2>
-              <p className="font-mono text-body-sm text-text-secondary">
-                SPM Professionals (year). {index.code} — {index.name}. SPM Economic Intelligence,
-                Abuja. Series version and release date must be quoted.
-              </p>
+      <Section id="downloads">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div className="lg:col-span-6 flex flex-col gap-gutter-md">
+            <div className="flex flex-col gap-gutter-xs">
+              <h2 className="font-headline text-headline-md text-text-primary">Downloads</h2>
               <p className="font-body text-body-sm text-text-secondary">
-                Cite the version, not the webpage.
+                {index.version ? `Series version: ${index.version}` : 'Documents are published with each release'}
+                {index.releaseDate ? ` · released ${formatDate(index.releaseDate)}` : ''}
               </p>
             </div>
-            <div className="flex flex-col gap-gutter-sm">
-              <h2 className="font-headline text-headline-sm text-text-primary">
-                Data and media enquiries
-              </h2>
-              <p className="font-body text-body-md text-text-secondary">
-                Email: <span className="font-mono">{site.contact.email}</span>
+            <IndexDownloads downloads={index.downloads} />
+          </div>
+
+          <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div className="relative bg-soft-tint border border-border-subtle rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div className="flex items-center justify-between gap-gutter-sm">
+                <h2 className="flex items-center gap-gutter-xs font-headline text-headline-sm text-text-primary">
+                  <Icon name="format_quote" className="text-[22px] text-spm-tangerine" />
+                  How to cite
+                </h2>
+                <CopyButton text={citation} />
+              </div>
+              <blockquote className="bg-surface border border-border-subtle rounded-sm p-gutter-md font-mono text-body-sm text-text-primary leading-relaxed select-all">
+                {citation}
+              </blockquote>
+              <p className="flex items-start gap-gutter-xs font-body text-body-sm text-text-secondary">
+                <Icon name="info" className="text-[16px] mt-0.5 shrink-0" />
+                <span>
+                  Cite the series version and release date, not the webpage. Figures may be revised
+                  between versions.
+                </span>
               </p>
-              <ArrowLink href="/contact" className="self-start">
-                Contact our team
-              </ArrowLink>
+            </div>
+
+            <div className="bg-deep-navy text-on-midnight-navy rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div className="flex flex-col gap-gutter-xs">
+                <span className="font-mono text-caption uppercase tracking-widest text-spm-tangerine">
+                  Data and media enquiries
+                </span>
+                <p className="font-body text-body-md text-on-midnight-navy/80 text-pretty">
+                  Questions about the {index.code} series, custom extracts or interview requests.
+                </p>
+              </div>
+              <a
+                href={`mailto:${site.contact.email}?subject=${encodeURIComponent(`${index.code} data enquiry`)}`}
+                className="group inline-flex items-center gap-gutter-sm self-start rounded-sm bg-spm-tangerine px-gutter-md py-gutter-sm font-label text-label-md text-on-primary transition-colors hover:bg-tangerine-ember"
+              >
+                <Icon name="mail" className="text-[18px]" />
+                <span className="break-all">{site.contact.email}</span>
+                <Icon
+                  name="arrow_forward"
+                  className="text-[16px] transition-transform duration-300 group-hover:translate-x-1"
+                />
+              </a>
+              <Link
+                href="/contact"
+                className="self-start font-label text-label-sm text-on-midnight-navy/80 underline underline-offset-4 hover:text-spm-tangerine"
+              >
+                Or use the contact form
+              </Link>
             </div>
           </div>
         </div>

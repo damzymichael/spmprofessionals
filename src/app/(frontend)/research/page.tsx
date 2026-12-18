@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 
 import { ArrowLink, CtaBand, PageHero, Section, SectionHeading } from '@/components/ui'
-import { IndexCard } from '@/components/IndexViz'
+import { IndexCard, IndicesEmptyState } from '@/components/IndexViz'
 import { ResearchGrid } from '@/components/ResearchCard'
 import { reports, workingPapers } from '@/content/research'
-import { indices } from '@/content/site'
+import { getIndices } from '@/lib/indices'
 
 export const metadata: Metadata = {
   title: 'Research & Publications │ SPM Professionals',
@@ -41,7 +41,10 @@ const collections = [
   // },
 ]
 
-export default function ResearchPage() {
+export const revalidate = 300
+
+export default async function ResearchPage() {
+  const indices = await getIndices()
   return (
     <>
       <PageHero
@@ -65,11 +68,15 @@ export default function ResearchPage() {
             </ArrowLink>
           }
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-          {indices.map((i) => (
-            <IndexCard key={i.code} index={i} compact />
-          ))}
-        </div>
+        {indices.length ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            {indices.map((i) => (
+              <IndexCard key={i.code} index={i} compact />
+            ))}
+          </div>
+        ) : (
+          <IndicesEmptyState compact />
+        )}
       </Section>
 
       {collections.map((c) => (

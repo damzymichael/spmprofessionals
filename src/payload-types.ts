@@ -69,6 +69,8 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    documents: Document;
+    indices: Index;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +80,8 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    documents: DocumentsSelect<false> | DocumentsSelect<true>;
+    indices: IndicesSelect<false> | IndicesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -164,6 +168,130 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents".
+ */
+export interface Document {
+  id: string;
+  title: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * SPM Economic Intelligence indices. Shown on the home page, Research hub, Economic Intelligence page and each index profile.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "indices".
+ */
+export interface Index {
+  id: string;
+  /**
+   * e.g. EMI
+   */
+  code: string;
+  name: string;
+  /**
+   * URL: /research/indices/<slug>
+   */
+  slug: string;
+  /**
+   * Lower numbers appear first.
+   */
+  order?: number | null;
+  /**
+   * Top border colour of the index card.
+   */
+  accent?: ('navy' | 'tangerine' | 'ember') | null;
+  /**
+   * Untick to hide this index from the site.
+   */
+  published?: boolean | null;
+  /**
+   * One-sentence summary shown on cards and the page header.
+   */
+  purpose: string;
+  /**
+   * "What it measures" paragraph.
+   */
+  framework: string;
+  /**
+   * e.g. National, quarterly
+   */
+  coverage: string;
+  frequency: string;
+  dimensions?:
+    | {
+        name: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Latest headline reading. Leave blank if no release yet.
+   */
+  latest?: {
+    /**
+     * e.g. 2024 Q4
+     */
+    period?: string | null;
+    value?: number | null;
+    /**
+     * e.g. +0.8
+     */
+    change?: string | null;
+  };
+  /**
+   * Status label shown on the chart. Clear it once the series is confirmed.
+   */
+  seriesNote?: string | null;
+  /**
+   * Chronological order, oldest first. At least two points are needed to draw the chart.
+   */
+  series?:
+    | {
+        /**
+         * e.g. 2024 Q4 or 2024
+         */
+        period: string;
+        value: number;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Series version quoted in citations, e.g. v1.0
+   */
+  version?: string | null;
+  releaseDate?: string | null;
+  /**
+   * Upload a PDF to make it downloadable. Empty slots show as "Not yet available".
+   */
+  downloads?: {
+    /**
+     * Framework, indicators, weights and limitations.
+     */
+    methodology?: (string | null) | Document;
+    /**
+     * Series values, sources and data vintage.
+     */
+    technicalData?: (string | null) | Document;
+    /**
+     * Short briefing accompanying the latest release.
+     */
+    releaseBriefing?: (string | null) | Document;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -193,6 +321,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: string | Media;
+      } | null)
+    | ({
+        relationTo: 'documents';
+        value: string | Document;
+      } | null)
+    | ({
+        relationTo: 'indices';
+        value: string | Index;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -276,6 +412,73 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents_select".
+ */
+export interface DocumentsSelect<T extends boolean = true> {
+  title?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "indices_select".
+ */
+export interface IndicesSelect<T extends boolean = true> {
+  code?: T;
+  name?: T;
+  slug?: T;
+  order?: T;
+  accent?: T;
+  published?: T;
+  purpose?: T;
+  framework?: T;
+  coverage?: T;
+  frequency?: T;
+  dimensions?:
+    | T
+    | {
+        name?: T;
+        body?: T;
+        id?: T;
+      };
+  latest?:
+    | T
+    | {
+        period?: T;
+        value?: T;
+        change?: T;
+      };
+  seriesNote?: T;
+  series?:
+    | T
+    | {
+        period?: T;
+        value?: T;
+        id?: T;
+      };
+  version?: T;
+  releaseDate?: T;
+  downloads?:
+    | T
+    | {
+        methodology?: T;
+        technicalData?: T;
+        releaseBriefing?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
