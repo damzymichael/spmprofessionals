@@ -1,16 +1,34 @@
 /**
- * Manual seed: `npm run seed`.
- * `npm run seed:files` also attaches the sample PDFs (src/seed/files) to any
- * empty download slot, including on indices that already exist. Do not use in production.
- * The same seed also runs automatically on server start; see onInit in payload.config.ts.
+ * Seeds missing records (indices, projects, insight articles) from the data files in src/seed.
+ *
+ *   npm run seed        data only — runs automatically as part of `npm run build`,
+ *                       so every Vercel deployment seeds its database
+ *   npm run seed:files  also attaches the sample PDFs (src/seed/files) to empty
+ *                       index download slots — development only
+ *
+ * Existing records are never modified. Exits non-zero on failure so a deploy
+ * that cannot reach the database fails loudly instead of shipping empty pages.
  */
 import { getPayload } from 'payload'
 
 import config from '../payload.config'
-import { seedIndices } from './seedIndices'
+import { seedAll } from './seedAll'
 
-const payload = await getPayload({ config })
-const withFiles = process.env.SEED_WITH_FILES === 'true' || process.argv.includes('--with-files')
-const changed = await seedIndices(payload, { attachSampleFiles: withFiles, fillMissingFiles: withFiles })
-payload.logger.info(changed ? `Seed changed ${changed} index record(s).` : 'Indices already seeded; nothing to do.')
-process.exit(0)
+const withFiles = process.env.SEED_WITH_FILES === 'true'
+
+try {
+  const payload = await getPayload({ config })
+  const { indices, projects, insights } = await seedAll(payload, {
+    attachSampleFiles: withFiles,
+    fillMissingFiles: withFiles,
+  })
+  payload.logger.info(
+    indices || projects || insights
+      ? `[seed] Done: ${indices} index, ${projects} project and ${insights} insight change(s).`
+      : '[seed] Database already up to date; nothing to do.',
+  )
+  process.exit(0)
+} catch (err) {
+  console.error('[seed] Failed:', err)
+  process.exit(1)
+}

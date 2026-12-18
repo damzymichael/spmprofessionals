@@ -2,11 +2,13 @@ import { HeroVideo, HeroVideoToggle } from '@/components/HeroVideo'
 import { IndexCard, IndicesEmptyState } from '@/components/IndexViz'
 import { InsightCard } from '@/components/InsightCard'
 import { ProjectCard } from '@/components/ProjectCard'
-import { featuredProjects } from '@/content/projects'
-import { insightArticles } from '@/content/insights'
+import { InsightsEmptyState } from '@/components/InsightsEmptyState'
+import { ProjectsEmptyState } from '@/components/ProjectsEmptyState'
 import { ArrowLink, ButtonLink, CardLink, CtaBand, Section, SectionHeading } from '@/components/ui'
 import { services, site } from '@/content/site'
 import { getIndices } from '@/lib/indices'
+import { getInsights } from '@/lib/insights'
+import { getFeaturedProjects } from '@/lib/projects'
 import Image from 'next/image'
 import { FaStar } from 'react-icons/fa6'
 
@@ -47,10 +49,14 @@ const testimonials = [
   },
 ]
 
-export const revalidate = 300
+export const revalidate = 43200 // twice a day; admin edits refresh pages immediately
 
 export default async function HomePage() {
-  const indices = await getIndices()
+  const [indices, featuredProjects, latestInsights] = await Promise.all([
+    getIndices(),
+    getFeaturedProjects(),
+    getInsights({ limit: 3 }),
+  ])
   return (
     <>
       {/* 1. HERO */}
@@ -226,11 +232,15 @@ export default async function HomePage() {
           intro="Project records state the sector, the period, the SPM role and the status. Where a client has not approved disclosure, identifying details are withheld."
           action={<ArrowLink href="/track-record/projects">View all projects</ArrowLink>}
         />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          {featuredProjects.map((p) => (
-            <ProjectCard key={p.title} project={p} />
-          ))}
-        </div>
+        {featuredProjects.length ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            {featuredProjects.map((p) => (
+              <ProjectCard key={p.title} project={p} />
+            ))}
+          </div>
+        ) : (
+          <ProjectsEmptyState />
+        )}
       </Section>
 
       {/* 7. LATEST INSIGHTS */}
@@ -240,11 +250,15 @@ export default async function HomePage() {
           intro="Our Insights section presents accessible analysis of economic developments, public policy, industry trends and emerging development issues. Read perspectives from SPM Professionals and invited contributors, supported by evidence, data and relevant research."
           action={<ArrowLink href="/insight">Read the latest insights</ArrowLink>}
         />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          {insightArticles.slice(0, 3).map((a) => (
-            <InsightCard key={a.slug} article={a} />
-          ))}
-        </div>
+        {latestInsights.length ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            {latestInsights.map((a) => (
+              <InsightCard key={a.slug} article={a} />
+            ))}
+          </div>
+        ) : (
+          <InsightsEmptyState />
+        )}
       </Section>
 
       {/* 8. TRACK RECORD STAT STRIP */}

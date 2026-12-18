@@ -71,6 +71,8 @@ export interface Config {
     media: Media;
     documents: Document;
     indices: Index;
+    projects: Project;
+    insights: Insight;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +84,8 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
     indices: IndicesSelect<false> | IndicesSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    insights: InsightsSelect<false> | InsightsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -291,6 +295,113 @@ export interface Index {
   createdAt: string;
 }
 /**
+ * Project records shown on /track-record/projects. Projects with a home page position also appear on the home page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects".
+ */
+export interface Project {
+  id: string;
+  title: string;
+  /**
+   * Used for the sector filter, e.g. Public finance.
+   */
+  sector: string;
+  status: 'ongoing' | 'completed';
+  /**
+   * SPM's role on the assignment.
+   */
+  role: string;
+  /**
+   * e.g. 2025–2026
+   */
+  period: string;
+  location: string;
+  /**
+   * Name the client only if they have approved disclosure.
+   */
+  client: string;
+  /**
+   * Untick to hide this project from the site.
+   */
+  published?: boolean | null;
+  /**
+   * List order on the projects page. Lower numbers appear first.
+   */
+  order?: number | null;
+  /**
+   * 1–3 to feature on the home page (left to right). Leave empty to not feature.
+   */
+  featuredOrder?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Articles shown on /insight, its category pages and the home page (latest three). Newest first by publish date.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "insights".
+ */
+export interface Insight {
+  id: string;
+  title: string;
+  /**
+   * URL: /insight/<category>/<slug>. Lowercase, hyphens.
+   */
+  slug: string;
+  category:
+    | 'economic-insights'
+    | 'policy-perspectives'
+    | 'expert-opinions'
+    | 'industry-insights'
+    | 'data-stories'
+    | 'special-commentary'
+    | 'news'
+    | 'media-interviews';
+  /**
+   * One- or two-sentence summary shown on cards and under the title.
+   */
+  standfirst: string;
+  author: string;
+  /**
+   * e.g. Chief Economist
+   */
+  role: string;
+  date: string;
+  /**
+   * e.g. 6 minutes
+   */
+  readingTime: string;
+  /**
+   * The full article. The first paragraph is shown with a drop cap; use Heading 2 for section headings. Supports bold, italics, links, lists and quotes.
+   */
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * Untick to hide this article from the site.
+   */
+  published?: boolean | null;
+  /**
+   * Show as the featured article on /insight. If several are ticked, the newest wins; if none, the newest article is featured.
+   */
+  featured?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -329,6 +440,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'indices';
         value: string | Index;
+      } | null)
+    | ({
+        relationTo: 'projects';
+        value: string | Project;
+      } | null)
+    | ({
+        relationTo: 'insights';
+        value: string | Insight;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -477,6 +596,43 @@ export interface IndicesSelect<T extends boolean = true> {
         technicalData?: T;
         releaseBriefing?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects_select".
+ */
+export interface ProjectsSelect<T extends boolean = true> {
+  title?: T;
+  sector?: T;
+  status?: T;
+  role?: T;
+  period?: T;
+  location?: T;
+  client?: T;
+  published?: T;
+  order?: T;
+  featuredOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "insights_select".
+ */
+export interface InsightsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  category?: T;
+  standfirst?: T;
+  author?: T;
+  role?: T;
+  date?: T;
+  readingTime?: T;
+  content?: T;
+  published?: T;
+  featured?: T;
   updatedAt?: T;
   createdAt?: T;
 }

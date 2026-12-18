@@ -2,20 +2,20 @@
 
 import { useMemo, useState } from 'react'
 
-import { type ProjectStatus, projects } from '@/content/projects'
+import type { Project, ProjectStatus } from '@/content/projects'
 import { ProjectCard } from './ProjectCard'
+import { ProjectsEmptyState } from './ProjectsEmptyState'
 import { Icon, cn } from './ui'
-
-const sectors = [...new Set(projects.map((p) => p.sector))].sort()
 
 const selectClass =
   'min-h-11 px-gutter-md pr-gutter-xl rounded-sm bg-surface border border-border-subtle font-body text-body-sm text-text-primary hover:border-spm-tangerine focus:border-spm-tangerine focus:outline-none'
 
 /** Filterable project records: sector, status and keyword. */
-export function ProjectList() {
+export function ProjectList({ projects }: { projects: Project[] }) {
   const [sector, setSector] = useState('all')
   const [status, setStatus] = useState<'all' | ProjectStatus>('all')
   const [query, setQuery] = useState('')
+  const sectors = useMemo(() => [...new Set(projects.map((p) => p.sector))].sort(), [projects])
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -25,9 +25,11 @@ export function ProjectList() {
         (status === 'all' || p.status === status) &&
         (!q || [p.title, p.sector, p.role, p.location].some((f) => f.toLowerCase().includes(q))),
     )
-  }, [sector, status, query])
+  }, [projects, sector, status, query])
 
   const filtered = sector !== 'all' || status !== 'all' || query !== ''
+
+  if (!projects.length) return <ProjectsEmptyState slots={2} />
 
   return (
     <div className="flex flex-col gap-gutter-lg">

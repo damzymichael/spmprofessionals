@@ -23,7 +23,7 @@ function indexFamilyHeading(count: number) {
     : `${Word} constructs, ${word} pages of method.`
 }
 
-export const revalidate = 300
+export const revalidate = 43200 // twice a day; admin edits refresh pages immediately
 
 export default async function EconomicIntelligencePage() {
   const indices = await getIndices()
