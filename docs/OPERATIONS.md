@@ -75,14 +75,17 @@ curl -H "Authorization: Bearer $CRON_SECRET" https://your-domain.org/api/payload
 - [ ] Analytics (GA4 / Plausible) under SPM Professionals
 - [ ] Initial Administrator password rotated from `SEED_ADMIN_PASSWORD`
 
-## 9. Economic Intelligence Indices (CMS + seed)
+## 9. CMS content and seeding (Indices, Projects, Insights)
 
 Indices are edited in the admin under **Research > Indices**; their PDFs live in **Research > Documents**.
 
 - **Initial data:** `src/seed/indices-data.ts` holds the indices as currently published (EMI, ESI, IAI, FSI).
-- **Automatic seed on deploy:** on every server start, Payload's `onInit` (in `src/payload.config.ts`) creates any index from that file that is not yet in the database, matched by `slug`. Existing records are never changed, so admin edits survive redeploys. Set `SEED_ON_INIT=false` to switch it off.
+- **Projects** are edited under **Track Record > Projects**; initial data is in `src/seed/projects-data.ts` (matched by title). "Home page position" 1–3 features a project on the home page.
+- **Insight articles** are edited under **Insight > Insight articles**; initial data is in `src/seed/insights-data.ts` (matched by slug). The newest three appear on the home page; tick **Featured** to choose the lead article on /insight. Categories are fixed in code (`insightCategories` in `src/content/site.ts`) because they also drive the menu and category pages.
+- **Seed on deploy (Vercel):** `npm run build` runs `npm run seed` before `next build`, so every deployment creates any index, project or insight article from the data files that is not yet in that environment's database. Existing records are never changed, so admin edits survive redeploys. The build **fails** if the seed cannot reach the database, so `DATABASE_URL` must be available to the build step and MongoDB Atlas must accept connections from Vercel.
+- **Development:** the dev server also seeds on start (Payload `onInit`); production cold starts never do. Set `SEED_ON_INIT=false` to switch the dev seed off.
 - **Production seeds data only, no files.** Download slots stay empty and show "Not yet available" until the research team uploads the confirmed PDFs.
-- **Manual seed:** `npm run seed` (same behaviour). `npm run seed:files` also attaches the sample PDFs to empty download slots. Use it in development only.
+- **Manual seed:** `npm run seed` (same behaviour as the build step). `npm run seed:files` also attaches the sample PDFs to empty download slots. Use it in development only.
 - **Sample PDFs:** `npm run generate:index-pdfs` rebuilds `src/seed/files/*.pdf` (methodology, technical data and release briefing per index, plus `test-download.pdf`). They are marked "illustrative, not for citation".
 - **Cloudinary:** documents upload to Cloudinary in production. PDF delivery is blocked on new Cloudinary accounts until **Settings > Security > "Allow delivery of PDF and ZIP files"** is enabled.
-- **Removing an index:** untick **Published** rather than deleting it. A deleted index is recreated by the seed on the next boot.
+- **Removing an index, project or article:** untick **Published** rather than deleting it. A deleted record is recreated by the seed on the next deploy.

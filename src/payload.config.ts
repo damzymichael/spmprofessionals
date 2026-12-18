@@ -9,7 +9,9 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Documents } from './collections/Documents'
 import { Indices } from './collections/Indices'
-import { seedIndices } from './seed/seedIndices'
+import { Projects } from './collections/Projects'
+import { Insights } from './collections/Insights'
+import { seedAll } from './seed/seedAll'
 
 import { payloadCloudinaryPlugin } from '@jhb.software/payload-cloudinary-plugin'
 import { env } from './lib/env'
@@ -24,7 +26,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Documents, Indices],
+  collections: [Users, Media, Documents, Indices, Projects, Insights],
   editor: lexicalEditor(),
   secret: env.PAYLOAD_SECRET || '',
   typescript: {
@@ -32,14 +34,22 @@ export default buildConfig({
   },
   db: mongooseAdapter({ url: env.DATABASE_URL }),
   sharp,
-  // Seed any missing indices on every boot (dev and production). Existing
-  // records are never touched. Set SEED_ON_INIT=false to disable.
+  // Development convenience: seed missing records when the dev server starts.
+  // Production is seeded during `npm run build` instead (see src/seed/run.ts),
+  // so Vercel cold starts never run the seed. Set SEED_ON_INIT=false to disable.
   onInit: async (payload) => {
-    if (process.env.SEED_ON_INIT === 'false') return
+    // Dev convenience only. `next build` / Vercel set NODE_ENV=production and boot Payload in
+    // parallel workers — seeding there races and duplicates records. Production seeds via `npm run seed`.
+    if (
+      process.env.NODE_ENV === 'production' ||
+      env.APP_ENV === 'production' ||
+      process.env.SEED_ON_INIT === 'false'
+    )
+      return
     try {
-      await seedIndices(payload, { attachSampleFiles: env.APP_ENV !== 'production' })
+      await seedAll(payload, { attachSampleFiles: true })
     } catch (err) {
-      payload.logger.error({ err }, '[seed] Index seed failed')
+      payload.logger.error({ err }, '[seed] Seed failed')
     }
   },
   plugins: [

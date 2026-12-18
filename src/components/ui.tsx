@@ -10,6 +10,7 @@ export function cn(...classes: (string | false | null | undefined)[]) {
 /** Material Symbol names used across the site, mapped to lucide-react equivalents. */
 const lucideMap: Record<string, LucideIcon> = {
   arrow_forward: L.ArrowRight,
+  arrow_back: L.ArrowLeft,
   expand_more: L.ChevronDown,
   chevron_right: L.ChevronRight,
   search: L.Search,
@@ -230,11 +231,23 @@ export function ArrowLink({
   href,
   children,
   className,
+  back = false,
 }: {
   href: string
   children: ReactNode
   className?: string
+  /** Arrow before the label, pointing left (e.g. "Back to …" links). */
+  back?: boolean
 }) {
+  const arrow = (
+    <Icon
+      name={back ? 'arrow_back' : 'arrow_forward'}
+      className={cn(
+        'text-[18px] transition-transform duration-200',
+        back ? 'group-hover/arrow:-translate-x-1' : 'group-hover/arrow:translate-x-1',
+      )}
+    />
+  )
   return (
     <Link
       href={href}
@@ -243,11 +256,9 @@ export function ArrowLink({
         className,
       )}
     >
+      {back && arrow}
       <span>{children}</span>
-      <Icon
-        name="arrow_forward"
-        className="text-[18px] transition-transform duration-200 group-hover/arrow:translate-x-1"
-      />
+      {!back && arrow}
     </Link>
   )
 }

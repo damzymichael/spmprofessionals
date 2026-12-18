@@ -7,6 +7,7 @@ import { CtaBand, EmptyState, Icon, PageHero, Placeholder, Section } from '@/com
 import { IndexCard, IndicesEmptyState } from '@/components/IndexViz'
 import { ProjectList } from '@/components/ProjectList'
 import { projectsIntro } from '@/content/projects'
+import { getProjects } from '@/lib/projects'
 import { partnerLabels, trackRecordSections } from '@/content/site'
 import { getIndices } from '@/lib/indices'
 
@@ -36,7 +37,8 @@ const caseStudySections = [
   'Related work',
 ]
 
-function Projects() {
+async function Projects() {
+  const projects = await getProjects()
   return (
     <>
       <div className="flex flex-col gap-gutter-xs max-w-prose">
@@ -44,7 +46,7 @@ function Projects() {
         <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">{projectsIntro.title}</h2>
         <p className="font-body text-body-md text-text-secondary">{projectsIntro.body}</p>
       </div>
-      <ProjectList />
+      <ProjectList projects={projects} />
     </>
   )
 }
@@ -312,7 +314,7 @@ const bodies: Record<string, () => ReactNode | Promise<ReactNode>> = {
   impact: Impact,
 }
 
-export const revalidate = 300
+export const revalidate = 43200 // twice a day; admin edits refresh pages immediately
 
 export default async function TrackSectionPage({ params }: Props) {
   const { section } = await params

@@ -41,7 +41,7 @@ const collections = [
   // },
 ]
 
-export const revalidate = 300
+export const revalidate = 43200 // twice a day; admin edits refresh pages immediately
 
 export default async function ResearchPage() {
   const indices = await getIndices()

@@ -12,7 +12,7 @@ type Props = { params: Promise<{ slug: string }> }
 
 // Content comes from Payload; edits revalidate these pages immediately (see
 // collections/Indices.ts), this is a fallback refresh interval.
-export const revalidate = 300
+export const revalidate = 43200 // twice a day; admin edits refresh pages immediately
 export const dynamicParams = true
 export function generateStaticParams() {
   return []

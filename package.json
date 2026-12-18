@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
+    "build": "npm run seed && cross-env NODE_OPTIONS=--no-deprecation next build",
     "postbuild": "next-sitemap --config next-sitemap.config.cjs",
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
     "lint": "eslint .",
@@ -14,9 +14,9 @@
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
-    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/run.ts",
+    "seed": "cross-env SEED_ON_INIT=false NODE_OPTIONS=--no-deprecation payload run src/seed/run.ts",
     "generate:index-pdfs": "tsx scripts/generate-index-pdfs.ts",
-    "seed:files": "cross-env SEED_WITH_FILES=true NODE_OPTIONS=--no-deprecation payload run src/seed/run.ts"
+    "seed:files": "cross-env SEED_ON_INIT=false SEED_WITH_FILES=true NODE_OPTIONS=--no-deprecation payload run src/seed/run.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.21",
