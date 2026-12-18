@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 
-import { IndexCard } from '@/components/IndexViz'
+import { IndexCard, IndicesEmptyState } from '@/components/IndexViz'
 import { CtaBand, PageHero, Section } from '@/components/ui'
-import { analyticalApproach, indices, releaseCalendar } from '@/content/site'
+import { analyticalApproach, releaseCalendar } from '@/content/site'
+import { getIndices } from '@/lib/indices'
 
 export const metadata: Metadata = {
   title: 'SPM Economic Intelligence │ Research, Indices & Data',
@@ -10,7 +11,22 @@ export const metadata: Metadata = {
     'SPM Economic Intelligence is the research and analytical platform through which SPM develops and communicates structured evidence on economic, institutional and development issues.',
 }
 
-export default function EconomicIntelligencePage() {
+const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
+
+/** "Four constructs, four pages of method." — follows the number of published indices. */
+function indexFamilyHeading(count: number) {
+  if (count === 0) return 'An index family in preparation.'
+  const word = NUMBER_WORDS[count] ?? String(count)
+  const Word = word.charAt(0).toUpperCase() + word.slice(1)
+  return count === 1
+    ? `${Word} construct, ${word} page of method.`
+    : `${Word} constructs, ${word} pages of method.`
+}
+
+export const revalidate = 300
+
+export default async function EconomicIntelligencePage() {
+  const indices = await getIndices()
   return (
     <>
       <PageHero
@@ -33,7 +49,7 @@ export default function EconomicIntelligencePage() {
               <span className="text-spm-tangerine">02</span> Index family
             </span>
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">
-              Four constructs, four pages of method.
+              {indexFamilyHeading(indices.length)}
             </h2>
           </div>
           <p className="lg:col-span-12 font-body text-body-lg text-text-secondary text-pretty max-w-175">
@@ -41,11 +57,15 @@ export default function EconomicIntelligencePage() {
             release schedule and citation instructions.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-          {indices.map((i) => (
-            <IndexCard key={i.code} index={i} />
-          ))}
-        </div>
+        {indices.length ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            {indices.map((i) => (
+              <IndexCard key={i.code} index={i} />
+            ))}
+          </div>
+        ) : (
+          <IndicesEmptyState slots={2} />
+        )}
       </Section>
 
       <Section tone="slate" label="Analytical approach">

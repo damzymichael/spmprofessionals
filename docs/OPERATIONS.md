@@ -74,3 +74,15 @@ curl -H "Authorization: Bearer $CRON_SECRET" https://your-domain.org/api/payload
 - [ ] Email provider (SMTP / Resend) & Newsletter provider under SPM Professionals
 - [ ] Analytics (GA4 / Plausible) under SPM Professionals
 - [ ] Initial Administrator password rotated from `SEED_ADMIN_PASSWORD`
+
+## 9. Economic Intelligence Indices (CMS + seed)
+
+Indices are edited in the admin under **Research > Indices**; their PDFs live in **Research > Documents**.
+
+- **Initial data:** `src/seed/indices-data.ts` holds the indices as currently published (EMI, ESI, IAI, FSI).
+- **Automatic seed on deploy:** on every server start, Payload's `onInit` (in `src/payload.config.ts`) creates any index from that file that is not yet in the database, matched by `slug`. Existing records are never changed, so admin edits survive redeploys. Set `SEED_ON_INIT=false` to switch it off.
+- **Production seeds data only, no files.** Download slots stay empty and show "Not yet available" until the research team uploads the confirmed PDFs.
+- **Manual seed:** `npm run seed` (same behaviour). `npm run seed:files` also attaches the sample PDFs to empty download slots. Use it in development only.
+- **Sample PDFs:** `npm run generate:index-pdfs` rebuilds `src/seed/files/*.pdf` (methodology, technical data and release briefing per index, plus `test-download.pdf`). They are marked "illustrative, not for citation".
+- **Cloudinary:** documents upload to Cloudinary in production. PDF delivery is blocked on new Cloudinary accounts until **Settings > Security > "Allow delivery of PDF and ZIP files"** is enabled.
+- **Removing an index:** untick **Published** rather than deleting it. A deleted index is recreated by the seed on the next boot.

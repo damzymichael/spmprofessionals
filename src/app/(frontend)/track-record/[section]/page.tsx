@@ -1,13 +1,14 @@
-import type { ComponentType } from 'react'
+import type { ReactNode } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { CtaBand, EmptyState, Icon, PageHero, Placeholder, Section } from '@/components/ui'
-import { IndexCard } from '@/components/IndexViz'
+import { IndexCard, IndicesEmptyState } from '@/components/IndexViz'
 import { ProjectList } from '@/components/ProjectList'
 import { projectsIntro } from '@/content/projects'
-import { indices, partnerLabels, trackRecordSections } from '@/content/site'
+import { partnerLabels, trackRecordSections } from '@/content/site'
+import { getIndices } from '@/lib/indices'
 
 type Props = { params: Promise<{ section: string }> }
 
@@ -258,7 +259,9 @@ function Clients() {
   )
 }
 
-function EconomicIntelligence() {
+async function EconomicIntelligence() {
+  const indices = await getIndices()
+  if (!indices.length) return <IndicesEmptyState compact />
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
       {indices.map((i) => (
@@ -298,7 +301,7 @@ function Publications() {
   )
 }
 
-const bodies: Record<string, ComponentType> = {
+const bodies: Record<string, () => ReactNode | Promise<ReactNode>> = {
   projects: Projects,
   'research-publications': Publications,
   'economic-intelligence': EconomicIntelligence,
@@ -308,6 +311,8 @@ const bodies: Record<string, ComponentType> = {
   testimonials: Testimonials,
   impact: Impact,
 }
+
+export const revalidate = 300
 
 export default async function TrackSectionPage({ params }: Props) {
   const { section } = await params

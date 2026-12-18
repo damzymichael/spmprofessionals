@@ -29,6 +29,8 @@ const lucideMap: Record<string, LucideIcon> = {
   handshake: L.Handshake,
   error: L.CircleAlert,
   description: L.FileText,
+  download: L.Download,
+  content_copy: L.Copy,
   check_circle: L.CircleCheck,
   workspace_premium: L.Award,
   work_history: L.History,

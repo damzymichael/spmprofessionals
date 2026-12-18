@@ -1,5 +1,6 @@
 import { journalPages } from './journal'
-import { indices, insightCategories, services, site, trackRecordSections } from './site'
+import { indexSeedData as indices } from '../seed/indices-data'
+import { insightCategories, services, site, trackRecordSections } from './site'
 
 export type SearchEntry = { title: string; href: string; type: string; excerpt: string }
 

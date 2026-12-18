@@ -1,11 +1,12 @@
 import { HeroVideo, HeroVideoToggle } from '@/components/HeroVideo'
-import { IndexCard } from '@/components/IndexViz'
+import { IndexCard, IndicesEmptyState } from '@/components/IndexViz'
 import { InsightCard } from '@/components/InsightCard'
 import { ProjectCard } from '@/components/ProjectCard'
 import { featuredProjects } from '@/content/projects'
 import { insightArticles } from '@/content/insights'
 import { ArrowLink, ButtonLink, CardLink, CtaBand, Section, SectionHeading } from '@/components/ui'
-import { indices, services, site } from '@/content/site'
+import { services, site } from '@/content/site'
+import { getIndices } from '@/lib/indices'
 import Image from 'next/image'
 import { FaStar } from 'react-icons/fa6'
 
@@ -46,7 +47,10 @@ const testimonials = [
   },
 ]
 
-export default function HomePage() {
+export const revalidate = 300
+
+export default async function HomePage() {
+  const indices = await getIndices()
   return (
     <>
       {/* 1. HERO */}
@@ -155,11 +159,15 @@ export default function HomePage() {
             </ArrowLink>
           }
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
-          {indices.map((i) => (
-            <IndexCard key={i.code} index={i} />
-          ))}
-        </div>
+        {indices.length ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            {indices.map((i) => (
+              <IndexCard key={i.code} index={i} />
+            ))}
+          </div>
+        ) : (
+          <IndicesEmptyState />
+        )}
       </Section>
 
       {/* 5. JOURNAL HIGHLIGHTS */}

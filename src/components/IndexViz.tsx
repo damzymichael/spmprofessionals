@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
-import type { IndexInfo } from '@/content/site'
+import type { IndexDownload, IndexInfo } from '@/content/site'
+import { site } from '@/content/site'
 import { Icon, cn } from './ui'
 
 /** Index family card: code, full name, purpose and coverage, with a hover-animated arrow. */
@@ -37,6 +38,20 @@ export function IndexCard({ index, compact }: { index: IndexInfo; compact?: bool
 /** Simple responsive line chart for an index series (SVG, no dependencies). */
 export function IndexChart({ index }: { index: IndexInfo }) {
   const data = index.series
+  if (data.length < 2) {
+    return (
+      <figure className="bg-surface border border-dashed border-placeholder-border rounded p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+        <ChartGhost />
+        <figcaption className="flex flex-col gap-gutter-xs items-center">
+          <span className="font-title text-title-lg text-text-primary">No series published yet</span>
+          <span className="font-body text-body-sm text-text-secondary max-w-prose">
+            The {index.code} series will appear here with its first confirmed release. Release
+            dates are listed in the release calendar.
+          </span>
+        </figcaption>
+      </figure>
+    )
+  }
   const W = 760
   const H = 320
   const pad = { top: 20, right: 24, bottom: 44, left: 48 }
@@ -64,15 +79,15 @@ export function IndexChart({ index }: { index: IndexInfo }) {
         <span className="font-label text-label-md text-text-primary">
           {index.code} — index points, {data[0].period} to {last.period}
         </span>
-        <span className="font-mono text-caption text-status-warning">
-          Illustrative series — not for citation
-        </span>
+        {index.seriesNote && (
+          <span className="font-mono text-caption text-status-warning">{index.seriesNote}</span>
+        )}
       </figcaption>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="w-full h-auto"
         role="img"
-        aria-label={`${index.name} illustrative series from ${data[0].period} (${data[0].value}) to ${last.period} (${last.value}).`}
+        aria-label={`${index.name} series from ${data[0].period} (${data[0].value}) to ${last.period} (${last.value}).`}
       >
         {ticks.map((t) => (
           <g key={t}>
@@ -145,5 +160,153 @@ export function IndexChart({ index }: { index: IndexInfo }) {
         </text>
       </svg>
     </figure>
+  )
+}
+
+/** Decorative flat-line chart used by empty states. */
+function ChartGhost({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 120 48" aria-hidden="true" className={cn('w-28 h-auto text-border-subtle', className)}>
+      {[8, 20, 32, 44].map((y) => (
+        <line key={y} x1="0" x2="120" y1={y} y2={y} stroke="currentColor" strokeWidth="1" />
+      ))}
+      <path
+        d="M2,34 L22,30 L42,32 L62,24 L82,26 L102,18 L118,20"
+        fill="none"
+        stroke="#ff5500"
+        strokeOpacity="0.45"
+        strokeWidth="2.5"
+        strokeDasharray="4 5"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+/**
+ * Shown wherever the index family is listed but no index is published yet
+ * (or the CMS is unreachable). Keeps the grid footprint with ghost cards so
+ * the section does not collapse.
+ */
+export function IndicesEmptyState({
+  slots = 4,
+  compact,
+  className,
+}: {
+  slots?: number
+  compact?: boolean
+  className?: string
+}) {
+  return (
+    <div className={cn('relative', className)}>
+      <div
+        aria-hidden="true"
+        className={cn(
+          'grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg',
+          slots >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-2',
+        )}
+      >
+        {Array.from({ length: slots }, (_, n) => (
+          <div
+            key={n}
+            className={cn(
+              'bg-soft-tint/60 border border-dashed border-placeholder-border border-t-4 border-t-border-subtle rounded flex flex-col gap-gutter-sm',
+              compact ? 'p-gutter-lg min-h-48' : 'p-gutter-xl min-h-56',
+            )}
+          >
+            <span className="h-7 w-16 rounded-sm bg-border-subtle/70" />
+            <span className="h-3.5 w-4/5 rounded-sm bg-border-subtle/60" />
+            {!compact && <span className="h-3 w-3/5 rounded-sm bg-border-subtle/40" />}
+            <span className="mt-auto h-2.5 w-2/5 rounded-sm bg-border-subtle/50" />
+          </div>
+        ))}
+      </div>
+      <div className="absolute inset-0 flex items-center justify-center p-gutter-md">
+        <div
+          role="status"
+          className="bg-surface/95 backdrop-blur-sm border border-border-subtle rounded-md shadow-md px-gutter-lg py-gutter-md max-w-md flex flex-col items-center text-center gap-gutter-xs"
+        >
+          <ChartGhost className="w-20" />
+          <p className="font-title text-title-md font-bold text-text-primary">
+            Indices are being prepared
+          </p>
+          <p className="font-body text-body-sm text-text-secondary text-pretty">
+            Our index family will be published here with full methodology. For early access or
+            data enquiries, email{' '}
+            <a
+              href={`mailto:${site.contact.email}`}
+              className="text-spm-tangerine underline underline-offset-2 hover:text-tangerine-ember"
+            >
+              {site.contact.email}
+            </a>
+            .
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const formatSize = (bytes: number | null) => {
+  if (!bytes) return null
+  return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1048576).toFixed(1)} MB`
+}
+
+/** One row per index document: downloadable when uploaded, clearly marked when not. */
+export function IndexDownloads({ downloads }: { downloads: IndexDownload[] }) {
+  return (
+    <ul className="flex flex-col gap-gutter-sm">
+      {downloads.map((d) =>
+        d.url ? (
+          <li key={d.key}>
+            <a
+              href={d.url}
+              download={d.filename ?? true}
+              target="_blank"
+              rel="noopener"
+              className="group flex items-center justify-between gap-gutter-md bg-surface border border-border-subtle rounded-sm p-gutter-md transition-all duration-300 hover:border-spm-tangerine hover:shadow-md"
+            >
+              <span className="flex items-center gap-gutter-sm min-w-0">
+                <span className="w-10 h-10 shrink-0 rounded-sm bg-spm-tangerine/10 text-spm-tangerine inline-flex items-center justify-center">
+                  <Icon name="description" className="text-[22px]" />
+                </span>
+                <span className="flex flex-col min-w-0">
+                  <span className="font-label text-label-md text-text-primary group-hover:text-spm-tangerine transition-colors">
+                    {d.label}
+                  </span>
+                  <span className="font-mono text-caption text-text-secondary truncate">
+                    PDF{formatSize(d.filesize) ? ` · ${formatSize(d.filesize)}` : ''}
+                  </span>
+                </span>
+              </span>
+              <span className="flex items-center gap-gutter-xs font-label text-label-sm text-text-primary group-hover:text-spm-tangerine transition-colors">
+                Download
+                <Icon name="download" className="text-[18px] transition-transform duration-300 group-hover:translate-y-0.5" />
+              </span>
+            </a>
+          </li>
+        ) : (
+          <li
+            key={d.key}
+            className="flex items-center justify-between gap-gutter-md bg-soft-tint border border-dashed border-placeholder-border rounded-sm p-gutter-md"
+          >
+            <span className="flex items-center gap-gutter-sm min-w-0">
+              <span className="w-10 h-10 shrink-0 rounded-sm bg-border-subtle/60 text-text-secondary inline-flex items-center justify-center">
+                <Icon name="description" className="text-[22px]" />
+              </span>
+              <span className="flex flex-col min-w-0">
+                <span className="font-label text-label-md text-text-secondary">{d.label}</span>
+                <span className="font-body text-body-sm text-text-secondary">
+                  Not yet available — published with the next release.
+                </span>
+              </span>
+            </span>
+            <span className="shrink-0 px-gutter-sm py-1 rounded-full border border-border-subtle font-mono text-caption uppercase tracking-widest text-text-secondary">
+              Coming soon
+            </span>
+          </li>
+        ),
+      )}
+    </ul>
   )
 }
