@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 
-import { CardLink, CtaBand, Icon, PageHero, Section, SectionHeading } from '@/components/ui'
-import { partnerLabels, trackRecordSections } from '@/content/site'
+import { TestimonialCard } from '@/components/Testimonials'
+import { ArrowLink, CardLink, CtaBand, Icon, PageHero, Section, SectionHeading } from '@/components/ui'
+import { experienceFacts, partnerLabels, trackRecordSections } from '@/content/site'
+import { getTestimonials } from '@/lib/testimonials'
 
 export const metadata: Metadata = {
   title: 'Projects, Case Studies & Impact │ SPM Professionals',
@@ -9,7 +11,10 @@ export const metadata: Metadata = {
     "Track Record demonstrates SPM Professionals' experience through documented assignments, research outputs, collaborations and results.",
 }
 
-export default function TrackRecordPage() {
+export const revalidate = 43200 // twice a day; admin edits refresh pages immediately
+
+export default async function TrackRecordPage() {
+  const [testimonial] = await getTestimonials()
   return (
     <>
       <PageHero
@@ -19,23 +24,48 @@ export default function TrackRecordPage() {
       />
 
       <Section id="our-experience">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
-          <div className="lg:col-span-7 flex flex-col gap-gutter-md max-w-prose">
-            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-navy">Our experience</h2>
-            <p className="font-body text-body-lg text-text-primary">
-              SPM Professionals brings together experience across economic and financial analysis, research, policy
-              advisory, organisational development, capacity building and development-focused assignments. Our
-              multidisciplinary approach allows us to work across sectors and engage with challenges that require both
-              technical analysis and practical understanding.
+        <div className="flex flex-col gap-gutter-xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+            <div className="lg:col-span-7 flex flex-col gap-gutter-md max-w-prose">
+              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-navy">Our experience</h2>
+              <p className="font-body text-body-lg text-text-primary">
+                SPM Professionals brings together experience across economic and financial analysis, research, policy
+                advisory, organisational development, capacity building and development-focused assignments. Our
+                multidisciplinary approach allows us to work across sectors and engage with challenges that require both
+                technical analysis and practical understanding.
+              </p>
+            </div>
+            <p className="lg:col-span-5 flex gap-gutter-sm items-start font-body text-body-sm text-text-secondary bg-porcelain-slate border border-border-subtle rounded-md p-gutter-md">
+              <Icon name="verified" className="text-[20px] text-deep-navy shrink-0 mt-0.5" />
+              <span>
+                Every figure states the period it covers and how it was counted, so it can be checked against our
+                records.
+              </span>
             </p>
           </div>
-          <div className="lg:col-span-5 bg-porcelain-slate border border-border-subtle rounded-md p-gutter-xl flex flex-col gap-gutter-sm">
-            <Icon name="verified" className="text-[28px] text-deep-navy" />
-            <p className="font-mono text-body-sm text-text-secondary">
-              [Verified years of operation, number of completed assignments, geographic reach, sectors served, team
-              capability and client categories — with the period and method used to calculate each figure]
-            </p>
-          </div>
+
+          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+            {experienceFacts.map((f) => (
+              <div
+                key={f.label}
+                className="group bg-surface border border-border-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-sm shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-spm-tangerine/40"
+              >
+                <div className="flex items-center justify-between gap-gutter-sm">
+                  <dt className="font-label text-label-md text-text-primary">{f.label}</dt>
+                  <span className="w-10 h-10 rounded-full bg-spm-tangerine/10 text-spm-tangerine inline-flex items-center justify-center shrink-0 transition-colors duration-300 group-hover:bg-spm-tangerine group-hover:text-on-primary">
+                    <Icon name={f.icon} className="text-[20px]" />
+                  </span>
+                </div>
+                <dd className="font-display text-headline-md lg:text-headline-lg text-deep-navy leading-tight">
+                  {f.value}
+                </dd>
+                <dd className="mt-auto pt-gutter-sm border-t border-border-subtle flex flex-col gap-1">
+                  <span className="font-mono text-caption uppercase tracking-widest text-spm-tangerine">{f.period}</span>
+                  <span className="font-body text-body-sm text-text-secondary text-pretty">{f.method}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </Section>
 
@@ -78,14 +108,19 @@ export default function TrackRecordPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
           <div className="flex flex-col gap-gutter-md">
             <h2 className="font-headline text-headline-md text-deep-navy">What clients say</h2>
-            <blockquote className="bg-soft-tint border border-border-subtle rounded-sm p-gutter-xl flex flex-col gap-gutter-md">
-              <Icon name="format_quote" className="text-[28px] text-deep-navy/30" />
-              <p className="font-headline text-body-lg text-text-primary">[Approved exact testimonial text]</p>
-              <footer className="font-body text-body-sm text-text-secondary pt-gutter-md border-t border-border-subtle">
-                <span className="block font-bold text-text-primary">[Full name]</span>
-                <span>[Position], [Organisation]</span>
-              </footer>
-            </blockquote>
+            {testimonial ? (
+              <TestimonialCard t={testimonial} />
+            ) : (
+              <div className="bg-soft-tint border border-dashed border-placeholder-border rounded-md p-gutter-xl flex flex-col gap-gutter-sm">
+                <Icon name="format_quote" className="text-[28px] text-deep-navy/30" />
+                <p className="font-body text-body-md text-text-secondary">
+                  Client feedback will appear here once testimonials are approved for publication.
+                </p>
+              </div>
+            )}
+            <ArrowLink href="/track-record/testimonials" className="self-start">
+              View all testimonials
+            </ArrowLink>
           </div>
           <div className="flex flex-col gap-gutter-md">
             <h2 className="font-headline text-headline-md text-deep-navy">How we label relationships</h2>

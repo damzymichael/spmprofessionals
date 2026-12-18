@@ -73,6 +73,7 @@ export interface Config {
     indices: Index;
     projects: Project;
     insights: Insight;
+    testimonials: Testimonial;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -86,6 +87,7 @@ export interface Config {
     indices: IndicesSelect<false> | IndicesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     insights: InsightsSelect<false> | InsightsSelect<true>;
+    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -402,6 +404,50 @@ export interface Insight {
   createdAt: string;
 }
 /**
+ * Client testimonials shown on /track-record/testimonials. Up to three marked "Show on home page" also appear on the home page. Publish only with permission.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: string;
+  /**
+   * The approved testimonial text, without quotation marks.
+   */
+  quote: string;
+  name: string;
+  /**
+   * Position, e.g. General Manager
+   */
+  role: string;
+  /**
+   * Optional. Shown after the role.
+   */
+  organisation?: string | null;
+  /**
+   * Stars shown (1–5). Leave empty to hide the stars.
+   */
+  rating?: number | null;
+  /**
+   * Optional square headshot. Initials are shown if empty.
+   */
+  photo?: (string | null) | Media;
+  /**
+   * Untick to hide this testimonial from the site.
+   */
+  published?: boolean | null;
+  /**
+   * The first three (by order) appear on the home page.
+   */
+  showOnHome?: boolean | null;
+  /**
+   * Lower numbers appear first.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -448,6 +494,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'insights';
         value: string | Insight;
+      } | null)
+    | ({
+        relationTo: 'testimonials';
+        value: string | Testimonial;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -633,6 +683,23 @@ export interface InsightsSelect<T extends boolean = true> {
   content?: T;
   published?: T;
   featured?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials_select".
+ */
+export interface TestimonialsSelect<T extends boolean = true> {
+  quote?: T;
+  name?: T;
+  role?: T;
+  organisation?: T;
+  rating?: T;
+  photo?: T;
+  published?: T;
+  showOnHome?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
