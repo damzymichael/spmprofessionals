@@ -84,9 +84,9 @@
     "semantic_hash": "180390ead6f0fc667f190e861b709c60"
   },
   "docs/OPERATIONS.md": {
-    "mtime": 1797603385.8313274,
-    "seen": 1797603391.9755595,
-    "ast_hash": "a59bcc82363cf8ca829a09f72fadcc67",
+    "mtime": 1797607266.4232213,
+    "seen": 1797607270.9095283,
+    "ast_hash": "59111940f3dcabb29b97368df7524f03",
     "semantic_hash": ""
   },
   "docs/SPM Professionals \u2013 Website Design Brief.md": {
@@ -630,9 +630,9 @@
     "semantic_hash": "f1e06a6ea66a19c2d3449a486ba5658b"
   },
   "src/app/(frontend)/error.tsx": {
-    "mtime": 1797600283.2401474,
-    "seen": 1797600309.689311,
-    "ast_hash": "4927d28cb268d6b9a3603f2684ca0ece",
+    "mtime": 1797607008.2562902,
+    "seen": 1797607270.9093342,
+    "ast_hash": "de64901c847391b3e020fa0d1f666de9",
     "semantic_hash": ""
   },
   "src/app/(frontend)/globals.css": {
@@ -780,15 +780,15 @@
     "semantic_hash": "e92120ed63790e60eb21b8a2f19a01de"
   },
   "src/app/(frontend)/track-record/[section]/page.tsx": {
-    "mtime": 1797604616.3933342,
-    "seen": 1797604621.4122276,
-    "ast_hash": "cb7bd8b69038c0193be18d320d72cc43",
+    "mtime": 1797607159.0127287,
+    "seen": 1797607270.909385,
+    "ast_hash": "480a6f8708600010f5cb5c9b0c32ea2d",
     "semantic_hash": ""
   },
   "src/app/(frontend)/track-record/page.tsx": {
-    "mtime": 1797604521.2367501,
-    "seen": 1797604621.4122298,
-    "ast_hash": "023cb2d7aa3f1d493e5b60d60ff2680a",
+    "mtime": 1797604753.0628922,
+    "seen": 1797607270.9093866,
+    "ast_hash": "d92ca1a7c330dfda0cf4b0f474d8a535",
     "semantic_hash": ""
   },
   "src/app/(payload)/admin/[[...segments]]/not-found.tsx": {
@@ -864,15 +864,15 @@
     "semantic_hash": "4509525464112c768cc352559e2955bd"
   },
   "src/payload-types.ts": {
-    "mtime": 1797603270.588328,
-    "seen": 1797603391.9755008,
-    "ast_hash": "1f78950042c5b700e3c1472d616fd192",
+    "mtime": 1797607134.794496,
+    "seen": 1797607270.909494,
+    "ast_hash": "089bea138f052ca01045b170f91329f7",
     "semantic_hash": ""
   },
   "src/payload.config.ts": {
-    "mtime": 1797603244.155804,
-    "seen": 1797603391.975504,
-    "ast_hash": "f9da6c5bb5159b720ef7e5d4d13e3eda",
+    "mtime": 1797607112.1697984,
+    "seen": 1797607270.9094958,
+    "ast_hash": "df8bfc058e9438e06b2c8dc38dea0161",
     "semantic_hash": ""
   },
   "scripts/generate-index-pdfs.ts": {
@@ -912,9 +912,9 @@
     "semantic_hash": ""
   },
   "src/seed/run.ts": {
-    "mtime": 1797603304.789684,
-    "seen": 1797603391.9755187,
-    "ast_hash": "1a00b2f872e21a760552c6a70e0397a1",
+    "mtime": 1797607112.183316,
+    "seen": 1797607270.9095047,
+    "ast_hash": "131e37bf3b000b2ee87a7f1cf8fe63bb",
     "semantic_hash": ""
   },
   "src/seed/seedIndices.ts": {
@@ -1032,9 +1032,9 @@
     "semantic_hash": ""
   },
   "src/seed/seedAll.ts": {
-    "mtime": 1797603244.1598022,
-    "seen": 1797603391.9755223,
-    "ast_hash": "e8d983c3f164b90173df3730037a8171",
+    "mtime": 1797607112.174793,
+    "seen": 1797607270.9095066,
+    "ast_hash": "6c3f04fc957081b31892cc48dba043fc",
     "semantic_hash": ""
   },
   "src/seed/seedProjects.ts": {
@@ -1113,6 +1113,36 @@
     "mtime": 1797603216.922292,
     "seen": 1797603391.9755402,
     "ast_hash": "7c329c36ca6e0fa0ac539a76ae7d1ca5",
+    "semantic_hash": ""
+  },
+  "src/collections/CaseStudies.ts": {
+    "mtime": 1797607110.2739694,
+    "seen": 1797607270.9094045,
+    "ast_hash": "9149ac778145bece06dd658c6b0fa9f8",
+    "semantic_hash": ""
+  },
+  "src/components/CaseStudies.tsx": {
+    "mtime": 1797607158.876587,
+    "seen": 1797607270.909421,
+    "ast_hash": "244814b9b7d55c3341462c29fcfb61c9",
+    "semantic_hash": ""
+  },
+  "src/lib/caseStudies.ts": {
+    "mtime": 1797607110.4490516,
+    "seen": 1797607270.9094803,
+    "ast_hash": "cb3b72d73da4fd987c4ebf87721c3843",
+    "semantic_hash": ""
+  },
+  "src/seed/case-studies-data.ts": {
+    "mtime": 1797607110.3285904,
+    "seen": 1797607270.9094973,
+    "ast_hash": "8b99ef340f87271d4e03713569a19f87",
+    "semantic_hash": ""
+  },
+  "src/seed/seedCaseStudies.ts": {
+    "mtime": 1797607207.3577595,
+    "seen": 1797607270.9095085,
+    "ast_hash": "1bfd049efc31c921377ce311e4ff261f",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -11,6 +11,8 @@ import { getProjects } from '@/lib/projects'
 import { partnerLabels, trackRecordSections } from '@/content/site'
 import { getIndices } from '@/lib/indices'
 import { getTestimonials } from '@/lib/testimonials'
+import { getCaseStudies } from '@/lib/caseStudies'
+import { CaseStudiesEmptyState, CaseStudyList } from '@/components/CaseStudies'
 import { TestimonialGrid, TestimonialsEmptyState } from '@/components/Testimonials'
 
 type Props = { params: Promise<{ section: string }> }
@@ -26,19 +28,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${t.title} │ Track Record`, description: t.intro }
 }
 
-const caseStudySections = [
-  'Title and sector',
-  'The challenge',
-  'Context and objectives',
-  "SPM's role",
-  'Approach and methodology',
-  'Key activities',
-  'Deliverables',
-  'Outcomes and supporting evidence',
-  'Lessons and limitations',
-  'Related work',
-]
-
 async function Projects() {
   const projects = await getProjects()
   return (
@@ -53,28 +42,17 @@ async function Projects() {
   )
 }
 
-function CaseStudies() {
+async function CaseStudies() {
+  const caseStudies = await getCaseStudies()
   return (
-    <>
+    <div className="flex flex-col gap-gutter-xl">
       <p className="font-body text-body-lg text-text-secondary max-w-prose">
-        Each case study follows a consistent structure. Where client confidentiality applies, the case study is
-        anonymised and identifying details are withheld.
+        A case study is only useful if it is honest about attribution. Each one sets out the challenge, method, outputs
+        and evidence, and states the limitation as well as the result. Where client confidentiality applies, the client
+        is withheld.
       </p>
-      <ol className="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
-        {caseStudySections.map((s, i) => (
-          <li key={s} className="flex items-start gap-gutter-sm bg-soft-tint border border-border-subtle rounded-sm p-gutter-md">
-            <span className="w-7 h-7 shrink-0 rounded-full bg-deep-navy text-on-secondary inline-flex items-center justify-center font-mono text-label-sm">
-              {i + 1}
-            </span>
-            <div className="flex flex-col">
-              <span className="font-label text-label-md text-deep-navy">{s}</span>
-              <span className="font-mono text-caption text-text-secondary">[To be supplied]</span>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <EmptyState title="[Published case studies to be supplied]" body="[Approved case studies will be listed here.]" />
-    </>
+      {caseStudies.length ? <CaseStudyList caseStudies={caseStudies} /> : <CaseStudiesEmptyState />}
+    </div>
   )
 }
 
@@ -223,7 +201,7 @@ function Partnerships() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
         {[1, 2, 3, 4].map((n) => (
           <div key={n} className="bg-soft-tint border border-border-subtle rounded p-gutter-lg flex flex-col gap-gutter-xs">
-            <Placeholder className="min-h-[80px]">[Logo]</Placeholder>
+            <Placeholder className="min-h-20">[Logo]</Placeholder>
             <span className="font-title text-title-lg text-deep-navy">[Organisation name]</span>
             <span className="font-mono text-caption text-text-secondary">[Relationship label] · [Period]</span>
           </div>

@@ -24,16 +24,16 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
             onClick={reset}
             className={`${button} bg-spm-tangerine text-on-primary hover:bg-tangerine-ember`}
           >
-            <RotateCcw className="size-[18px]" aria-hidden /> Try again
+            <RotateCcw className="size-4.5" aria-hidden /> Try again
           </button>
           <Link href="/" className={`${button} bg-midnight-navy text-on-secondary hover:bg-mid-navy`}>
-            <House className="size-[18px]" aria-hidden /> Return to homepage
+            <House className="size-4.5" aria-hidden /> Return to homepage
           </Link>
           <Link
             href="/contact"
             className={`${button} border border-midnight-navy bg-surface text-midnight-navy hover:border-spm-tangerine hover:text-spm-tangerine`}
           >
-            <Mail className="size-[18px]" aria-hidden /> Contact us
+            <Mail className="size-4.5" aria-hidden /> Contact us
           </Link>
         </div>
         {error.digest && (
