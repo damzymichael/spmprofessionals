@@ -74,6 +74,7 @@ export interface Config {
     projects: Project;
     insights: Insight;
     testimonials: Testimonial;
+    'case-studies': CaseStudy;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -88,6 +89,7 @@ export interface Config {
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     insights: InsightsSelect<false> | InsightsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -448,6 +450,56 @@ export interface Testimonial {
   createdAt: string;
 }
 /**
+ * Case studies shown on /track-record/case-studies. State the limitation as well as the result, and name the client only with approval.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies".
+ */
+export interface CaseStudy {
+  id: string;
+  title: string;
+  /**
+   * e.g. Public finance
+   */
+  sector: string;
+  role: string;
+  /**
+   * e.g. 2025
+   */
+  period: string;
+  location: string;
+  client: string;
+  challenge: string;
+  approach: string;
+  /**
+   * Deliverables, one per row.
+   */
+  outputs?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * What changed, with evidence.
+   */
+  outcome: string;
+  /**
+   * What the case study cannot claim (attribution, data gaps, sustainability).
+   */
+  limitations: string;
+  /**
+   * Untick to hide this case study from the site.
+   */
+  published?: boolean | null;
+  /**
+   * Lower numbers appear first.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -498,6 +550,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'testimonials';
         value: string | Testimonial;
+      } | null)
+    | ({
+        relationTo: 'case-studies';
+        value: string | CaseStudy;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -699,6 +755,32 @@ export interface TestimonialsSelect<T extends boolean = true> {
   photo?: T;
   published?: T;
   showOnHome?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies_select".
+ */
+export interface CaseStudiesSelect<T extends boolean = true> {
+  title?: T;
+  sector?: T;
+  role?: T;
+  period?: T;
+  location?: T;
+  client?: T;
+  challenge?: T;
+  approach?: T;
+  outputs?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
+  outcome?: T;
+  limitations?: T;
+  published?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
