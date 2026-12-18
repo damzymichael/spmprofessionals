@@ -3,13 +3,15 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { CtaBand, EmptyState, Icon, PageHero, Placeholder, Section } from '@/components/ui'
+import { CtaBand, EmptyState, PageHero, Placeholder, Section } from '@/components/ui'
 import { IndexCard, IndicesEmptyState } from '@/components/IndexViz'
 import { ProjectList } from '@/components/ProjectList'
 import { projectsIntro } from '@/content/projects'
 import { getProjects } from '@/lib/projects'
 import { partnerLabels, trackRecordSections } from '@/content/site'
 import { getIndices } from '@/lib/indices'
+import { getTestimonials } from '@/lib/testimonials'
+import { TestimonialGrid, TestimonialsEmptyState } from '@/components/Testimonials'
 
 type Props = { params: Promise<{ section: string }> }
 
@@ -76,22 +78,12 @@ function CaseStudies() {
   )
 }
 
-function Testimonials() {
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-      {[1, 2, 3].map((n) => (
-        <blockquote key={n} className="bg-soft-tint border border-border-subtle rounded-sm p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-          <div className="flex flex-col gap-gutter-sm">
-            <Icon name="format_quote" className="text-[28px] text-deep-navy/30" />
-            <p className="font-headline text-body-lg text-text-primary">“[Approved exact testimonial text.]”</p>
-          </div>
-          <footer className="font-body text-body-sm text-text-secondary pt-gutter-md border-t border-border-subtle">
-            <span className="block font-bold text-text-primary">[Full name]</span>
-            <span>[Position], [Organisation]</span>
-          </footer>
-        </blockquote>
-      ))}
-    </div>
+async function Testimonials() {
+  const testimonials = await getTestimonials()
+  return testimonials.length ? (
+    <TestimonialGrid testimonials={testimonials} />
+  ) : (
+    <TestimonialsEmptyState />
   )
 }
 
@@ -278,7 +270,7 @@ function Publications() {
     <>
       <div className="flex flex-wrap gap-gutter-sm">
         {['Publication type', 'Topic', 'Year', 'Author', 'Sector', 'Geography'].map((f) => (
-          <span key={f} className="inline-flex items-center min-h-[40px] px-gutter-md rounded-sm bg-porcelain-slate border border-border-subtle font-label text-label-sm text-text-secondary">
+          <span key={f} className="inline-flex items-center min-h-10 px-gutter-md rounded-sm bg-porcelain-slate border border-border-subtle font-label text-label-sm text-text-secondary">
             {f}: [All]
           </span>
         ))}

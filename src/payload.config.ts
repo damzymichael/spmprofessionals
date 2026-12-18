@@ -11,6 +11,7 @@ import { Documents } from './collections/Documents'
 import { Indices } from './collections/Indices'
 import { Projects } from './collections/Projects'
 import { Insights } from './collections/Insights'
+import { Testimonials } from './collections/Testimonials'
 import { seedAll } from './seed/seedAll'
 
 import { payloadCloudinaryPlugin } from '@jhb.software/payload-cloudinary-plugin'
@@ -26,7 +27,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Documents, Indices, Projects, Insights],
+  collections: [Users, Media, Documents, Indices, Projects, Insights, Testimonials],
   editor: lexicalEditor(),
   secret: env.PAYLOAD_SECRET || '',
   typescript: {

@@ -426,6 +426,56 @@ export const trackRecordSections: TrackSection[] = [
   },
 ]
 
+/**
+ * Headline facts for "Our experience" on /track-record. Years, assignments and clients match
+ * the Impact indicators; reach, sectors, team and client categories are ILLUSTRATIVE
+ * placeholders to be replaced with SPM's verified figures before launch.
+ */
+export const experienceFacts = [
+  {
+    icon: 'work_history',
+    value: '15+',
+    label: 'Years of operation',
+    period: '2010 – 2025',
+    method: 'Counted from incorporation to the end of the 2025 financial year.',
+  },
+  {
+    icon: 'fact_check',
+    value: '1,262',
+    label: 'Completed assignments',
+    period: 'Since inception to 2025',
+    method: 'Contracts closed with a signed completion or final-deliverable acceptance.',
+  },
+  {
+    icon: 'map',
+    value: '6 countries',
+    label: 'Geographic reach',
+    period: '2015 – 2025',
+    method: 'Nigeria (28 of 36 states and the FCT) plus five countries in West Africa, counted where an assignment had fieldwork or a delivery site.',
+  },
+  {
+    icon: 'interests',
+    value: '12',
+    label: 'Sectors served',
+    period: '2015 – 2025',
+    method: 'Assignments grouped by the client’s primary sector (ISIC section).',
+  },
+  {
+    icon: 'groups',
+    value: '45+',
+    label: 'Specialists and associates',
+    period: 'As at December 2025',
+    method: 'Full-time staff plus associates engaged on at least one assignment in the year.',
+  },
+  {
+    icon: 'account_balance',
+    value: '5',
+    label: 'Client categories',
+    period: 'Since inception to 2025',
+    method: 'Government · Development partners · Private sector · Financial institutions · Non-profits.',
+  },
+]
+
 export const partnerLabels = [
   'Institutional partner',
   'Research collaborator',

@@ -4,13 +4,14 @@ import { InsightCard } from '@/components/InsightCard'
 import { ProjectCard } from '@/components/ProjectCard'
 import { InsightsEmptyState } from '@/components/InsightsEmptyState'
 import { ProjectsEmptyState } from '@/components/ProjectsEmptyState'
+import { TestimonialGrid, TestimonialsEmptyState } from '@/components/Testimonials'
 import { ArrowLink, ButtonLink, CardLink, CtaBand, Section, SectionHeading } from '@/components/ui'
 import { services, site } from '@/content/site'
 import { getIndices } from '@/lib/indices'
 import { getInsights } from '@/lib/insights'
 import { getFeaturedProjects } from '@/lib/projects'
+import { getTestimonials } from '@/lib/testimonials'
 import Image from 'next/image'
-import { FaStar } from 'react-icons/fa6'
 
 const partnerLogos = [
   { file: 'cbn-logo.webp', name: 'Central Bank of Nigeria' },
@@ -25,37 +26,14 @@ const partnerLogos = [
   })),
 ]
 
-const testimonials = [
-  {
-    name: 'Boluwatife Lounge',
-    role: 'GM, Arith & Paul Media',
-    image: '/images/testimonials/boluwatife-lounge.webp',
-    quote:
-      'Working with SPM was a turning point for us. Their guidance improved our financial structure, empowered our workforce, and helped us achieve significant and measurable operational improvements.',
-  },
-  {
-    name: 'Joan',
-    role: 'HR. Media Treat',
-    image: '/images/testimonials/joan.webp',
-    quote:
-      'SPM exceeded our expectations with practical insights and strategic recommendations that greatly improved our operations, strengthened our team, and positioned our organization for long-term success.',
-  },
-  {
-    name: 'Grace Daodu',
-    role: 'Business Developer',
-    image: '/images/testimonials/grace-daodu.webp',
-    quote:
-      'Their expertise helped us refine our business processes and increase efficiency across departments. SPM delivered exceptional value and truly understood our organizational challenges and goals.',
-  },
-]
-
 export const revalidate = 43200 // twice a day; admin edits refresh pages immediately
 
 export default async function HomePage() {
-  const [indices, featuredProjects, latestInsights] = await Promise.all([
+  const [indices, featuredProjects, latestInsights, testimonials] = await Promise.all([
     getIndices(),
     getFeaturedProjects(),
     getInsights({ limit: 3 }),
+    getTestimonials({ home: true }),
   ])
   return (
     <>
@@ -318,44 +296,11 @@ export default async function HomePage() {
       {/* 10. TESTIMONIALS */}
       <Section id="testimonials">
         <SectionHeading title="What Our Clients Say About Us" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          {testimonials.map((t) => (
-            <figure
-              key={t.name}
-              className="bg-surface border border-border-subtle rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-            >
-              <div className="flex flex-col gap-gutter-md">
-                <div
-                  className="flex gap-0.5 text-spm-tangerine"
-                  role="img"
-                  aria-label="Rated 5 out of 5"
-                >
-                  {Array.from({ length: 5 }, (_, n) => (
-                    <FaStar key={n} aria-hidden="true" className="w-4 h-4" />
-                  ))}
-                </div>
-                <blockquote className="font-body text-body-md text-text-primary italic text-pretty">
-                  &ldquo;{t.quote}&rdquo;
-                </blockquote>
-              </div>
-              <figcaption className="flex items-center gap-gutter-md">
-                <Image
-                  src={t.image}
-                  alt={t.name}
-                  width={56}
-                  height={56}
-                  className="w-14 h-14 rounded-full object-cover object-top shrink-0"
-                />
-                <div className="flex flex-col">
-                  <span className="font-title text-title-lg font-normal text-text-primary">
-                    {t.name}
-                  </span>
-                  <span className="font-body text-body-sm text-text-secondary">{t.role}</span>
-                </div>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        {testimonials.length ? (
+          <TestimonialGrid testimonials={testimonials} />
+        ) : (
+          <TestimonialsEmptyState />
+        )}
       </Section>
 
       {/* 11. CLOSING CTA */}
