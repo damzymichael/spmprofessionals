@@ -13,6 +13,7 @@ import { Projects } from './collections/Projects'
 import { Insights } from './collections/Insights'
 import { Testimonials } from './collections/Testimonials'
 import { Partners } from './collections/Partners'
+import { Leadership } from './collections/Leadership'
 import { CaseStudies } from './collections/CaseStudies'
 import { PublicationTopics } from './collections/research/PublicationTopics'
 import { PublicationTypes } from './collections/research/PublicationTypes'
@@ -32,7 +33,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Documents, Indices, Projects, Insights, Testimonials, Partners, CaseStudies, Publications, PublicationTypes, PublicationTopics],
+  collections: [Users, Media, Documents, Indices, Projects, Insights, Testimonials, Partners, Leadership, CaseStudies, Publications, PublicationTypes, PublicationTopics],
   editor: lexicalEditor(),
   secret: env.PAYLOAD_SECRET || '',
   typescript: {

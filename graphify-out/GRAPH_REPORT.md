@@ -1,24 +1,24 @@
 # Graph Report - spm_professionals  (2026-12-20)
 
 ## Corpus Check
-- 136 files · ~143,166 words
+- 140 files · ~144,374 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 4, .example 1, .csv 1)
 
 ## Summary
-- 884 nodes · 1995 edges · 45 communities (37 shown, 8 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 78 edges (avg confidence: 0.85)
+- 901 nodes · 2037 edges · 52 communities (43 shown, 9 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 81 edges (avg confidence: 0.85)
 - Token cost: 601,546 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a2b57580`
+- Built from commit: `bae24cbd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- ui.tsx
+- ResearchDetail.tsx
 - [section]/page.tsx
-- about/page.tsx
+- PageHero
 - Partners.ts
 - (payload)/layout.tsx
 - Prototype About & Contact
@@ -39,7 +39,7 @@
 - Economic Indices
 - generate-index-pdfs.ts
 - Prettier Config
-- lib/projects.ts
+- ui.tsx
 - Brand Logo & Favicon
 - Graphify Instructions
 - CaseStudies.ts
@@ -47,27 +47,34 @@
 - PostCSS Config
 - Contact Page Spec
 - Vision, Mission & Values
-- (frontend)/page.tsx
-- Projects.ts
+- leadership.ts
+- Forms.tsx
 - seedCaseStudies.ts
 - seedPublications.ts
 - Indices.ts
-- Icon
+- (frontend)/layout.tsx
 - next-sitemap@^4.2.3
+- reports/[slug]/page.tsx
 - eslint-config-next
 - @payloadcms/db-mongodb
+- Icon
+- services/[slug]/page.tsx
 - Testimonials.ts
 - site.ts
-- Forms.tsx
+- lib/research.ts
+- careers/page.tsx
 - seedInsights.ts
+- Insights.ts
+- Leadership.ts
+- projects-data.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `Icon()` - 74 edges
-2. `next` - 57 edges
+2. `next` - 58 edges
 3. `PageHero()` - 51 edges
 4. `Section()` - 47 edges
 5. `cn()` - 45 edges
-6. `payload` - 37 edges
+6. `payload` - 40 edges
 7. `CtaBand()` - 25 edges
 8. `HomePage()` - 23 edges
 9. `Doc` - 19 edges
@@ -97,23 +104,23 @@
 - **SPM-JARD manuscript submission flow** — prototype_spm_jard_journal_index_page, prototype_spm_jard_journal_author_guildelines_page, prototype_spm_jard_journal_submit_manuscript_page, prototype_spm_jard_journal_submit_manuscript_eight_step_submission [INFERRED 0.85]
 - **HTML prototype pages sharing nav, tokens and footer** — prototype_index_homepage, prototype_404_page, prototype_error_page, prototype_about_page, prototype_contact_page, prototype_insights_index_insights_page, prototype_insights_article_template_article_page [INFERRED 0.95]
 
-## Communities (45 total, 8 thin omitted)
+## Communities (52 total, 9 thin omitted)
 
-### Community 0 - "ui.tsx"
-Cohesion: 0.05
-Nodes (78): next, AboutPage(), JournalPage(), metadata, items, KnowledgeEngagementPage(), metadata, metadata (+70 more)
+### Community 0 - "ResearchDetail.tsx"
+Cohesion: 0.12
+Nodes (23): FundedProjectsPage(), metadata, metadata, ReportsPage(), revalidate, metadata, revalidate, WorkingPapersPage() (+15 more)
 
 ### Community 1 - "[section]/page.tsx"
-Cohesion: 0.12
-Nodes (16): bodies, CaseStudies(), impactIndicators, outcomeAreas, Props, Publications(), revalidate, Block() (+8 more)
+Cohesion: 0.05
+Nodes (59): lucide-react@^1.90.0, lucide-react, metadata, revalidate, valueIcons, values, HomePage(), revalidate (+51 more)
 
-### Community 2 - "about/page.tsx"
-Cohesion: 0.15
-Nodes (16): lucide-react@^1.90.0, lucide-react, leadership, metadata, revalidate, valueIcons, values, Partnerships() (+8 more)
+### Community 2 - "PageHero"
+Cohesion: 0.16
+Nodes (27): AboutPage(), JournalPage(), metadata, KnowledgeEngagementPage(), PrivacyPage(), EconomicIntelligencePage(), collections, metadata (+19 more)
 
 ### Community 3 - "Partners.ts"
-Cohesion: 0.24
-Nodes (8): afterChange(), afterDelete(), PartnerRelationship, partnerRelationships, Partners, revalidate(), PartnerSeed, partnerSeedData
+Cohesion: 0.15
+Nodes (12): afterChange(), afterDelete(), PartnerRelationship, partnerRelationships, Partners, revalidate(), afterChange(), afterDelete() (+4 more)
 
 ### Community 4 - "(payload)/layout.tsx"
 Cohesion: 0.08
@@ -133,7 +140,7 @@ Nodes (28): Checklist progress counter script, Declarations (funding, conflicts,
 
 ### Community 8 - "[category]/[slug]/page.tsx"
 Cohesion: 0.10
-Nodes (31): @payloadcms/richtext-lexical@^3.96.0, @payloadcms/richtext-lexical, InsightCategoryPage(), Props, revalidate, dynamicParams, generateMetadata(), InsightArticlePage() (+23 more)
+Nodes (32): @payloadcms/richtext-lexical@^3.96.0, @payloadcms/richtext-lexical, InsightCategoryPage(), Props, revalidate, dynamicParams, generateMetadata(), InsightArticlePage() (+24 more)
 
 ### Community 9 - "Dev Tooling Dependencies"
 Cohesion: 0.10
@@ -145,19 +152,19 @@ Nodes (20): compilerOptions, allowJs, baseUrl, esModuleInterop, incremental, iso
 
 ### Community 11 - "payload-types.ts"
 Cohesion: 0.06
-Nodes (31): Auth, CaseStudiesSelect, CollectionsWidget, Config, DocumentsSelect, IndicesSelect, InsightsSelect, MediaSelect (+23 more)
+Nodes (30): Auth, CaseStudiesSelect, CollectionsWidget, Config, DocumentsSelect, IndicesSelect, InsightsSelect, LeadershipSelect (+22 more)
 
 ### Community 12 - "dependencies"
 Cohesion: 0.11
 Nodes (19): dependencies, cross-env@^10.1.0, graphql@^16.15.0, @jhb.software/payload-cloudinary-plugin@^0.2.1, next@16.4.6, nodemailer@^10.6.7, payload@^3.96.0, @payloadcms/next@^3.96.0 (+11 more)
 
 ### Community 13 - "Payload & Cloudinary Stack"
-Cohesion: 0.16
-Nodes (14): payload, Documents, Media, Publications, PublicationTopics, PublicationTypes, researchHooks, revalidateResearch() (+6 more)
+Cohesion: 0.17
+Nodes (14): payload, Documents, Media, Publications, PublicationTopics, PublicationTypes, researchHooks, slugify() (+6 more)
 
 ### Community 14 - "seedAll.ts"
-Cohesion: 0.14
-Nodes (14): ProjectSeed, projectSeedData, Options, seedAll(), seedCaseStudies(), LOGO_DIR, logoId(), seedPartners() (+6 more)
+Cohesion: 0.13
+Nodes (17): LeadershipSeed, leadershipSeedData, Options, seedAll(), seedCaseStudies(), PHOTO_DIR, photoId(), seedLeadership() (+9 more)
 
 ### Community 15 - "Research Hub Prototype"
 Cohesion: 0.12
@@ -191,29 +198,29 @@ Nodes (21): Doc, draw(), enc(), GREY, methodology(), NAVY, OUT, releaseBriefing(
 Cohesion: 0.40
 Nodes (4): printWidth, semi, singleQuote, trailingComma
 
-### Community 23 - "lib/projects.ts"
-Cohesion: 0.48
-Nodes (6): Projects(), getFeaturedProjects(), getProjects(), payloadClient(), toProject(), Project
+### Community 23 - "ui.tsx"
+Cohesion: 0.12
+Nodes (14): next, react, AcademyPage(), metadata, items, metadata, metadata, topics (+6 more)
 
 ### Community 24 - "Brand Logo & Favicon"
 Cohesion: 0.50
 Nodes (4): Hexagonal S-shaped Favicon (white on black, light/dark variants), prefers-color-scheme Light/Dark Icon Switching, SPM Brand Logo (white serif italic SPM on black, orange square and underline), SPM Orange Accent Color (#FF5500-ish)
 
 ### Community 27 - "CaseStudies.ts"
-Cohesion: 0.25
-Nodes (8): afterChange(), afterDelete(), CaseStudies, revalidate(), afterChange(), afterDelete(), Insights, revalidate()
+Cohesion: 0.60
+Nodes (4): afterChange(), afterDelete(), CaseStudies, revalidate()
 
 ### Community 28 - "package.json"
 Cohesion: 0.14
 Nodes (13): @hookform/resolvers@^7.0.21, sharp@^0.35.6, zod@^4.6.7, description, engines, node, name, private (+5 more)
 
-### Community 32 - "(frontend)/page.tsx"
-Cohesion: 0.19
-Nodes (16): HomePage(), revalidate, Testimonials(), HeroVideo(), HeroVideoToggle(), slides, PartnerMarquee(), initials() (+8 more)
+### Community 32 - "leadership.ts"
+Cohesion: 0.40
+Nodes (5): getLeadership(), TeamMember, toMember(), Leadership, Media
 
-### Community 33 - "Projects.ts"
-Cohesion: 0.60
-Nodes (4): afterChange(), afterDelete(), Projects, revalidate()
+### Community 33 - "Forms.tsx"
+Cohesion: 0.14
+Nodes (14): ContactPage(), details, mapQuery, metadata, CareerApplicationForm(), validate(), ContactForm(), ENDPOINTS (+6 more)
 
 ### Community 35 - "seedPublications.ts"
 Cohesion: 0.33
@@ -223,29 +230,53 @@ Nodes (7): PublicationSeed, publicationSeedData, publicationTopicSeedData, Publi
 Cohesion: 0.47
 Nodes (4): afterChange(), afterDelete(), Indices, revalidate()
 
-### Community 37 - "Icon"
-Cohesion: 0.10
-Nodes (31): react, AcademyPage(), metadata, anchor(), Block(), JournalSubPage(), Props, CopyButton() (+23 more)
+### Community 37 - "(frontend)/layout.tsx"
+Cohesion: 0.08
+Nodes (28): react-icons@^5.7.0, react-icons, crimsonPro, lato, metadata, RootLayout(), splineSansMono, Footer() (+20 more)
+
+### Community 39 - "reports/[slug]/page.tsx"
+Cohesion: 0.15
+Nodes (15): dynamicParams, generateMetadata(), Page(), Props, revalidate, SECTION, dynamicParams, generateMetadata() (+7 more)
 
 ### Community 40 - "eslint-config-next"
 Cohesion: 0.50
 Nodes (3): eslintConfig, eslint-config-next@16.4.6, eslint-config-next
+
+### Community 42 - "Icon"
+Cohesion: 0.26
+Nodes (10): anchor(), Block(), JournalSubPage(), Props, metadata, ServicesPage(), CopyButton(), cn() (+2 more)
+
+### Community 43 - "services/[slug]/page.tsx"
+Cohesion: 0.22
+Nodes (7): H2(), Props, related, sections, ServicePage(), ServiceDetail, serviceDetails
 
 ### Community 44 - "Testimonials.ts"
 Cohesion: 0.60
 Nodes (4): afterChange(), afterDelete(), revalidate(), Testimonials
 
 ### Community 45 - "site.ts"
-Cohesion: 0.05
-Nodes (56): react-icons@^5.7.0, react-icons, crimsonPro, lato, metadata, RootLayout(), splineSansMono, EconomicIntelligencePage() (+48 more)
+Cohesion: 0.07
+Nodes (38): indexFamilyHeading(), metadata, NUMBER_WORDS, revalidate, dynamicParams, formatDate(), generateMetadata(), IndexPage() (+30 more)
 
-### Community 47 - "Forms.tsx"
-Cohesion: 0.06
-Nodes (41): CareersPage(), metadata, BulletList(), dynamicParams, generateMetadata(), Props, VacancyPage(), ContactPage() (+33 more)
+### Community 46 - "lib/research.ts"
+Cohesion: 0.40
+Nodes (5): formatResearchDate(), toRecord(), Publication, PublicationTopic, PublicationType
+
+### Community 47 - "careers/page.tsx"
+Cohesion: 0.15
+Nodes (19): CareersPage(), metadata, BulletList(), dynamicParams, generateMetadata(), Props, VacancyPage(), NotFound() (+11 more)
 
 ### Community 48 - "seedInsights.ts"
 Cohesion: 0.17
 Nodes (15): articleToRichText(), block(), bodyNodes(), editorState(), Node, paragraphs(), plainTextToRichText(), textNode() (+7 more)
+
+### Community 49 - "Insights.ts"
+Cohesion: 0.60
+Nodes (4): afterChange(), afterDelete(), Insights, revalidate()
+
+### Community 50 - "Leadership.ts"
+Cohesion: 0.60
+Nodes (4): afterChange(), afterDelete(), Leadership, revalidate()
 
 ## Ambiguous Edges - Review These
 - `Hexagonal S-shaped Favicon (white on black, light/dark variants)` → `SPM Brand Logo (white serif italic SPM on black, orange square and underline)`  [AMBIGUOUS]
@@ -253,24 +284,24 @@ Nodes (15): articleToRichText(), block(), bodyNodes(), editorState(), Node, para
 
 ## Knowledge Gaps
 - **92 isolated node(s):** `Funded Projects`, `Working Papers and Policy Briefs`, `Abstract`, `Citation`, `Keywords` (+87 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 344 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 347 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `ui.tsx` to `(frontend)/page.tsx`, `[section]/page.tsx`, `about/page.tsx`, `Partners.ts`, `(payload)/layout.tsx`, `Icon`, `Indices.ts`, `Projects.ts`, `[category]/[slug]/page.tsx`, `dependencies`, `site.ts`, `Payload & Cloudinary Stack`, `Forms.tsx`, `Testimonials.ts`, `CaseStudies.ts`, `package.json`?**
+- **Why does `next` connect `ui.tsx` to `ResearchDetail.tsx`, `[section]/page.tsx`, `PageHero`, `Partners.ts`, `(payload)/layout.tsx`, `[category]/[slug]/page.tsx`, `dependencies`, `CaseStudies.ts`, `package.json`, `Forms.tsx`, `Indices.ts`, `(frontend)/layout.tsx`, `reports/[slug]/page.tsx`, `Icon`, `services/[slug]/page.tsx`, `Testimonials.ts`, `site.ts`, `careers/page.tsx`, `Insights.ts`, `Leadership.ts`?**
   _High betweenness centrality (0.158) - this node is a cross-community bridge._
 - **What connects `Funded Projects`, `Working Papers and Policy Briefs`, `Abstract` to the rest of the system?**
   _92 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `ui.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.05088265835929388 - nodes in this community are weakly interconnected._
-- **Why does `payload` connect `Payload & Cloudinary Stack` to `ui.tsx`, `[section]/page.tsx`, `about/page.tsx`, `Partners.ts`, `(payload)/layout.tsx`, `[category]/[slug]/page.tsx`, `dependencies`, `seedAll.ts`, `generate-index-pdfs.ts`, `lib/projects.ts`, `CaseStudies.ts`, `package.json`, `(frontend)/page.tsx`, `Projects.ts`, `seedCaseStudies.ts`, `seedPublications.ts`, `Indices.ts`, `Testimonials.ts`, `site.ts`, `seedInsights.ts`?**
-  _High betweenness centrality (0.093) - this node is a cross-community bridge._
+- **Should `ResearchDetail.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.12310606060606061 - nodes in this community are weakly interconnected._
+- **Why does `payload` connect `Payload & Cloudinary Stack` to `[section]/page.tsx`, `Partners.ts`, `(payload)/layout.tsx`, `[category]/[slug]/page.tsx`, `dependencies`, `seedAll.ts`, `generate-index-pdfs.ts`, `CaseStudies.ts`, `package.json`, `leadership.ts`, `seedCaseStudies.ts`, `seedPublications.ts`, `Indices.ts`, `reports/[slug]/page.tsx`, `Testimonials.ts`, `lib/research.ts`, `seedInsights.ts`, `Insights.ts`, `Leadership.ts`, `projects-data.ts`?**
+  _High betweenness centrality (0.102) - this node is a cross-community bridge._
 - **Should `[section]/page.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.12318840579710146 - nodes in this community are weakly interconnected._
-- **Why does `SPM Professionals static website (Next.js 16 + Tailwind 4)` connect `Prototype About & Contact` to `Icon`?**
-  _High betweenness centrality (0.059) - this node is a cross-community bridge._
+  _Cohesion score 0.053703703703703705 - nodes in this community are weakly interconnected._
+- **Why does `SPM Professionals static website (Next.js 16 + Tailwind 4)` connect `Prototype About & Contact` to `(frontend)/layout.tsx`?**
+  _High betweenness centrality (0.058) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

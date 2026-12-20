@@ -84,9 +84,9 @@
     "semantic_hash": "180390ead6f0fc667f190e861b709c60"
   },
   "docs/OPERATIONS.md": {
-    "mtime": 1797735350.2061746,
-    "seen": 1797735354.8627381,
-    "ast_hash": "5573154724a38d2c5d339dbc88fc2cb9",
+    "mtime": 1797752159.8219628,
+    "seen": 1797752170.6794953,
+    "ast_hash": "54102926fa5ac527afcae92bfa9d2c06",
     "semantic_hash": ""
   },
   "docs/SPM Professionals \u2013 Website Design Brief.md": {
@@ -606,9 +606,9 @@
     "semantic_hash": "84a9eb33359a803409b5efc0e9ca4a8e"
   },
   "src/app/(frontend)/about/page.tsx": {
-    "mtime": 1797735227.5009696,
-    "seen": 1797735354.8618495,
-    "ast_hash": "dc5d22a2774e66be820ae69ed929843a",
+    "mtime": 1797752068.1161067,
+    "seen": 1797752170.679243,
+    "ast_hash": "438ff431c287697bff5b1e13318a36f4",
     "semantic_hash": ""
   },
   "src/app/(frontend)/academy/page.tsx": {
@@ -864,15 +864,15 @@
     "semantic_hash": "4509525464112c768cc352559e2955bd"
   },
   "src/payload-types.ts": {
-    "mtime": 1797735144.1497266,
-    "seen": 1797735354.862586,
-    "ast_hash": "50dce05ff06b506c14335e8788a1614e",
+    "mtime": 1797752060.639402,
+    "seen": 1797752170.6794455,
+    "ast_hash": "26049dbeff318f47cc9b6f8f8ee6e93d",
     "semantic_hash": ""
   },
   "src/payload.config.ts": {
-    "mtime": 1797735129.7131822,
-    "seen": 1797735354.862593,
-    "ast_hash": "235a3868ca5f23719914d2a4b15d99f2",
+    "mtime": 1797752039.9235528,
+    "seen": 1797752170.6794474,
+    "ast_hash": "ca1945e4324a75b5aa550d1f523c506a",
     "semantic_hash": ""
   },
   "scripts/generate-index-pdfs.ts": {
@@ -912,9 +912,9 @@
     "semantic_hash": ""
   },
   "src/seed/run.ts": {
-    "mtime": 1797735134.0623488,
-    "seen": 1797735354.8626459,
-    "ast_hash": "970760bf39bd0511c9efe8506f3b6528",
+    "mtime": 1797752040.6304722,
+    "seen": 1797752170.6794636,
+    "ast_hash": "ec5297493038a8e11b7c05966b4cf99e",
     "semantic_hash": ""
   },
   "src/seed/seedIndices.ts": {
@@ -1032,9 +1032,9 @@
     "semantic_hash": ""
   },
   "src/seed/seedAll.ts": {
-    "mtime": 1797735129.7685192,
-    "seen": 1797735354.862651,
-    "ast_hash": "408d3b2f5fb7e9ded8948bd827f3b672",
+    "mtime": 1797752040.2506495,
+    "seen": 1797752170.6794655,
+    "ast_hash": "f4de9ee802b70e28afd99ec79663baf4",
     "semantic_hash": ""
   },
   "src/seed/seedProjects.ts": {
@@ -1227,6 +1227,30 @@
     "mtime": 1797735129.516471,
     "seen": 1797735354.8626778,
     "ast_hash": "37df8fcc092ef6baa8ca4b3d6bc15576",
+    "semantic_hash": ""
+  },
+  "src/collections/Leadership.ts": {
+    "mtime": 1797752021.2609699,
+    "seen": 1797752170.6793332,
+    "ast_hash": "5cb80cbbba45ffe3674a6ea953707e88",
+    "semantic_hash": ""
+  },
+  "src/lib/leadership.ts": {
+    "mtime": 1797752039.510542,
+    "seen": 1797752170.6794324,
+    "ast_hash": "ab5c32792949648726c6892ccf1a8db4",
+    "semantic_hash": ""
+  },
+  "src/seed/leadership-data.ts": {
+    "mtime": 1797752068.176477,
+    "seen": 1797752170.6794553,
+    "ast_hash": "77b32a9c7c2fcb6bd9b48b4d997daf77",
+    "semantic_hash": ""
+  },
+  "src/seed/seedLeadership.ts": {
+    "mtime": 1797752039.7640772,
+    "seen": 1797752170.6794736,
+    "ast_hash": "61549c4cbc9db260d497e9c6fae5742d",
     "semantic_hash": ""
   },
   "package-lock.json": {

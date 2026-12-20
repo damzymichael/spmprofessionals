@@ -75,6 +75,7 @@ export interface Config {
     insights: Insight;
     testimonials: Testimonial;
     partners: Partner;
+    leadership: Leadership;
     'case-studies': CaseStudy;
     publications: Publication;
     'publication-types': PublicationType;
@@ -94,6 +95,7 @@ export interface Config {
     insights: InsightsSelect<false> | InsightsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     partners: PartnersSelect<false> | PartnersSelect<true>;
+    leadership: LeadershipSelect<false> | LeadershipSelect<true>;
     'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
     publications: PublicationsSelect<false> | PublicationsSelect<true>;
     'publication-types': PublicationTypesSelect<false> | PublicationTypesSelect<true>;
@@ -512,6 +514,47 @@ export interface Partner {
   createdAt: string;
 }
 /**
+ * Leadership team profiles on the About page, shown in the order they were added.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leadership".
+ */
+export interface Leadership {
+  id: string;
+  name: string;
+  /**
+   * e.g. Head of Research
+   */
+  title: string;
+  /**
+   * Portrait headshot. It is cropped to a 4:5 frame, keeping the top of the image.
+   */
+  photo: string | Media;
+  /**
+   * Optional. The LinkedIn icon is hidden if empty.
+   */
+  linkedin?: string | null;
+  /**
+   * Separate paragraphs with a blank line. The first paragraph is always shown; the rest appear under "Read full bio".
+   */
+  bio: string;
+  /**
+   * Short tags shown at the bottom of the card, e.g. Public finance.
+   */
+  expertise?:
+    | {
+        area: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Untick to hide this profile from the site.
+   */
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Case studies shown on /track-record/case-studies. State the limitation as well as the result, and name the client only with approval.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -727,6 +770,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'partners';
         value: string | Partner;
+      } | null)
+    | ({
+        relationTo: 'leadership';
+        value: string | Leadership;
       } | null)
     | ({
         relationTo: 'case-studies';
@@ -962,6 +1009,26 @@ export interface PartnersSelect<T extends boolean = true> {
   published?: T;
   showOnHome?: T;
   showOnAbout?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leadership_select".
+ */
+export interface LeadershipSelect<T extends boolean = true> {
+  name?: T;
+  title?: T;
+  photo?: T;
+  linkedin?: T;
+  bio?: T;
+  expertise?:
+    | T
+    | {
+        area?: T;
+        id?: T;
+      };
+  published?: T;
   updatedAt?: T;
   createdAt?: T;
 }
