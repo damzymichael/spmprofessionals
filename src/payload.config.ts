@@ -13,6 +13,9 @@ import { Projects } from './collections/Projects'
 import { Insights } from './collections/Insights'
 import { Testimonials } from './collections/Testimonials'
 import { CaseStudies } from './collections/CaseStudies'
+import { PublicationTopics } from './collections/research/PublicationTopics'
+import { PublicationTypes } from './collections/research/PublicationTypes'
+import { Publications } from './collections/research/Publications'
 import { seedAll } from './seed/seedAll'
 
 import { payloadCloudinaryPlugin } from '@jhb.software/payload-cloudinary-plugin'
@@ -28,7 +31,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Documents, Indices, Projects, Insights, Testimonials, CaseStudies],
+  collections: [Users, Media, Documents, Indices, Projects, Insights, Testimonials, CaseStudies, Publications, PublicationTypes, PublicationTopics],
   editor: lexicalEditor(),
   secret: env.PAYLOAD_SECRET || '',
   typescript: {

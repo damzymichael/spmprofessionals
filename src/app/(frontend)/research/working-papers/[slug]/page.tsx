@@ -1,32 +1,32 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { ResearchDetail, relatedFor } from '@/components/ResearchDetail'
-import { reports, workingPapers } from '@/content/research'
+import { ResearchDetail } from '@/components/ResearchDetail'
+import { getPublication, getPublications } from '@/lib/research'
 
-const records = workingPapers
-const all = [...reports, ...workingPapers]
+const SECTION = 'working-papers' as const
 
+type Props = { params: Promise<{ slug: string }> }
+
+export const revalidate = 43200 // twice a day; admin edits refresh pages immediately
+
+// Publications come from Payload and are rendered on first visit, then cached.
+export const dynamicParams = true
 export function generateStaticParams() {
-  return records.map((r) => ({ slug: r.slug }))
+  return []
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const record = records.find((r) => r.slug === slug)
+  const record = await getPublication(SECTION, slug)
   if (!record) return {}
   return { title: `${record.title} │ Research`, description: record.summary }
 }
 
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+export default async function Page({ params }: Props) {
   const { slug } = await params
-  const record = records.find((r) => r.slug === slug)
+  const record = await getPublication(SECTION, slug)
   if (!record) notFound()
-  return (
-    <ResearchDetail
-      record={record}
-      collection={{ label: 'Working Papers & Policy Briefs', href: '/research/working-papers' }}
-      related={relatedFor(record, all)}
-    />
-  )
+  const others = await getPublications({ section: SECTION, limit: 4 })
+  return <ResearchDetail record={record} related={others.filter((r) => r.slug !== record.slug).slice(0, 3)} />
 }

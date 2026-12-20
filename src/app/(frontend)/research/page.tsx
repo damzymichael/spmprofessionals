@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 
-import { ArrowLink, CtaBand, PageHero, Section, SectionHeading } from '@/components/ui'
+import { ArrowLink, CtaBand, EmptyState, PageHero, Section, SectionHeading } from '@/components/ui'
 import { IndexCard, IndicesEmptyState } from '@/components/IndexViz'
 import { ResearchGrid } from '@/components/ResearchCard'
-import { reports, workingPapers } from '@/content/research'
+import { getPublications } from '@/lib/research'
 import { getIndices } from '@/lib/indices'
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ const collections = [
     title: 'Reports',
     href: '/research/reports',
     tone: 'slate' as const,
-    records: reports,
+    section: 'reports' as const,
     intro:
       "Our reports present detailed research, analysis and recommendations on issues relevant to economic performance, public policy, institutional development and sustainable growth. Reports may be produced through commissioned assignments, collaborative research or SPM's independent research programme.",
   },
@@ -27,7 +27,7 @@ const collections = [
     title: 'Working Papers & Policy Briefs',
     href: '/research/working-papers',
     tone: 'white' as const,
-    records: workingPapers,
+    section: 'working-papers' as const,
     intro:
       'Working papers and policy briefs communicate emerging analysis, research findings and policy implications. Working papers may present ongoing or preliminary research and are identified as such. Policy briefs translate evidence into concise findings and options for decision-makers.',
   },
@@ -44,7 +44,7 @@ const collections = [
 export const revalidate = 43200 // twice a day; admin edits refresh pages immediately
 
 export default async function ResearchPage() {
-  const indices = await getIndices()
+  const [indices, publications] = await Promise.all([getIndices(), getPublications()])
   return (
     <>
       <PageHero
@@ -86,7 +86,17 @@ export default async function ResearchPage() {
             intro={c.intro}
             action={<ArrowLink href={c.href}>Browse {c.title.toLowerCase()}</ArrowLink>}
           />
-          <ResearchGrid records={c.records} tint={c.tone !== 'slate'} />
+          {publications.some((r) => r.section === c.section) ? (
+            <ResearchGrid
+              records={publications.filter((r) => r.section === c.section).slice(0, 3)}
+              tint={c.tone !== 'slate'}
+            />
+          ) : (
+            <EmptyState
+              title={`${c.title} are being prepared`}
+              body="New publications will appear here as they are released."
+            />
+          )}
         </Section>
       ))}
 
