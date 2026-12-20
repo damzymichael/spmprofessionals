@@ -4,36 +4,26 @@ import { InsightCard } from '@/components/InsightCard'
 import { ProjectCard } from '@/components/ProjectCard'
 import { InsightsEmptyState } from '@/components/InsightsEmptyState'
 import { ProjectsEmptyState } from '@/components/ProjectsEmptyState'
+import { PartnerMarquee } from '@/components/Partners'
 import { TestimonialGrid, TestimonialsEmptyState } from '@/components/Testimonials'
 import { ArrowLink, ButtonLink, CardLink, CtaBand, Section, SectionHeading } from '@/components/ui'
 import { services, site } from '@/content/site'
 import { getIndices } from '@/lib/indices'
 import { getInsights } from '@/lib/insights'
 import { getFeaturedProjects } from '@/lib/projects'
+import { getPartners } from '@/lib/partners'
 import { getTestimonials } from '@/lib/testimonials'
 import Image from 'next/image'
-
-const partnerLogos = [
-  { file: 'cbn-logo.webp', name: 'Central Bank of Nigeria' },
-  { file: 'ican.webp', name: 'Institute of Chartered Accountants of Nigeria' },
-  { file: 'FrieslandCampina_Logo.webp', name: 'FrieslandCampina' },
-  { file: 'Lagos-Country-Club.webp', name: 'Lagos Country Club' },
-  { file: 'OBAU.webp', name: 'OBAU' },
-  { file: 'plateau-logo.webp', name: 'Plateau State' },
-  ...Array.from({ length: 13 }, (_, i) => ({
-    file: `${i + 1}.webp`,
-    name: `Partner logo ${i + 1}`,
-  })),
-]
 
 export const revalidate = 43200 // twice a day; admin edits refresh pages immediately
 
 export default async function HomePage() {
-  const [indices, featuredProjects, latestInsights, testimonials] = await Promise.all([
+  const [indices, featuredProjects, latestInsights, testimonials, partners] = await Promise.all([
     getIndices(),
     getFeaturedProjects(),
     getInsights({ limit: 3 }),
     getTestimonials({ home: true }),
+    getPartners('home'),
   ])
   return (
     <>
@@ -271,25 +261,7 @@ export default async function HomePage() {
             intro="We value collaboration with institutions, professionals and organisations whose expertise and objectives complement our work. Our partnerships support knowledge exchange, research collaboration, technical delivery and capacity development."
             action={<ArrowLink href="/contact">Partner with us</ArrowLink>}
           />
-          <div className="relative w-full overflow-hidden">
-            <div className="animate-partner-marquee gap-gutter-lg">
-              {[...partnerLogos, ...partnerLogos].map((logo, i) => (
-                <div
-                  key={i}
-                  aria-hidden={i >= partnerLogos.length}
-                  className="w-48 h-24 shrink-0 flex items-center justify-center px-3"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`/images/partner_logos/${logo.file}`}
-                    alt={i >= partnerLogos.length ? '' : logo.name}
-                    loading="lazy"
-                    className="max-h-full max-w-full object-contain"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
+          {partners.length ? <PartnerMarquee partners={partners} /> : null}
         </div>
       </section>
 

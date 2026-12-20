@@ -476,16 +476,6 @@ export const experienceFacts = [
   },
 ]
 
-export const partnerLabels = [
-  'Institutional partner',
-  'Research collaborator',
-  'Consortium member',
-  'Technical partner',
-  'Client',
-  'Funder',
-  'Event partner',
-]
-
 export const enquiryTypes = [
   'Consulting and advisory',
   'Research collaboration',
