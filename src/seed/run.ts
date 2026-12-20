@@ -18,13 +18,13 @@ const withFiles = process.env.SEED_WITH_FILES === 'true'
 
 try {
   const payload = await getPayload({ config })
-  const { indices, projects, insights, testimonials, partners, caseStudies, publications } = await seedAll(payload, {
+  const { indices, projects, insights, testimonials, partners, leadership, caseStudies, publications } = await seedAll(payload, {
     attachSampleFiles: withFiles,
     fillMissingFiles: withFiles,
   })
   payload.logger.info(
-    indices || projects || insights || testimonials || partners || caseStudies || publications
-      ? `[seed] Done: ${indices} index, ${projects} project, ${insights} insight, ${testimonials} testimonial, ${partners} partner, ${caseStudies} case study and ${publications} research change(s).`
+    indices || projects || insights || testimonials || partners || leadership || caseStudies || publications
+      ? `[seed] Done: ${indices} index, ${projects} project, ${insights} insight, ${testimonials} testimonial, ${partners} partner, ${leadership} team member, ${caseStudies} case study and ${publications} research change(s).`
       : '[seed] Database already up to date; nothing to do.',
   )
   process.exit(0)
