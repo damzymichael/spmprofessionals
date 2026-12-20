@@ -75,6 +75,9 @@ export interface Config {
     insights: Insight;
     testimonials: Testimonial;
     'case-studies': CaseStudy;
+    publications: Publication;
+    'publication-types': PublicationType;
+    'publication-topics': PublicationTopic;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -90,6 +93,9 @@ export interface Config {
     insights: InsightsSelect<false> | InsightsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
+    publications: PublicationsSelect<false> | PublicationsSelect<true>;
+    'publication-types': PublicationTypesSelect<false> | PublicationTypesSelect<true>;
+    'publication-topics': PublicationTopicsSelect<false> | PublicationTopicsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -500,6 +506,117 @@ export interface CaseStudy {
   createdAt: string;
 }
 /**
+ * Research reports, working papers and policy briefs. The type decides which research page a publication appears on.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "publications".
+ */
+export interface Publication {
+  id: string;
+  title: string;
+  /**
+   * Used in the URL. Filled in from the title if left empty.
+   */
+  slug?: string | null;
+  type: string | PublicationType;
+  topic: string | PublicationTopic;
+  date: string;
+  /**
+   * e.g. SPM Working Papers
+   */
+  series: string;
+  /**
+   * Authors, or the programme it is published under when no author is named.
+   */
+  byline: string;
+  sector?: string | null;
+  /**
+   * Geographic and time coverage
+   */
+  coverage?: string | null;
+  summary: string;
+  findings?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  method?: string | null;
+  keywords?:
+    | {
+        keyword: string;
+        id?: string | null;
+      }[]
+    | null;
+  citation: string;
+  /**
+   * DOI, ISBN or series number, if assigned.
+   */
+  identifier?: string | null;
+  /**
+   * Leave empty to show "Request a copy".
+   */
+  file?: (string | null) | Document;
+  /**
+   * Untick to hide this publication from the site.
+   */
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Types used to classify research publications and to filter the Reports and Working Papers pages.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "publication-types".
+ */
+export interface PublicationType {
+  id: string;
+  /**
+   * Singular, e.g. Policy brief
+   */
+  name: string;
+  /**
+   * Used in the filter, e.g. Policy briefs
+   */
+  pluralName: string;
+  /**
+   * Filled in from the name if left empty.
+   */
+  slug?: string | null;
+  /**
+   * Which research page lists publications of this type.
+   */
+  section: 'reports' | 'working-papers';
+  /**
+   * Optional note shown at the top of each publication of this type, e.g. "Preliminary analysis circulated for comment…"
+   */
+  notice?: string | null;
+  /**
+   * Order in the filter.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Topics used to classify research publications and to filter the research pages.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "publication-topics".
+ */
+export interface PublicationTopic {
+  id: string;
+  name: string;
+  /**
+   * Filled in from the name if left empty.
+   */
+  slug?: string | null;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -554,6 +671,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'case-studies';
         value: string | CaseStudy;
+      } | null)
+    | ({
+        relationTo: 'publications';
+        value: string | Publication;
+      } | null)
+    | ({
+        relationTo: 'publication-types';
+        value: string | PublicationType;
+      } | null)
+    | ({
+        relationTo: 'publication-topics';
+        value: string | PublicationTopic;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -781,6 +910,66 @@ export interface CaseStudiesSelect<T extends boolean = true> {
   outcome?: T;
   limitations?: T;
   published?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "publications_select".
+ */
+export interface PublicationsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  type?: T;
+  topic?: T;
+  date?: T;
+  series?: T;
+  byline?: T;
+  sector?: T;
+  coverage?: T;
+  summary?: T;
+  findings?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  method?: T;
+  keywords?:
+    | T
+    | {
+        keyword?: T;
+        id?: T;
+      };
+  citation?: T;
+  identifier?: T;
+  file?: T;
+  published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "publication-types_select".
+ */
+export interface PublicationTypesSelect<T extends boolean = true> {
+  name?: T;
+  pluralName?: T;
+  slug?: T;
+  section?: T;
+  notice?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "publication-topics_select".
+ */
+export interface PublicationTopicsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;

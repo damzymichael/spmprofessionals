@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 
-import { CollectionPage } from '@/components/CollectionPage'
-import { reports } from '@/content/research'
+import { ResearchPage } from '@/components/ResearchPage'
 
 export const metadata: Metadata = {
   title: 'Reports │ Research',
@@ -9,25 +8,17 @@ export const metadata: Metadata = {
     'Detailed research, analysis and recommendations on economic performance, public policy, institutional development and sustainable growth.',
 }
 
+export const revalidate = 43200 // twice a day; admin edits refresh pages immediately
+
 export default function ReportsPage() {
   return (
-    <CollectionPage
+    <ResearchPage
+      section="reports"
       title="Reports"
       crumbs={[{ label: 'Research', href: '/research' }, { label: 'Reports' }]}
       standfirst="Our reports present detailed research, analysis and recommendations on issues relevant to economic performance, public policy, institutional development and sustainable growth. Reports may be produced through commissioned assignments, collaborative research or SPM's independent research programme."
-      recordFields={[
-        'Summary',
-        'Key findings',
-        'Methodology',
-        'Authors',
-        'Publication date',
-        'Geographic and time coverage',
-        'Source notes',
-        'Full report download',
-      ]}
-      records={reports}
-      emptyTitle="[Published reports to be supplied]"
-      emptyBody="[Approved reports will be listed here with title, summary, authors, publication date and download.]"
+      emptyTitle="Reports are being prepared"
+      emptyBody="Published reports will be listed here with their summary, authors, publication date and download."
     />
   )
 }
