@@ -74,6 +74,7 @@ export interface Config {
     projects: Project;
     insights: Insight;
     testimonials: Testimonial;
+    partners: Partner;
     'case-studies': CaseStudy;
     publications: Publication;
     'publication-types': PublicationType;
@@ -92,6 +93,7 @@ export interface Config {
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     insights: InsightsSelect<false> | InsightsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    partners: PartnersSelect<false> | PartnersSelect<true>;
     'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
     publications: PublicationsSelect<false> | PublicationsSelect<true>;
     'publication-types': PublicationTypesSelect<false> | PublicationTypesSelect<true>;
@@ -456,6 +458,60 @@ export interface Testimonial {
   createdAt: string;
 }
 /**
+ * Partner organisations. "Show on home page" adds the logo to the scrolling strip; "Show on About page" adds a card to the About and Partnerships pages, which needs a relationship, description and period.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners".
+ */
+export interface Partner {
+  id: string;
+  name: string;
+  /**
+   * Optional, e.g. https://example.org
+   */
+  website?: string | null;
+  /**
+   * Transparent or white-background logo. WebP or PNG works best.
+   */
+  logo: string | Media;
+  /**
+   * The type of partnership. Required when "Show on About page" is ticked.
+   */
+  relationship?:
+    | (
+        | 'institutional-partner'
+        | 'research-collaborator'
+        | 'consortium-member'
+        | 'technical-partner'
+        | 'client'
+        | 'funder'
+        | 'event-partner'
+      )
+    | null;
+  /**
+   * One or two sentences on what the partnership covers. Required when "Show on About page" is ticked.
+   */
+  description?: string | null;
+  /**
+   * e.g. 2021 – present. Required when "Show on About page" is ticked.
+   */
+  period?: string | null;
+  /**
+   * Untick to hide this partner everywhere.
+   */
+  published?: boolean | null;
+  /**
+   * Adds the logo to the scrolling strip on the home page.
+   */
+  showOnHome?: boolean | null;
+  /**
+   * Adds a card to the About and Partnerships pages. Fill in relationship, description and period.
+   */
+  showOnAbout?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Case studies shown on /track-record/case-studies. State the limitation as well as the result, and name the client only with approval.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -667,6 +723,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'testimonials';
         value: string | Testimonial;
+      } | null)
+    | ({
+        relationTo: 'partners';
+        value: string | Partner;
       } | null)
     | ({
         relationTo: 'case-studies';
@@ -885,6 +945,23 @@ export interface TestimonialsSelect<T extends boolean = true> {
   published?: T;
   showOnHome?: T;
   order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners_select".
+ */
+export interface PartnersSelect<T extends boolean = true> {
+  name?: T;
+  website?: T;
+  logo?: T;
+  relationship?: T;
+  description?: T;
+  period?: T;
+  published?: T;
+  showOnHome?: T;
+  showOnAbout?: T;
   updatedAt?: T;
   createdAt?: T;
 }

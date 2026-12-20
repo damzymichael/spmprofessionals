@@ -16,8 +16,9 @@ import {
 
 import { FaLinkedin } from 'react-icons/fa6'
 
-import { CtaBand, Icon, PageHero, Placeholder, Section, SectionHeading } from '@/components/ui'
-import { partnerLabels } from '@/content/site'
+import { CtaBand, Icon, PageHero, Section, SectionHeading } from '@/components/ui'
+import { PartnerGrid, PartnersEmptyState } from '@/components/Partners'
+import { getPartners } from '@/lib/partners'
 
 export const metadata: Metadata = {
   title: 'About SPM Professionals │ Our Mission, Vision & Team',
@@ -116,7 +117,10 @@ const values = [
   ['Stewardship', 'We use entrusted resources responsibly and seek to create sustainable value.'],
 ]
 
-export default function AboutPage() {
+export const revalidate = 43200 // twice a day; admin edits refresh pages immediately
+
+export default async function AboutPage() {
+  const partners = await getPartners('about')
   return (
     <>
       <PageHero
@@ -319,27 +323,7 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-          {[0, 1, 2, 3].map((n) => (
-            <article
-              key={n}
-              className="bg-surface border border-border-subtle rounded-md overflow-hidden flex flex-col"
-            >
-              <Placeholder className="rounded-none border-0 border-b min-h-[120px]">
-                [Partner logo]
-              </Placeholder>
-              <div className="p-gutter-lg flex flex-col gap-gutter-xs">
-                <span className="self-start px-gutter-xs py-0.5 rounded-sm bg-porcelain-slate font-label text-label-sm text-deep-navy">
-                  {partnerLabels[n]}
-                </span>
-                <h3 className="font-title text-title-lg text-deep-navy">[Partner name]</h3>
-                <p className="font-body text-body-sm text-text-secondary">
-                  [Relationship description and collaboration period]
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
+        {partners.length ? <PartnerGrid partners={partners} /> : <PartnersEmptyState />}
       </Section>
 
       <CtaBand />

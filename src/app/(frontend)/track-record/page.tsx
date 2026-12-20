@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 
 import { TestimonialCard } from '@/components/Testimonials'
 import { ArrowLink, CardLink, CtaBand, Icon, PageHero, Section, SectionHeading } from '@/components/ui'
-import { experienceFacts, partnerLabels, trackRecordSections } from '@/content/site'
+import { experienceFacts, trackRecordSections } from '@/content/site'
+import { partnerRelationships } from '@/collections/Partners'
 import { getTestimonials } from '@/lib/testimonials'
 
 export const metadata: Metadata = {
@@ -125,7 +126,7 @@ export default async function TrackRecordPage() {
           <div className="flex flex-col gap-gutter-md">
             <h2 className="font-headline text-headline-md text-deep-navy">How we label relationships</h2>
             <ul className="flex flex-wrap gap-gutter-sm">
-              {partnerLabels.map((l) => (
+              {partnerRelationships.map(({ label: l }) => (
                 <li key={l} className="px-gutter-sm py-gutter-xs rounded-sm bg-porcelain-slate border border-border-subtle font-label text-label-sm text-deep-navy">
                   {l}
                 </li>

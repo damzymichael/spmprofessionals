@@ -3,12 +3,15 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { CtaBand, EmptyState, PageHero, Placeholder, Section } from '@/components/ui'
+import { CtaBand, EmptyState, PageHero, Section } from '@/components/ui'
 import { IndexCard, IndicesEmptyState } from '@/components/IndexViz'
 import { ProjectList } from '@/components/ProjectList'
 import { projectsIntro } from '@/content/projects'
 import { getProjects } from '@/lib/projects'
-import { partnerLabels, trackRecordSections } from '@/content/site'
+import { trackRecordSections } from '@/content/site'
+import { partnerRelationships } from '@/collections/Partners'
+import { getPartners } from '@/lib/partners'
+import { PartnerGrid, PartnersEmptyState } from '@/components/Partners'
 import { getIndices } from '@/lib/indices'
 import { getTestimonials } from '@/lib/testimonials'
 import { getCaseStudies } from '@/lib/caseStudies'
@@ -188,25 +191,18 @@ function Impact() {
   )
 }
 
-function Partnerships() {
+async function Partnerships() {
+  const partners = await getPartners('about')
   return (
     <>
       <ul className="flex flex-wrap gap-gutter-sm">
-        {partnerLabels.map((l) => (
-          <li key={l} className="px-gutter-sm py-gutter-xs rounded-sm bg-porcelain-slate border border-border-subtle font-label text-label-sm text-deep-navy">
-            {l}
+        {partnerRelationships.map((r) => (
+          <li key={r.value} className="px-gutter-sm py-gutter-xs rounded-sm bg-porcelain-slate border border-border-subtle font-label text-label-sm text-deep-navy">
+            {r.label}
           </li>
         ))}
       </ul>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-        {[1, 2, 3, 4].map((n) => (
-          <div key={n} className="bg-soft-tint border border-border-subtle rounded p-gutter-lg flex flex-col gap-gutter-xs">
-            <Placeholder className="min-h-20">[Logo]</Placeholder>
-            <span className="font-title text-title-lg text-deep-navy">[Organisation name]</span>
-            <span className="font-mono text-caption text-text-secondary">[Relationship label] · [Period]</span>
-          </div>
-        ))}
-      </div>
+      {partners.length ? <PartnerGrid partners={partners} /> : <PartnersEmptyState />}
     </>
   )
 }
