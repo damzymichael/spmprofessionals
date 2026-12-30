@@ -1,4 +1,3 @@
-import { journalPages } from './journal'
 import { indexSeedData as indices } from '../seed/indices-data'
 import { insightCategories, services, site, trackRecordSections } from './site'
 
@@ -53,7 +52,6 @@ export const searchIndex: SearchEntry[] = [
     type: 'Journal',
     excerpt: 'SPM Journal of Applied Research and Development — aims, scope and publication information.',
   },
-  ...journalPages.map((p) => ({ title: `${p.title} — SPM-JARD`, href: `/journal/${p.slug}`, type: 'Journal', excerpt: p.standfirst })),
   { title: 'Paul Alaje Colloquium', href: 'https://tpacolloquium.org', type: 'Knowledge & Engagement', excerpt: 'Colloquium editions, programmes and proceedings.' },
   { title: 'SPM-Academy', href: '/academy', type: 'Knowledge & Engagement', excerpt: 'SPM-Academy is coming soon.' },
   { title: 'Insights', href: '/insight', type: 'Insight', excerpt: 'Analysis, commentary and the SPM newsletter.' },

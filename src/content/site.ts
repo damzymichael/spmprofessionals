@@ -376,34 +376,6 @@ export const trackRecordSections: TrackSection[] = [
       "Explore selected completed and ongoing assignments across research, advisory and development practice. Each profile explains the context, objectives, SPM's role and the outputs or outcomes that can be publicly shared.",
   },
   {
-    slug: 'research-publications',
-    title: 'Research & Publications',
-    icon: 'menu_book',
-    intro:
-      'Our research and publications reflect a commitment to understanding important economic, social, institutional and development questions. Browse reports, working papers, policy briefs, journal articles and other research outputs produced by SPM or developed through approved collaborations.',
-  },
-  {
-    slug: 'economic-intelligence',
-    title: 'Economic Intelligence',
-    icon: 'insights',
-    intro:
-      'SPM Economic Intelligence develops structured analytical products to support the interpretation of economic and development trends. This portfolio brings together index profiles, technical methodologies, release reports, historical results and related data products.',
-  },
-  {
-    slug: 'client-engagements',
-    title: 'Client Engagements',
-    icon: 'handshake',
-    intro:
-      "SPM works with organisations seeking research, analytical, advisory and capacity-development support. Our engagements are shaped by each client's objectives, operating environment and requirements. We aim to provide clear scope, appropriate methods, professional communication and useful outputs.",
-  },
-  {
-    slug: 'partnerships',
-    title: 'Partnerships & Collaborations',
-    icon: 'diversity_3',
-    intro:
-      'Collaboration is an important part of effective research and development practice. SPM engages with institutions and professionals where complementary expertise, shared objectives and clear responsibilities can strengthen the quality and reach of an assignment.',
-  },
-  {
     slug: 'case-studies',
     title: 'Case Studies',
     icon: 'cases',
@@ -487,15 +459,6 @@ export const enquiryTypes = [
   'Other',
 ]
 
-/** Track record pages that stay live but are not listed in the main navigation. */
-const trackRecordNavHidden = [
-  'partnerships',
-  'economic-intelligence',
-  'research-publications',
-  'case-studies',
-  'client-engagements',
-]
-
 export const mainNav: NavItem[] = [
   { label: 'Home', href: '/' },
   {
@@ -541,9 +504,7 @@ export const mainNav: NavItem[] = [
     href: '/track-record',
     children: [
       { label: 'Our Experience', href: '/track-record#our-experience' },
-      ...trackRecordSections
-        .filter((t) => !trackRecordNavHidden.includes(t.slug))
-        .map((t) => ({ label: t.title, href: `/track-record/${t.slug}` })),
+      ...trackRecordSections.map((t) => ({ label: t.title, href: `/track-record/${t.slug}` })),
     ],
   },
   {

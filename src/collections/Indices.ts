@@ -4,7 +4,7 @@ import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, CollectionCo
 const revalidate = async (slug?: string) => {
   try {
     const { revalidatePath } = await import('next/cache')
-    for (const p of ['/', '/research', '/research/economic-intelligence', '/track-record/economic-intelligence']) {
+    for (const p of ['/', '/research', '/research/economic-intelligence']) {
       revalidatePath(p)
     }
     if (slug) revalidatePath(`/research/indices/${slug}`)

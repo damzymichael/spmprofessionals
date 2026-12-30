@@ -1,18 +1,12 @@
 import type { ReactNode } from 'react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { CtaBand, EmptyState, PageHero, Section } from '@/components/ui'
-import { IndexCard, IndicesEmptyState } from '@/components/IndexViz'
+import { CtaBand, PageHero, Section } from '@/components/ui'
 import { ProjectList } from '@/components/ProjectList'
 import { projectsIntro } from '@/content/projects'
 import { getProjects } from '@/lib/projects'
 import { trackRecordSections } from '@/content/site'
-import { partnerRelationships } from '@/collections/Partners'
-import { getPartners } from '@/lib/partners'
-import { PartnerGrid, PartnersEmptyState } from '@/components/Partners'
-import { getIndices } from '@/lib/indices'
 import { getTestimonials } from '@/lib/testimonials'
 import { getCaseStudies } from '@/lib/caseStudies'
 import { CaseStudiesEmptyState, CaseStudyList } from '@/components/CaseStudies'
@@ -191,90 +185,8 @@ function Impact() {
   )
 }
 
-async function Partnerships() {
-  const partners = await getPartners('about')
-  return (
-    <>
-      <ul className="flex flex-wrap gap-gutter-sm">
-        {partnerRelationships.map((r) => (
-          <li key={r.value} className="px-gutter-sm py-gutter-xs rounded-sm bg-porcelain-slate border border-border-subtle font-label text-label-sm text-deep-navy">
-            {r.label}
-          </li>
-        ))}
-      </ul>
-      {partners.length ? <PartnerGrid partners={partners} /> : <PartnersEmptyState />}
-    </>
-  )
-}
-
-function Clients() {
-  return (
-    <>
-      <p className="font-body text-body-lg text-text-secondary max-w-prose">
-        Where confidentiality applies, engagements are described in anonymised form without details that could identify
-        the client.
-      </p>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-        {[1, 2, 3].map((n) => (
-          <div key={n} className="bg-soft-tint border border-border-subtle rounded p-gutter-lg flex flex-col gap-gutter-xs">
-            <span className="font-label text-label-sm text-text-secondary">[Client category]</span>
-            <span className="font-title text-title-lg text-deep-navy">[Client name or anonymised description]</span>
-            <span className="font-mono text-caption text-text-secondary">[Engagement type] · [Period]</span>
-          </div>
-        ))}
-      </div>
-    </>
-  )
-}
-
-async function EconomicIntelligence() {
-  const indices = await getIndices()
-  if (!indices.length) return <IndicesEmptyState compact />
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-      {indices.map((i) => (
-        <IndexCard key={i.code} index={i} compact />
-      ))}
-    </div>
-  )
-}
-
-function Publications() {
-  return (
-    <>
-      <div className="flex flex-wrap gap-gutter-sm">
-        {['Publication type', 'Topic', 'Year', 'Author', 'Sector', 'Geography'].map((f) => (
-          <span key={f} className="inline-flex items-center min-h-10 px-gutter-md rounded-sm bg-porcelain-slate border border-border-subtle font-label text-label-sm text-text-secondary">
-            {f}: [All]
-          </span>
-        ))}
-      </div>
-      <EmptyState
-        title="[Research and publication records to be supplied]"
-        body={
-          <>
-            Browse current outputs in{' '}
-            <Link className="underline hover:text-spm-tangerine" href="/research/reports">
-              Reports
-            </Link>{' '}
-            and{' '}
-            <Link className="underline hover:text-spm-tangerine" href="/research/working-papers">
-              Working Papers &amp; Policy Briefs
-            </Link>
-            .
-          </>
-        }
-      />
-    </>
-  )
-}
-
 const bodies: Record<string, () => ReactNode | Promise<ReactNode>> = {
   projects: Projects,
-  'research-publications': Publications,
-  'economic-intelligence': EconomicIntelligence,
-  'client-engagements': Clients,
-  partnerships: Partnerships,
   'case-studies': CaseStudies,
   testimonials: Testimonials,
   impact: Impact,

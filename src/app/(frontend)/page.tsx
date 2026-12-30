@@ -153,10 +153,7 @@ export default async function HomePage() {
               intro="SPM Journal of Applied Research and Development (SPM-JARD) provides a platform for scholarly and applied research addressing contemporary economic, social, institutional, scientific and development challenges. Explore the journal's aims and scope, read published articles and access information for authors and reviewers."
             />
             <div className="flex flex-wrap gap-gutter-md">
-              <ButtonLink href="/journal/submit">Submit a manuscript</ButtonLink>
-              <ButtonLink href="/journal" variant="navy">
-                About the journal
-              </ButtonLink>
+              <ButtonLink href="/journal">About the journal</ButtonLink>
             </div>
           </div>
           <div className="lg:col-span-5 bg-surface border border-border-subtle border-t-4 border-t-deep-navy rounded p-gutter-lg flex flex-col gap-gutter-md">

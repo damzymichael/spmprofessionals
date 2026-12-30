@@ -24,7 +24,7 @@ npm run build && npm start    # production build (also generates sitemap.xml + r
 | What | File |
 | --- | --- |
 | Navigation, services, indices, insight categories, track-record sections, contact details | `src/content/site.ts` |
-| SPM-JARD journal sub-pages | `src/content/journal.ts` |
+| SPM-JARD publication information and journal platform link | `src/content/journal.ts` |
 | Site search index | `src/content/searchIndex.ts` |
 | Page layouts | `src/app/**/page.tsx` |
 | Shared components (header, footer, forms, cards, placeholders) | `src/components/` |

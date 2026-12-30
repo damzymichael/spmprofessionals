@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 import { TestimonialCard } from '@/components/Testimonials'
-import { ArrowLink, CardLink, CtaBand, Icon, PageHero, Section, SectionHeading } from '@/components/ui'
-import { experienceFacts, trackRecordSections } from '@/content/site'
+import { ArrowLink, CtaBand, Icon, PageHero, Section, SectionHeading } from '@/components/ui'
+import { experienceFacts } from '@/content/site'
 import { partnerRelationships } from '@/collections/Partners'
 import { getTestimonials } from '@/lib/testimonials'
 
@@ -70,22 +70,7 @@ export default async function TrackRecordPage() {
         </div>
       </Section>
 
-      <section id="impact-snapshot" className="bg-midnight-navy text-on-midnight-navy py-section border-b border-mid-navy">
-        <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
-          <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg">Impact snapshot</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
-            {['Research outputs completed', 'People trained', 'Institutions supported', 'Evaluations completed'].map((k) => (
-              <div key={k} className="flex flex-col gap-gutter-xs border-t border-on-midnight-navy/20 pt-gutter-md">
-                <span className="font-display text-display-lg-mobile text-spm-tangerine">[Figure]</span>
-                <span className="font-title text-title-lg">{k}</span>
-                <span className="font-mono text-caption text-on-midnight-navy/70">[Period, source and method]</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <Section id="our-impact">
+      <Section id="our-impact" tone="slate">
         <SectionHeading
           title="Our impact"
           intro="We assess our contribution through the quality and usefulness of our research, the relevance of our advice, the capabilities strengthened through training and the results documented through project monitoring and evaluation. Our impact reporting focuses on evidence, transparency and learning."
@@ -94,15 +79,9 @@ export default async function TrackRecordPage() {
           Impact is not measured by activity alone. We seek to understand whether the work produced useful outputs,
           strengthened decisions or contributed to meaningful and sustainable change.
         </p>
-      </Section>
-
-      <Section tone="slate" label="Track record sections">
-        <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">Explore our track record</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-          {trackRecordSections.map((t) => (
-            <CardLink key={t.slug} href={`/track-record/${t.slug}`} icon={t.icon} title={t.title} />
-          ))}
-        </div>
+        <ArrowLink href="/track-record/impact" className="self-start">
+          View our impact
+        </ArrowLink>
       </Section>
 
       <Section>

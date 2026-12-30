@@ -31,7 +31,6 @@ const revalidate = async () => {
     const { revalidatePath } = await import('next/cache')
     revalidatePath('/')
     revalidatePath('/about')
-    revalidatePath('/track-record/partnerships')
   } catch {
     // Not running inside Next (e.g. the seed script) — nothing to revalidate.
   }
