@@ -15,6 +15,9 @@ import { Testimonials } from './collections/Testimonials'
 import { Partners } from './collections/Partners'
 import { Leadership } from './collections/Leadership'
 import { CaseStudies } from './collections/CaseStudies'
+import { JobApplications } from './collections/careers/JobApplications'
+import { JobCategories } from './collections/careers/JobCategories'
+import { Vacancies } from './collections/careers/Vacancies'
 import { PublicationTopics } from './collections/research/PublicationTopics'
 import { PublicationTypes } from './collections/research/PublicationTypes'
 import { Publications } from './collections/research/Publications'
@@ -29,11 +32,22 @@ const dirname = path.dirname(filename)
 export default buildConfig({
   admin: {
     user: Users.slug,
+    meta: {
+      titleSuffix: ' │ SPM Professionals Admin Dashboard',
+      description: 'Admin dashboard for managing the SPM Professionals website.',
+      icons: [{ url: '/spm_logo.png' }],
+      defaultOGImageType: 'off',
+      openGraph: {
+        title: 'SPM Professionals Admin Dashboard',
+        description: 'Admin dashboard for managing the SPM Professionals website.',
+        siteName: 'SPM Professionals',
+      },
+    },
     importMap: {
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Documents, Indices, Projects, Insights, Testimonials, Partners, Leadership, CaseStudies, Publications, PublicationTypes, PublicationTopics],
+  collections: [Users, Media, Documents, Indices, Projects, Insights, Testimonials, Partners, Leadership, CaseStudies, Publications, PublicationTypes, PublicationTopics, Vacancies, JobCategories, JobApplications],
   editor: lexicalEditor(),
   secret: env.PAYLOAD_SECRET || '',
   typescript: {

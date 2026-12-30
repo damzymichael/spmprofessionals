@@ -32,9 +32,17 @@ npm run build && npm start    # production build (also generates sitemap.xml + r
 
 To fill in a placeholder, search the code for the bracketed text (e.g. `[Confirm official email address]`) and replace it.
 
+## Careers
+
+Jobs, job categories and applications are managed in the admin under **Careers**. The first categories and jobs come
+from `src/seed/careers-data.ts` and are only added while those collections are empty; seeded jobs start unpublished.
+
+Applications go to `/api/careers/apply`, which emails HR the CV and confirms receipt to the applicant. It needs
+`GMAIL_USER` and `GMAIL_APP_PASSWORD` (a Google app password). CVs are kept only in that inbox.
+
 ## Forms
 
-The contact, service-enquiry and newsletter forms post to a hosted form service. Set:
+The contact, service-enquiry and newsletter forms (not career applications) post to a hosted form service. Set:
 
 ```
 NEXT_PUBLIC_CONTACT_FORM_ENDPOINT=https://formspree.io/f/xxxx

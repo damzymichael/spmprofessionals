@@ -1,5 +1,6 @@
 import type { Payload } from 'payload'
 
+import { seedCareers } from './seedCareers'
 import { seedCaseStudies } from './seedCaseStudies'
 import { seedIndices } from './seedIndices'
 import { seedInsights } from './seedInsights'
@@ -11,7 +12,7 @@ import { seedTestimonials } from './seedTestimonials'
 
 type Options = Parameters<typeof seedIndices>[1]
 
-/** Seeds every content type (indices, projects, insight articles, testimonials, partners, leadership, case studies, research publications). Idempotent: only missing records are created. */
+/** Seeds every content type (indices, projects, insight articles, testimonials, partners, leadership, case studies, research publications, careers). Idempotent: only missing records are created. */
 export async function seedAll(payload: Payload, options: Options = {}) {
   const indices = await seedIndices(payload, options)
   const projects = await seedProjects(payload)
@@ -21,5 +22,6 @@ export async function seedAll(payload: Payload, options: Options = {}) {
   const leadership = await seedLeadership(payload)
   const caseStudies = await seedCaseStudies(payload)
   const publications = await seedPublications(payload)
-  return { indices, projects, insights, testimonials, partners, leadership, caseStudies, publications }
+  const careers = await seedCareers(payload)
+  return { indices, projects, insights, testimonials, partners, leadership, caseStudies, publications, careers }
 }

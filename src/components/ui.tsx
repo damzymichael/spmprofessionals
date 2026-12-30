@@ -76,6 +76,11 @@ const lucideMap: Record<string, LucideIcon> = {
   account_balance: L.Landmark,
   visibility: L.Eye,
   rocket: L.Rocket,
+  engineering: L.HardHat,
+  volunteer_activism: L.HandHeart,
+  directions_car: L.Car,
+  code: L.CodeXml,
+  support_agent: L.Headset,
 }
 
 /**

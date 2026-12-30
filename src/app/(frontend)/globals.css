@@ -223,6 +223,27 @@
   animation-play-state: paused;
 }
 
+/* Home page job message: two copies, each at least one screen wide, so the loop has no gap. */
+.animate-job-ticker {
+  display: flex;
+  width: max-content;
+  animation: partner-marquee 30s linear infinite;
+}
+
+.animate-job-ticker:hover,
+.animate-job-ticker:focus-within {
+  animation-play-state: paused;
+}
+
+/* While the job message is showing, keep the footer and the WhatsApp button clear of it. */
+body:has([data-job-ticker]) {
+  padding-bottom: 46px;
+}
+
+body:has([data-job-ticker]) .whatsapp-button {
+  bottom: 62px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -233,6 +254,7 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+  .animate-job-ticker,
   .animate-partner-marquee {
     animation: none !important;
   }

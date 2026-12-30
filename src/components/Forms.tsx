@@ -2,18 +2,20 @@
 
 import { useState, type FormEvent, type ReactNode } from 'react'
 
+import { MAX_UPLOAD_BYTES, UPLOAD_TOO_LARGE } from '@/content/careerUploads'
 import { enquiryTypes } from '@/content/site'
 import { Icon, cn } from './ui'
 
 /**
- * The site is static, so forms post to an external form service (e.g. Formspree,
+ * The contact and newsletter forms post to an external form service (e.g. Formspree,
  * Basin, Getform) configured through environment variables. Until SPM confirms the
  * destination mailbox/service, the forms show a notice instead of a false success.
+ * Career applications go to our own route, src/app/api/careers/apply.
  */
 const ENDPOINTS = {
   contact: process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT,
   newsletter: process.env.NEXT_PUBLIC_NEWSLETTER_FORM_ENDPOINT,
-  careers: process.env.NEXT_PUBLIC_CAREERS_FORM_ENDPOINT,
+  careers: '/api/careers/apply',
 }
 
 type Status = 'idle' | 'sending' | 'success' | 'error' | 'unconfigured'
@@ -21,6 +23,8 @@ type Status = 'idle' | 'sending' | 'success' | 'error' | 'unconfigured'
 function useFormSubmit(endpoint: string | undefined) {
   const [status, setStatus] = useState<Status>('idle')
   const [errors, setErrors] = useState<Record<string, string>>({})
+  /** Reason given by our own routes when a submission is refused. */
+  const [failure, setFailure] = useState<string>()
 
   async function submit(e: FormEvent<HTMLFormElement>, validate: (data: FormData) => Record<string, string>) {
     e.preventDefault()
@@ -39,9 +43,15 @@ function useFormSubmit(endpoint: string | undefined) {
       return
     }
     setStatus('sending')
+    setFailure(undefined)
     try {
       const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-      if (!res.ok) throw new Error(String(res.status))
+      if (!res.ok) {
+        const body = await res.json().catch(() => null)
+        if (typeof body?.error === 'string') setFailure(body.error)
+        setStatus('error')
+        return
+      }
       setStatus('success')
       form.reset()
     } catch {
@@ -49,7 +59,7 @@ function useFormSubmit(endpoint: string | undefined) {
     }
   }
 
-  return { status, errors, submit }
+  return { status, errors, failure, submit }
 }
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -98,7 +108,7 @@ function Field({
   )
 }
 
-function StatusMessage({ status, success }: { status: Status; success: string }) {
+function StatusMessage({ status, success, failure }: { status: Status; success: string; failure?: string }) {
   if (status === 'success')
     return (
       <div role="status" className="bg-status-success-bg border border-status-success/30 rounded-sm p-gutter-md flex gap-gutter-sm text-status-success">
@@ -110,7 +120,7 @@ function StatusMessage({ status, success }: { status: Status; success: string })
     return (
       <div role="alert" className="bg-status-error-bg border border-status-error/30 rounded-sm p-gutter-md flex gap-gutter-sm text-status-error">
         <Icon name="error" className="text-[22px]" />
-        <p className="font-body text-body-md">Your message could not be sent. Please try again later.</p>
+        <p className="font-body text-body-md">{failure ?? 'Your message could not be sent. Please try again later.'}</p>
       </div>
     )
   if (status === 'unconfigured')
@@ -197,11 +207,10 @@ export function ContactForm({ compact = false, defaultType }: { compact?: boolea
   )
 }
 
-const GENERAL_APPLICATION = 'General application (no specific vacancy)'
-
-export function CareerApplicationForm({ position }: { position?: string }) {
-  const { status, errors, submit } = useFormSubmit(ENDPOINTS.careers)
-  const fields = ['name', 'email', 'telephone', 'cv', 'consent']
+export function CareerApplicationForm({ vacancy, locations = [] }: { vacancy?: string; locations?: string[] }) {
+  const { status, errors, failure, submit } = useFormSubmit(ENDPOINTS.careers)
+  const chooseLocation = locations.length > 1
+  const fields = ['name', 'email', 'telephone', ...(chooseLocation ? ['preferred_location'] : []), 'cv', 'consent']
   const err = (f: string) => errors[f]
   const aria = (f: string) => (errors[f] ? { 'aria-invalid': true, 'aria-describedby': `k-${f}-error` } : {})
 
@@ -209,14 +218,15 @@ export function CareerApplicationForm({ position }: { position?: string }) {
     const errs = required(d, fields)
     const cv = d.get('cv')
     if (cv instanceof File && cv.size === 0) errs.cv = 'Please attach your CV.'
-    else if (cv instanceof File && cv.size > 5 * 1024 * 1024) errs.cv = 'Files must be 5 MB or smaller.'
+    const total = [cv, d.get('documents')].reduce((sum, f) => sum + (f instanceof File ? f.size : 0), 0)
+    if (total > MAX_UPLOAD_BYTES) errs.cv = UPLOAD_TOO_LARGE
     return errs
   }
 
   return (
     <form noValidate onSubmit={(e) => submit(e, validate)} className="flex flex-col gap-gutter-md" encType="multipart/form-data">
       <Honeypot />
-      <input type="hidden" name="position" value={position ?? GENERAL_APPLICATION} />
+      <input type="hidden" name="vacancy" value={vacancy ?? ''} />
       <div className="grid gap-gutter-md sm:grid-cols-2">
         <Field id="k-name" label="Full name" error={err('name')}>
           <input id="k-name" name="name" type="text" autoComplete="name" className={inputCls} {...aria('name')} />
@@ -230,10 +240,24 @@ export function CareerApplicationForm({ position }: { position?: string }) {
         <Field id="k-linkedin" label="LinkedIn or portfolio URL" optional>
           <input id="k-linkedin" name="linkedin" type="url" className={inputCls} />
         </Field>
-        <Field id="k-area" label="Area of interest" optional>
-          <input id="k-area" name="area_of_interest" type="text" placeholder="e.g. Health economics" className={inputCls} />
-        </Field>
-        <Field id="k-cv" label="CV (PDF or Word, max 5 MB)" error={err('cv')}>
+        {chooseLocation && (
+          <Field id="k-preferred_location" label="Preferred location" error={err('preferred_location')}>
+            <select id="k-preferred_location" name="preferred_location" defaultValue="" className={inputCls} {...aria('preferred_location')}>
+              <option value="" disabled>
+                Choose a location
+              </option>
+              {locations.map((l) => (
+                <option key={l}>{l}</option>
+              ))}
+            </select>
+          </Field>
+        )}
+        {!vacancy && (
+          <Field id="k-area" label="Area of interest" optional>
+            <input id="k-area" name="area_of_interest" type="text" placeholder="e.g. Health economics" className={inputCls} />
+          </Field>
+        )}
+        <Field id="k-cv" label="CV (PDF or Word, max 4 MB)" error={err('cv')}>
           <input id="k-cv" name="cv" type="file" accept=".pdf,.doc,.docx" className={cn(inputCls, 'py-2.5 file:mr-3 file:border-0 file:bg-porcelain-slate file:px-3 file:py-1 file:rounded-sm file:font-label')} {...aria('cv')} />
         </Field>
         <Field id="k-docs" label="Cover letter or other documents" optional>
@@ -256,7 +280,8 @@ export function CareerApplicationForm({ position }: { position?: string }) {
       </div>
       <StatusMessage
         status={status}
-        success="Thank you for applying to SPM Professionals. Your application has been received and our recruitment team will be in touch if you are shortlisted."
+        failure={failure}
+        success="Thank you for applying to SPM Professionals. Your application has been received, and we have emailed you a confirmation. Our recruitment team will be in touch if you are shortlisted."
       />
       <button
         type="submit"

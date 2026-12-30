@@ -80,6 +80,9 @@ export interface Config {
     publications: Publication;
     'publication-types': PublicationType;
     'publication-topics': PublicationTopic;
+    vacancies: Vacancy;
+    'job-categories': JobCategory;
+    'job-applications': JobApplication;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -100,6 +103,9 @@ export interface Config {
     publications: PublicationsSelect<false> | PublicationsSelect<true>;
     'publication-types': PublicationTypesSelect<false> | PublicationTypesSelect<true>;
     'publication-topics': PublicationTopicsSelect<false> | PublicationTopicsSelect<true>;
+    vacancies: VacanciesSelect<false> | VacanciesSelect<true>;
+    'job-categories': JobCategoriesSelect<false> | JobCategoriesSelect<true>;
+    'job-applications': JobApplicationsSelect<false> | JobApplicationsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -716,6 +722,146 @@ export interface PublicationTopic {
   createdAt: string;
 }
 /**
+ * Jobs on the careers page. A job closes by itself after its deadline. To take one down sooner, untick "Published".
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vacancies".
+ */
+export interface Vacancy {
+  id: string;
+  title: string;
+  /**
+   * Web address of the job. Filled in from the title if left empty; must be different for every job.
+   */
+  slug?: string | null;
+  category: string | JobCategory;
+  employmentType: 'Full-time' | 'Part-time' | 'Contract' | 'Internship' | 'Fellowship' | 'Consultancy' | 'Volunteer';
+  /**
+   * Type a location and press Enter. With more than one, applicants choose the one they prefer.
+   */
+  locations: string[];
+  workMode: 'On-site' | 'Hybrid' | 'Remote';
+  /**
+   * Yearly amount, or the lowest amount of a range. Leave empty to hide it.
+   */
+  salaryMin?: number | null;
+  /**
+   * Highest amount, if the pay is a range.
+   */
+  salaryMax?: number | null;
+  department?: string | null;
+  /**
+   * e.g. Immediate or February 2027
+   */
+  startDate?: string | null;
+  reportsTo?: string | null;
+  /**
+   * One or two sentences shown in the list of jobs.
+   */
+  summary: string;
+  /**
+   * Leave an empty line between paragraphs.
+   */
+  description: string;
+  /**
+   * One per line. Each line becomes a bullet point.
+   */
+  responsibilities?: string | null;
+  /**
+   * One per line.
+   */
+  requirements?: string | null;
+  /**
+   * Nice to have. One per line.
+   */
+  desirable?: string | null;
+  /**
+   * Google Form applications go to Google only: they are not listed under Applications and get no confirmation email from this website.
+   */
+  applicationMethod: 'website' | 'google-form';
+  googleFormUrl?: string | null;
+  /**
+   * Tick to show this job on the site.
+   */
+  published?: boolean | null;
+  /**
+   * Shows the job in the moving message at the bottom of the home page while it is open.
+   */
+  announce?: boolean | null;
+  /**
+   * Last day to apply (Nigerian time). Leave empty for "Open until filled".
+   */
+  deadline?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Cards shown under "Available opportunities" on the careers page. Open roles are counted automatically.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "job-categories".
+ */
+export interface JobCategory {
+  id: string;
+  title: string;
+  description: string;
+  /**
+   * Pick the picture shown on the card.
+   */
+  icon:
+    | 'cases'
+    | 'handshake'
+    | 'school'
+    | 'menu_book'
+    | 'engineering'
+    | 'volunteer_activism'
+    | 'groups'
+    | 'person'
+    | 'how_to_reg'
+    | 'directions_car'
+    | 'code'
+    | 'support_agent'
+    | 'analytics'
+    | 'trending_up'
+    | 'account_balance'
+    | 'health_and_safety'
+    | 'eco'
+    | 'campaign'
+    | 'workspace_premium'
+    | 'rocket'
+    | 'target'
+    | 'schedule';
+  /**
+   * Lower numbers appear first.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Applications sent through the website form. The CV is attached to the email in the HR inbox.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "job-applications".
+ */
+export interface JobApplication {
+  id: string;
+  position?: string | null;
+  preferredLocation?: string | null;
+  name?: string | null;
+  email?: string | null;
+  telephone?: string | null;
+  link?: string | null;
+  areaOfInterest?: string | null;
+  message?: string | null;
+  files?: string[] | null;
+  vacancy?: (string | null) | Vacancy;
+  status: 'new' | 'shortlisted' | 'interview' | 'hired' | 'rejected';
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -790,6 +936,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'publication-topics';
         value: string | PublicationTopic;
+      } | null)
+    | ({
+        relationTo: 'vacancies';
+        value: string | Vacancy;
+      } | null)
+    | ({
+        relationTo: 'job-categories';
+        value: string | JobCategory;
+      } | null)
+    | ({
+        relationTo: 'job-applications';
+        value: string | JobApplication;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1115,6 +1273,67 @@ export interface PublicationTopicsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vacancies_select".
+ */
+export interface VacanciesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  category?: T;
+  employmentType?: T;
+  locations?: T;
+  workMode?: T;
+  salaryMin?: T;
+  salaryMax?: T;
+  department?: T;
+  startDate?: T;
+  reportsTo?: T;
+  summary?: T;
+  description?: T;
+  responsibilities?: T;
+  requirements?: T;
+  desirable?: T;
+  applicationMethod?: T;
+  googleFormUrl?: T;
+  published?: T;
+  announce?: T;
+  deadline?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "job-categories_select".
+ */
+export interface JobCategoriesSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  icon?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "job-applications_select".
+ */
+export interface JobApplicationsSelect<T extends boolean = true> {
+  position?: T;
+  preferredLocation?: T;
+  name?: T;
+  email?: T;
+  telephone?: T;
+  link?: T;
+  areaOfInterest?: T;
+  message?: T;
+  files?: T;
+  vacancy?: T;
+  status?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

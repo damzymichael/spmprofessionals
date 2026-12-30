@@ -4,6 +4,7 @@ import { InsightCard } from '@/components/InsightCard'
 import { ProjectCard } from '@/components/ProjectCard'
 import { InsightsEmptyState } from '@/components/InsightsEmptyState'
 import { ProjectsEmptyState } from '@/components/ProjectsEmptyState'
+import { JobTicker } from '@/components/JobTicker'
 import { PartnerMarquee } from '@/components/Partners'
 import { TestimonialGrid, TestimonialsEmptyState } from '@/components/Testimonials'
 import { ArrowLink, ButtonLink, CardLink, CtaBand, Section, SectionHeading } from '@/components/ui'
@@ -13,17 +14,19 @@ import { getInsights } from '@/lib/insights'
 import { getFeaturedProjects } from '@/lib/projects'
 import { getPartners } from '@/lib/partners'
 import { getTestimonials } from '@/lib/testimonials'
+import { getOpenVacancies, shortLocations } from '@/lib/vacancies'
 import Image from 'next/image'
 
-export const revalidate = 43200 // twice a day; admin edits refresh pages immediately
+export const revalidate = 3600 // hourly, so closed jobs leave the ticker; admin edits refresh pages immediately
 
 export default async function HomePage() {
-  const [indices, featuredProjects, latestInsights, testimonials, partners] = await Promise.all([
+  const [indices, featuredProjects, latestInsights, testimonials, partners, jobs] = await Promise.all([
     getIndices(),
     getFeaturedProjects(),
     getInsights({ limit: 3 }),
     getTestimonials({ home: true }),
     getPartners('home'),
+    getOpenVacancies({ announced: true }),
   ])
   return (
     <>
@@ -281,6 +284,12 @@ export default async function HomePage() {
           { label: 'Telephone', value: site.contact.telephone },
         ]}
       />
+
+      {jobs.length > 0 && (
+        <JobTicker
+          jobs={jobs.map((j) => ({ slug: j.slug, title: j.title, detail: `${j.type} · ${shortLocations(j.locations)}` }))}
+        />
+      )}
     </>
   )
 }

@@ -1,22 +1,26 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { cache } from 'react'
 
 import { CareerApplicationForm } from '@/components/Forms'
 import { ButtonLink, Chip, Icon, PageHero, Section } from '@/components/ui'
-import { formatDeadline, getVacancy, vacancies } from '@/content/careers'
 import { site } from '@/content/site'
+import { formatDeadline, getOpenVacancies, getVacancy as loadVacancy, shortLocations } from '@/lib/vacancies'
 
 type Props = { params: Promise<{ slug: string }> }
 
-export const dynamicParams = false
+export const revalidate = 3600 // hourly, so jobs close soon after their deadline; admin edits refresh pages immediately
 
-export function generateStaticParams() {
-  return vacancies.map((v) => ({ slug: v.slug }))
+/** Shared by the metadata and the page, so each render queries once. */
+const getVacancy = cache(loadVacancy)
+
+export async function generateStaticParams() {
+  return (await getOpenVacancies()).map((v) => ({ slug: v.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const v = getVacancy((await params).slug)
+  const v = await getVacancy((await params).slug)
   if (!v) return {}
   return {
     title: `${v.title} │ Careers at SPM Professionals`,
@@ -42,19 +46,22 @@ function BulletList({ title, items }: { title: string; items: string[] }) {
 }
 
 export default async function VacancyPage({ params }: Props) {
-  const v = getVacancy((await params).slug)
+  const v = await getVacancy((await params).slug)
   if (!v) notFound()
+
+  const closes = v.deadline && formatDeadline(v.deadline)
 
   const facts = [
     { icon: 'apartment', label: 'Department', value: v.department },
     { icon: 'cases', label: 'Employment type', value: v.type },
-    { icon: 'location_on', label: 'Location', value: v.location },
+    { icon: 'location_on', label: 'Location', value: `${v.locations.join(', ')} (${v.workMode})` },
+    { icon: 'payments', label: 'Remuneration', value: v.salary },
     { icon: 'schedule', label: 'Start date', value: v.startDate },
     { icon: 'groups', label: 'Reports to', value: v.reportsTo },
-    { icon: 'event', label: 'Application deadline', value: formatDeadline(v.deadline) },
-  ]
+    { icon: 'event', label: 'Application deadline', value: closes ?? 'Open until filled' },
+  ].filter((f) => f.value)
 
-  const others = vacancies.filter((o) => o.slug !== v.slug).slice(0, 3)
+  const others = (await getOpenVacancies()).filter((o) => o.slug !== v.slug).slice(0, 3)
 
   return (
     <>
@@ -69,12 +76,14 @@ export default async function VacancyPage({ params }: Props) {
         standfirst={v.summary}
       >
         <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
-          <ButtonLink href="#apply">
-            Apply for this role
-            <Icon name="arrow_downward" className="text-[18px]" />
-          </ButtonLink>
+          {v.isOpen && (
+            <ButtonLink href="#apply">
+              Apply for this role
+              <Icon name="arrow_downward" className="text-[18px]" />
+            </ButtonLink>
+          )}
           <span className="font-label text-label-md text-on-midnight-navy/80">
-            Closes {formatDeadline(v.deadline)}
+            {!v.isOpen ? 'Applications are closed' : closes ? `Closes ${closes}` : 'Open until filled'}
           </span>
         </div>
       </PageHero>
@@ -111,9 +120,11 @@ export default async function VacancyPage({ params }: Props) {
                   </div>
                 ))}
               </dl>
-              <ButtonLink href="#apply" className="w-full">
-                Apply now
-              </ButtonLink>
+              {v.isOpen && (
+                <ButtonLink href="#apply" className="w-full">
+                  Apply now
+                </ButtonLink>
+              )}
             </div>
           </aside>
         </div>
@@ -125,15 +136,34 @@ export default async function VacancyPage({ params }: Props) {
             <div className="flex flex-col gap-gutter-sm">
               <Chip className="bg-tangerine-glow text-spm-tangerine">{v.type}</Chip>
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-text-primary">
-                Apply for {v.title}
+                {v.isOpen ? `Apply for ${v.title}` : 'Applications are closed'}
               </h2>
               <p className="font-body text-body-md text-text-secondary">
-                Complete the form and upload your CV. Applications close on {formatDeadline(v.deadline)}.
+                {!v.isOpen
+                  ? 'This job is no longer accepting applications. See our other opportunities, or send us a general application from the careers page.'
+                  : `${v.googleFormUrl ? 'Applications for this role are made through a Google Form.' : 'Complete the form and upload your CV.'}${closes ? ` Applications close on ${closes}.` : ''}`}
               </p>
             </div>
-            <div className="bg-surface border border-border-subtle rounded-md p-gutter-lg lg:p-gutter-xl">
-              <CareerApplicationForm position={v.title} />
-            </div>
+            {!v.isOpen ? (
+              <ButtonLink href="/about/careers" className="self-start">
+                Back to careers
+              </ButtonLink>
+            ) : v.googleFormUrl ? (
+              <a
+                href={v.googleFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="self-start inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-sm rounded-sm bg-spm-tangerine text-on-primary font-label text-label-lg hover:bg-tangerine-ember"
+              >
+                Click here to apply
+                <span className="sr-only">(opens in a new tab)</span>
+                <Icon name="arrow_forward" className="text-[18px]" />
+              </a>
+            ) : (
+              <div className="bg-surface border border-border-subtle rounded-md p-gutter-lg lg:p-gutter-xl">
+                <CareerApplicationForm vacancy={v.slug} locations={v.locations} />
+              </div>
+            )}
           </div>
           <aside className="lg:col-span-4 flex flex-col gap-gutter-md">
             <div className="bg-surface border border-border-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
@@ -160,7 +190,7 @@ export default async function VacancyPage({ params }: Props) {
                           {o.title}
                         </span>
                         <span className="font-caption text-caption text-text-secondary">
-                          {o.type} · {o.location}
+                          {o.type} · {shortLocations(o.locations)}
                         </span>
                       </Link>
                     </li>

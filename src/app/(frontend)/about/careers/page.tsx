@@ -1,16 +1,10 @@
 import type { Metadata } from 'next'
 
 import { CareerApplicationForm } from '@/components/Forms'
-import { ButtonLink, Chip, Icon, PageHero, Section, SectionHeading } from '@/components/ui'
-import {
-  applicationSteps,
-  areasOfWork,
-  opportunityCategories,
-  formatDeadline,
-  vacancies,
-  whyWorkWithUs,
-} from '@/content/careers'
+import { ButtonLink, Chip, EmptyState, Icon, PageHero, Section, SectionHeading } from '@/components/ui'
+import { applicationSteps, areasOfWork, whyWorkWithUs } from '@/content/careers'
 import { site } from '@/content/site'
+import { formatDeadline, getOpenVacancies, getOpportunityCategories, shortLocations } from '@/lib/vacancies'
 
 export const metadata: Metadata = {
   title: 'Careers at SPM Professionals │ Jobs, Internships & Fellowships',
@@ -18,8 +12,10 @@ export const metadata: Metadata = {
     'Explore jobs, internships, fellowships, consultancy and volunteer opportunities at SPM Professionals, and apply online.',
 }
 
+export const revalidate = 3600 // hourly, so jobs close soon after their deadline; admin edits refresh pages immediately
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  const [vacancies, categories] = await Promise.all([getOpenVacancies(), getOpportunityCategories()])
   const countFor = (cat: string) => vacancies.filter((v) => v.category === cat).length
 
   return (
@@ -47,20 +43,20 @@ export default function CareersPage() {
           title="Available opportunities"
           intro="Whether you are starting out or bringing years of expertise, there is a route into SPM for you."
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
-          {opportunityCategories.map((c) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+          {categories.map((c) => {
             const n = countFor(c.title)
             return (
               <div
-                key={c.title}
-                className="bg-surface border border-border-subtle rounded p-gutter-lg flex flex-col gap-gutter-sm"
+                key={c.id}
+                className="bg-surface border border-border-subtle rounded p-gutter-xl flex flex-col gap-gutter-md"
               >
-                <span className="w-10 h-10 rounded-sm inline-flex items-center justify-center bg-tangerine-glow text-spm-tangerine">
-                  <Icon name={c.icon} className="text-[22px]" />
+                <span className="w-14 h-14 rounded-sm inline-flex items-center justify-center bg-tangerine-glow text-spm-tangerine">
+                  <Icon name={c.icon} className="text-[28px]" />
                 </span>
-                <h3 className="font-label text-label-md text-deep-navy">{c.title}</h3>
-                <p className="font-body text-body-sm text-text-secondary grow">{c.body}</p>
-                <span className="font-label text-label-sm text-spm-tangerine">
+                <h3 className="font-headline text-headline-sm text-deep-navy">{c.title}</h3>
+                <p className="font-body text-body-md text-text-secondary grow">{c.description}</p>
+                <span className="font-label text-label-lg text-spm-tangerine">
                   {n ? `${n} open ${n === 1 ? 'role' : 'roles'}` : 'No open roles'}
                 </span>
               </div>
@@ -89,8 +85,18 @@ export default function CareersPage() {
       <Section id="vacancies">
         <SectionHeading
           title="Current vacancies"
-          intro={`${vacancies.length} open positions. Read the summary and requirements, then apply online.`}
+          intro={
+            vacancies.length
+              ? `${vacancies.length} open ${vacancies.length === 1 ? 'position' : 'positions'}. Read the summary and requirements, then apply online.`
+              : undefined
+          }
         />
+        {!vacancies.length && (
+          <EmptyState
+            title="No open roles right now"
+            body="New jobs are posted here as soon as they open. You can still send us a general application below."
+          />
+        )}
         <div className="flex flex-col gap-gutter-md">
           {vacancies.map((v) => (
             <article
@@ -100,7 +106,7 @@ export default function CareersPage() {
               <div className="flex flex-col gap-gutter-sm grow">
                 <div className="flex flex-wrap gap-gutter-xs">
                   <Chip className="bg-tangerine-glow text-spm-tangerine">{v.type}</Chip>
-                  <Chip>{v.department}</Chip>
+                  <Chip>{v.workMode}</Chip>
                 </div>
                 <h3 className="font-title text-title-lg text-deep-navy">{v.title}</h3>
                 <p className="font-body text-body-sm text-text-secondary max-w-prose">{v.summary}</p>
@@ -108,17 +114,26 @@ export default function CareersPage() {
                   <div className="flex items-center gap-1">
                     <dt className="sr-only">Location</dt>
                     <Icon name="location_on" className="text-[16px]" />
-                    <dd>{v.location}</dd>
+                    <dd>{shortLocations(v.locations)}</dd>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <dt className="sr-only">Department</dt>
-                    <Icon name="apartment" className="text-[16px]" />
-                    <dd>{v.department}</dd>
-                  </div>
+                  {v.salary && (
+                    <div className="flex items-center gap-1">
+                      <dt className="sr-only">Remuneration</dt>
+                      <Icon name="payments" className="text-[16px]" />
+                      <dd>{v.salary}</dd>
+                    </div>
+                  )}
+                  {v.department && (
+                    <div className="flex items-center gap-1">
+                      <dt className="sr-only">Department</dt>
+                      <Icon name="apartment" className="text-[16px]" />
+                      <dd>{v.department}</dd>
+                    </div>
+                  )}
                   <div className="flex items-center gap-1">
                     <dt className="sr-only">Application deadline</dt>
                     <Icon name="event" className="text-[16px]" />
-                    <dd>Apply by {formatDeadline(v.deadline)}</dd>
+                    <dd>{v.deadline ? `Apply by ${formatDeadline(v.deadline)}` : 'Open until filled'}</dd>
                   </div>
                 </dl>
               </div>
@@ -179,7 +194,7 @@ export default function CareersPage() {
             <div className="bg-midnight-navy text-on-midnight-navy rounded-md p-gutter-xl flex flex-col gap-gutter-md">
               <h2 className="font-headline text-headline-sm text-on-midnight-navy">Applying for a specific role?</h2>
               <p className="font-body text-body-md text-on-midnight-navy/85">
-                Each vacancy has its own page with the full job description, requirements and an application form.
+                Each vacancy has its own page with the full job description, requirements and how to apply.
               </p>
               <ButtonLink href="#vacancies" variant="light" className="self-start">
                 Browse vacancies
